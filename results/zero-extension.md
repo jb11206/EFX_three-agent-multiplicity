@@ -5,9 +5,11 @@ three bundles that no other agent strictly envies as a *whole*.
 Append $t$ distinguishable goods, each worth zero to every agent.
 
 The new number of EFX allocations is exactly
-\[
+
+$$
 \sum_{X\in\mathcal E(v)} a(X)^t,
-\]
+$$
+
 with the usual convention $0^0=1$.
 
 **Proof.** Restrict any new EFX owner map to the old labels. Its old

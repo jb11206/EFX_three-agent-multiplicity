@@ -2,7 +2,7 @@
 
 Assume exactly two positive subset-generic full EFX boards X=(C:K,A:P,B:Q) and Y with the same C:K. Their exterior partitions are genuinely crossed. In the sector under consideration C marks X, β_C=C(K), A marks X through the other exterior Q, B marks Y through the other exterior Y_A. All quotations β_i are the true two-seat potentials. The actual all-inventory matched-maxima, strict-potential cap, exact co-seat transfer and strict-support lemmas are the inputs. C may also mark Y.
 
-The [marked-board entrance](stationary-exact.md) gives \(B(Q)>\beta_B\), \(A(K)<\beta_A\), and rigidity of B on X. For a B-cheapest good \(q\) in \(Q\), rigidity gives \(H_B(Q)=B(Q-q)>\max(B(P),B(K))\).
+The [marked-board entrance](stationary-exact.md) gives $B(Q)>\beta_B$, $A(K)<\beta_A$, and rigidity of B on X. For a B-cheapest good $q$ in $Q$, rigidity gives $H_B(Q)=B(Q-q)>\max(B(P),B(K))$.
 
 Now use the already kernel-proved arbitrary-inventory lemma rigid_path_no_triangle, with rare primary A:P, cheap C:K, rigid B:Q on X. The physical P appears nowhere on Y by four-way crossing. Its conclusions include (i) C does not grant B on X, and (ii) there is a true two-way partition of K+Q both of whose sides in row B fund H_B(P), the largest physical P head. C must therefore grant A:P as its X mark. Since its own is exact β_C=C(K) and P differs, C(P)>β_C. Keeping C:P is fresh (every old map has C:K).
 

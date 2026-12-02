@@ -10,9 +10,9 @@ assumption, or case-dispatch hypothesis remains.
 
 An independent definition of an owner map is used in a second
 declaration, `MinimumMultiplicity.literal_answer`.
-The definition quantifies over all \(i\ne j\) and each \(g\) with
-\(x(g)=j\), and compares the sum for owner \(i\) with the sum for owner
-\(j\) over goods unequal to \(g\). Both the count and all deletion tests
+The definition quantifies over all $i\ne j$ and each $g$ with
+$x(g)=j$, and compares the sum for owner $i$ with the sum for owner
+$j$ over goods unequal to $g$. Both the count and all deletion tests
 are on the original labelled goods. Neither permutations of agents
 nor goods of zero value are identified or discarded.
 

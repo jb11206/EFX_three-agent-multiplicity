@@ -1,6 +1,6 @@
 # The four finite specialisations
 
-For \(m=6,7,8,9\), the number three has the same two meanings:
+For $m=6,7,8,9$, the number three has the same two meanings:
 every profile has at least three complete labelled EFX allocations, and
 an explicit profile has no more than three.
 
@@ -10,10 +10,10 @@ sizes:
 
 | Goods | Possible unordered bundle sizes in an EFX allocation without a singleton, after positive refinement |
 |---:|:---|
-| 6 | \(2,2,2\) |
-| 7 | \(3,2,2\) |
-| 8 | \(4,2,2\); \(3,3,2\) |
-| 9 | \(5,2,2\); \(4,3,2\); \(3,3,3\) |
+| 6 | $2,2,2$ |
+| 7 | $3,2,2$ |
+| 8 | $4,2,2$; $3,3,2$ |
+| 9 | $5,2,2$; $4,3,2$; $3,3,3$ |
 
 The reductions require no assumption that the two given allocations have
 the same shape. For each finite case, begin with the [general lower-bound
