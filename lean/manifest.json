@@ -1,0 +1,1802 @@
+{
+  "target": "MinimumMultiplicity",
+  "theorems": [
+    "MinimumMultiplicity.exact_three",
+    "MinimumMultiplicity.literal_answer"
+  ],
+  "leanCommit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlibCommit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "mathlibPackageLock": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5",
+  "order": [
+    "MinimumMultiplicity.ValuationTools.Core",
+    "MinimumMultiplicity.ValuationTools.TwoCuts",
+    "MinimumMultiplicity.ValuationTools.FiniteRepricing",
+    "MinimumMultiplicity.ValuationTools.StableMinimum",
+    "MinimumMultiplicity.AllocationTheory.AllInventoryExistence",
+    "MinimumMultiplicity.AllocationTheory.ForcedMiddle",
+    "MinimumMultiplicity.AllocationTheory.TwoAllInventory",
+    "MinimumMultiplicity.AllocationTheory.TwoLower",
+    "MinimumMultiplicity.AllocationTheory.CertifiedTwo",
+    "MinimumMultiplicity.AllocationTheory.FixedReceiptLaw",
+    "MinimumMultiplicity.AllocationTheory.FavouritePeel",
+    "MinimumMultiplicity.AllocationTheory.PhysicalChart",
+    "MinimumMultiplicity.AllocationTheory.ThreeMaps",
+    "MinimumMultiplicity.AllocationTheory.RigidPair",
+    "MinimumMultiplicity.AllocationTheory.TerminalStock",
+    "MinimumMultiplicity.AllocationTheory.PotentialRestriction",
+    "MinimumMultiplicity.AllocationTheory.MatchedMoving",
+    "MinimumMultiplicity.AllocationTheory.TwoRowCompletion",
+    "MinimumMultiplicity.AllocationTheory.FreshSeat",
+    "MinimumMultiplicity.AllocationTheory.MovingOldBounds",
+    "MinimumMultiplicity.AllocationTheory.ShadowRigid",
+    "MinimumMultiplicity.AllocationTheory.ManyCrossing",
+    "MinimumMultiplicity.AllocationTheory.CrossingBankStrict",
+    "MinimumMultiplicity.AllocationTheory.CrossingScalar",
+    "MinimumMultiplicity.AllocationTheory.FloorTrim",
+    "MinimumMultiplicity.AllocationTheory.FloorTrimBridge",
+    "MinimumMultiplicity.AllocationTheory.StableSeat",
+    "MinimumMultiplicity.AllocationTheory.CrossingBankExact",
+    "MinimumMultiplicity.AllocationTheory.ExactCoseats",
+    "MinimumMultiplicity.AllocationTheory.DividerTicket",
+    "MinimumMultiplicity.AllocationTheory.RigidLeaf",
+    "MinimumMultiplicity.AllocationTheory.RigidPath",
+    "MinimumMultiplicity.AllocationTheory.ExactSender",
+    "MinimumMultiplicity.AllocationTheory.RigidCrossed",
+    "MinimumMultiplicity.AllocationTheory.CrossedBudget",
+    "MinimumMultiplicity.AllocationTheory.CrossedLeafCash",
+    "MinimumMultiplicity.AllocationTheory.RigidWidthBudget",
+    "MinimumMultiplicity.AllocationTheory.RigidWidthAssembly",
+    "MinimumMultiplicity.AllocationTheory.DoubleBoardWidth",
+    "MinimumMultiplicity.AllocationTheory.StableSeatAll",
+    "MinimumMultiplicity.InventoryTheorem.MaximalShadow",
+    "MinimumMultiplicity.AllocationTheory.RowPotentialTools",
+    "MinimumMultiplicity.AllocationTheory.RowPotentialPermute",
+    "MinimumMultiplicity.AllocationTheory.ChartQuote",
+    "MinimumMultiplicity.AllocationTheory.ChartMarkedPorts",
+    "MinimumMultiplicity.InventoryTheorem.DoubleShadow",
+    "MinimumMultiplicity.AllocationTheory.HouseRelease",
+    "MinimumMultiplicity.AllocationTheory.PairReleasePhysical",
+    "MinimumMultiplicity.AllocationTheory.PairReleaseMarket",
+    "MinimumMultiplicity.AllocationTheory.PairTailDeal",
+    "MinimumMultiplicity.AllocationTheory.SingletonTerminal",
+    "MinimumMultiplicity.AllocationTheory.PairTerminal",
+    "MinimumMultiplicity.AllocationTheory.Unmatched.Stock",
+    "MinimumMultiplicity.AllocationTheory.Unmatched.HighReceipt",
+    "MinimumMultiplicity.AllocationTheory.Unmatched.CrossRow",
+    "MinimumMultiplicity.Stationary.MinimalTop",
+    "MinimumMultiplicity.Stationary.HalfStock",
+    "MinimumMultiplicity.Stationary.TerminalReserve",
+    "MinimumMultiplicity.Stationary.RawReserve",
+    "MinimumMultiplicity.Stationary.OneLow",
+    "MinimumMultiplicity.AllocationTheory.ObserverExchange",
+    "MinimumMultiplicity.Stationary.NoUnmatched",
+    "MinimumMultiplicity.AllocationTheory.TwoMarksNormalize",
+    "MinimumMultiplicity.PartitionGeometry.GenuineQuotePair",
+    "MinimumMultiplicity.ValuationTools.GuardedHouse",
+    "MinimumMultiplicity.ValuationTools.PhysicalHouse",
+    "MinimumMultiplicity.ValuationTools.HouseCone",
+    "MinimumMultiplicity.ValuationTools.HouseMount",
+    "MinimumMultiplicity.ValuationTools.HouseMarkers",
+    "MinimumMultiplicity.ValuationTools.HouseConeBig0",
+    "MinimumMultiplicity.ValuationTools.HouseConeBig1",
+    "MinimumMultiplicity.ValuationTools.HouseConeBig2",
+    "MinimumMultiplicity.ValuationTools.HouseConeBig3",
+    "MinimumMultiplicity.ValuationTools.HouseConeBig4",
+    "MinimumMultiplicity.ValuationTools.HouseConeBig5",
+    "MinimumMultiplicity.ValuationTools.HouseConeBig6",
+    "MinimumMultiplicity.ValuationTools.HouseConeBig7",
+    "MinimumMultiplicity.ValuationTools.HouseConeBig8",
+    "MinimumMultiplicity.ValuationTools.HouseConeBig9",
+    "MinimumMultiplicity.ValuationTools.HouseConeBig10",
+    "MinimumMultiplicity.ValuationTools.HouseConeBig11",
+    "MinimumMultiplicity.ValuationTools.HouseConeBig12",
+    "MinimumMultiplicity.ValuationTools.HouseConeBig",
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall0",
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall1",
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall2",
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall3",
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall4",
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall5",
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall6",
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall7",
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall8",
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall9",
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall10",
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall",
+    "MinimumMultiplicity.ValuationTools.TwoSingletons",
+    "MinimumMultiplicity.ValuationTools.TwoSingletonsPhysical",
+    "MinimumMultiplicity.Singletons.SingletonCriteria",
+    "MinimumMultiplicity.AllocationTheory.NoCommon.SingleOutsiderVeto",
+    "MinimumMultiplicity.Singletons.StationaryMatched",
+    "MinimumMultiplicity.Singletons.PriceCuts",
+    "MinimumMultiplicity.Singletons.TrueMarks",
+    "MinimumMultiplicity.Singletons.Permuted",
+    "MinimumMultiplicity.Singletons.ScalarCutter",
+    "MinimumMultiplicity.Singletons.Transposed",
+    "MinimumMultiplicity.AllocationTheory.TwoMarkerBid",
+    "MinimumMultiplicity.Singletons.Shifted",
+    "MinimumMultiplicity.Singletons.Changing",
+    "MinimumMultiplicity.Singletons.OneBare",
+    "MinimumMultiplicity.SingletonDonation.PureDonationCore",
+    "MinimumMultiplicity.SingletonDonation.PureDonationRecuts",
+    "MinimumMultiplicity.SingletonDonation.PureDonationMain",
+    "MinimumMultiplicity.SingletonDonation.PureDonationFloorRule",
+    "MinimumMultiplicity.Singletons.OneBareJoint",
+    "MinimumMultiplicity.AllocationTheory.StationarySwitch",
+    "MinimumMultiplicity.AllocationTheory.ReceiptTicketCore",
+    "MinimumMultiplicity.ExteriorGeometry.TwoFloors",
+    "MinimumMultiplicity.AllocationTheory.UniqueDoubleBoard",
+    "MinimumMultiplicity.ExteriorGeometry.UniqueHigh",
+    "MinimumMultiplicity.ExteriorGeometry.CycleHead",
+    "MinimumMultiplicity.ExteriorGeometry.PhysicalRoll",
+    "MinimumMultiplicity.PartitionGeometry.ThreeCycle",
+    "MinimumMultiplicity.AllocationTheory.TranspositionRoster",
+    "MinimumMultiplicity.AllocationTheory.TranspositionDonation",
+    "MinimumMultiplicity.AllocationTheory.TranspositionDivision",
+    "MinimumMultiplicity.AllocationTheory.TranspositionCrossing",
+    "MinimumMultiplicity.AllocationTheory.TranspositionFinish",
+    "MinimumMultiplicity.AllocationTheory.TranspositionQuotes",
+    "MinimumMultiplicity.AllocationTheory.TranspositionComplete",
+    "MinimumMultiplicity.ValuationTools.FamilyMarket",
+    "MinimumMultiplicity.ValuationTools.FamilyPhysical",
+    "MinimumMultiplicity.ValuationTools.Family00",
+    "MinimumMultiplicity.ValuationTools.Family01",
+    "MinimumMultiplicity.ValuationTools.Family02",
+    "MinimumMultiplicity.ValuationTools.Family10",
+    "MinimumMultiplicity.ValuationTools.Family11",
+    "MinimumMultiplicity.ValuationTools.Family12",
+    "MinimumMultiplicity.ValuationTools.Family20",
+    "MinimumMultiplicity.ValuationTools.Family21",
+    "MinimumMultiplicity.ValuationTools.Family22",
+    "MinimumMultiplicity.ValuationTools.FamilyLedger",
+    "MinimumMultiplicity.ValuationTools.AllRungsUpper",
+    "MinimumMultiplicity.ValuationTools.FamilyPerturb",
+    "MinimumMultiplicity.ValuationTools.HouseClassMinimum",
+    "MinimumMultiplicity.ValuationTools.HouseClassPositive",
+    "MinimumMultiplicity.ValuationTools.EveryLargeInventory",
+    "MinimumMultiplicity.AllocationTheory.IncidenceInterface",
+    "MinimumMultiplicity.AllocationTheory.StrongPricing",
+    "MinimumMultiplicity.AllocationTheory.ExactTwoBridge",
+    "MinimumMultiplicity.AllocationTheory.MatrixCatalogue",
+    "MinimumMultiplicity.AllocationTheory.CanonicalMatrix",
+    "MinimumMultiplicity.AllocationTheory.RowContradiction",
+    "MinimumMultiplicity.AllocationTheory.RowExits",
+    "MinimumMultiplicity.AllocationTheory.MonotoneTransport",
+    "MinimumMultiplicity.AllocationTheory.TwoChoiceLedger",
+    "MinimumMultiplicity.AllocationTheory.ChoicePair0",
+    "MinimumMultiplicity.AllocationTheory.ChoicePair1",
+    "MinimumMultiplicity.AllocationTheory.ChoicePair2",
+    "MinimumMultiplicity.AllocationTheory.ChoicePair3",
+    "MinimumMultiplicity.AllocationTheory.ChoicePair4",
+    "MinimumMultiplicity.AllocationTheory.ChoicePair5",
+    "MinimumMultiplicity.AllocationTheory.ChoicePair6",
+    "MinimumMultiplicity.AllocationTheory.TwoChoice",
+    "MinimumMultiplicity.AllocationTheory.AssemblyPorts",
+    "MinimumMultiplicity.AllocationTheory.MarkedPorts",
+    "MinimumMultiplicity.ExteriorGeometry.ActualMarks",
+    "MinimumMultiplicity.PartitionGeometry.PhysicalPartition",
+    "MinimumMultiplicity.AllocationTheory.ChartTicketCore",
+    "MinimumMultiplicity.AllocationTheory.ChartStationaryOrigins",
+    "MinimumMultiplicity.ExteriorGeometry.MixedLarge",
+    "MinimumMultiplicity.ExteriorGeometry.MixedSmallStock",
+    "MinimumMultiplicity.AllocationTheory.ChartCoseat",
+    "MinimumMultiplicity.AllocationTheory.ChartCrossing",
+    "MinimumMultiplicity.ExteriorGeometry.MixedSmallCup",
+    "MinimumMultiplicity.ExteriorGeometry.MixedVeto",
+    "MinimumMultiplicity.ExteriorGeometry.MixedCross",
+    "MinimumMultiplicity.ExteriorGeometry.MixedBank",
+    "MinimumMultiplicity.ExteriorGeometry.MixedSmaller",
+    "MinimumMultiplicity.ExteriorGeometry.MixedLayout",
+    "MinimumMultiplicity.ExteriorGeometry.MixedDoor",
+    "MinimumMultiplicity.PartitionGeometry.StationaryNoncross",
+    "MinimumMultiplicity.StationaryInterpolation",
+    "MinimumMultiplicity.PartitionGeometry.NoncrossingClassification",
+    "MinimumMultiplicity.PartitionGeometry.StationaryNoncrossing",
+    "MinimumMultiplicity.AllocationTheory.RotationNoCross",
+    "MinimumMultiplicity.AllocationTheory.RotationRigidBudget",
+    "MinimumMultiplicity.AllocationTheory.RotationBothRigid",
+    "MinimumMultiplicity.AllocationTheory.ChartDoubleFloor",
+    "MinimumMultiplicity.AllocationTheory.ChartMarkerDouble",
+    "MinimumMultiplicity.AllocationTheory.RotationSoleBudget",
+    "MinimumMultiplicity.AllocationTheory.RotationFourSides",
+    "MinimumMultiplicity.AllocationTheory.NoCommonTriple",
+    "MinimumMultiplicity.AllocationTheory.NoCommonPathNormalize",
+    "MinimumMultiplicity.AllocationTheory.MovingSupportPlus",
+    "MinimumMultiplicity.AllocationTheory.MarkedParcelStock",
+    "MinimumMultiplicity.IntegralBounds.Clause",
+    "MinimumMultiplicity.IntegralBounds.Farkas",
+    "MinimumMultiplicity.IntegralBounds.Bank",
+    "MinimumMultiplicity.AllocationTheory.NineMask",
+    "MinimumMultiplicity.AllocationTheory.ExtendedMovingMask",
+    "MinimumMultiplicity.AllocationTheory.MovingChartLicences",
+    "MinimumMultiplicity.AllocationTheory.MovingMarkCash",
+    "MinimumMultiplicity.AllocationTheory.RotationTwinCash",
+    "MinimumMultiplicity.AllocationTheory.RotationTwinDebt",
+    "MinimumMultiplicity.AllocationTheory.RotationTwinFloor",
+    "MinimumMultiplicity.AllocationTheory.RotationTwinForward",
+    "MinimumMultiplicity.AllocationTheory.RotationTwinLevels",
+    "MinimumMultiplicity.AllocationTheory.RotationSwap",
+    "MinimumMultiplicity.AllocationTheory.RotationAffordable",
+    "MinimumMultiplicity.AllocationTheory.RotationComplete",
+    "MinimumMultiplicity.InventoryTheorem.Dispatch",
+    "MinimumMultiplicity.AllocationTheory.TwoHighFinish",
+    "MinimumMultiplicity.AllocationTheory.MaskLicensing",
+    "MinimumMultiplicity.AllocationTheory.ChartFees",
+    "MinimumMultiplicity.Stationary.ExactMarkedCrossed",
+    "MinimumMultiplicity.Stationary.OpposedMarkGraph",
+    "MinimumMultiplicity.Stationary.StrictStraightTransfer",
+    "MinimumMultiplicity.Stationary.StationaryStrictCrossed",
+    "MinimumMultiplicity.Stationary.StationaryGauge",
+    "MinimumMultiplicity.Sharpness",
+    "MinimumMultiplicity.MinimumTransfer",
+    "MinimumMultiplicity.LiteralEFX",
+    "MinimumMultiplicity.InventoryTheorem.Exact",
+    "MinimumMultiplicity"
+  ],
+  "project": {
+    "MinimumMultiplicity.ValuationTools.Core": {
+      "sha256": "942e6edae6ea50e171eb86e3c8878b36c795f4be8ba95104bdefa61c1eaf2430",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Fin.VecNotation",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Finset.Image",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Std.Tactic.BVDecide"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.TwoCuts": {
+      "sha256": "1be119134a92631dcc656ffc03f926f73ca1becb8454977e59ec6b562ae3ec4c",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.Core",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Data.Fintype.Powerset"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.FiniteRepricing": {
+      "sha256": "5ea0dc2d525404f03dded86934559acb61d437bbcabaa30038e92d0e6c6f2db4",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.TwoCuts",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.StableMinimum": {
+      "sha256": "03b93c1d2746366e2690baee6f5b0a57943d3962aab4f93dd8b6052b8ab40f6a",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FiniteRepricing"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.AllInventoryExistence": {
+      "sha256": "0748e5f20d5fb5992316f4ce424caf33cc5ae91954a65fdcbb5a12569d83da27",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.StableMinimum",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Data.Finset.Pi",
+        "Mathlib.Data.Fin.VecNotation",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum.Basic",
+        "Mathlib.Tactic.NormNum.BigOperators",
+        "Mathlib.Tactic.NormNum.Pow",
+        "Mathlib.Tactic.SplitIfs",
+        "Mathlib.Tactic.Push",
+        "Mathlib.Tactic.Ext",
+        "Lean.Elab.Tactic.Omega",
+        "Mathlib.Tactic.Tauto",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ForcedMiddle": {
+      "sha256": "96b848b1905c2d013e617271baf188e794e32bf61cb84f383db4007187866265",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.AllInventoryExistence"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TwoAllInventory": {
+      "sha256": "e7098dcdd1253661c10abf248356311a0c0824174ab9d5a79d387e796eb77eb8",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.AllInventoryExistence"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TwoLower": {
+      "sha256": "24f600e25ba10049d0074319ea2bab6037e5217fd440be0b3d765c71b5aea399",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TwoAllInventory"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.CertifiedTwo": {
+      "sha256": "701ff8af29942a503fdba1531aab48b6a3587c024d9514b103a231d05efcc6a8",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TwoLower"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.FixedReceiptLaw": {
+      "sha256": "9c77038140e006733579991f0c8424be956ee84b476a469660ae83bfc58feb11",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.CertifiedTwo"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.FavouritePeel": {
+      "sha256": "c4095ec194ee706ded2e2313472c2b0e7ce8db97309254743f6d570d3fd68a4c",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FiniteRepricing",
+        "Mathlib.Data.Fintype.Sum"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.PhysicalChart": {
+      "sha256": "3b53145c9be3e2f3c19615089ffd7e42abc4d232b3cb65dc220b4b3dbacbd74d",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.FavouritePeel"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ThreeMaps": {
+      "sha256": "b75c4dddf6945ee48f10fd1486c9092091a71add63c60d085f224f5929fec3fe",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.PhysicalChart"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RigidPair": {
+      "sha256": "10e3b0f9b3c8b2c55006b87decbae28c34e2c089e9216c129ee06cfc29842af7",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.FixedReceiptLaw",
+        "MinimumMultiplicity.AllocationTheory.ThreeMaps"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TerminalStock": {
+      "sha256": "af8d7129c411f58115c6a6fa1ea1a5cab6e94a3cd8c0b4e1cd1673ac2adcc724",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ForcedMiddle",
+        "MinimumMultiplicity.AllocationTheory.RigidPair"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.PotentialRestriction": {
+      "sha256": "f8cf970f07a63000812cd3fe2f2da96d4d574a078d6578344d2caf63f666de12",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TerminalStock"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.MatchedMoving": {
+      "sha256": "a81e43f3aabee7bf1a620e834e3f8d67180d994afacb0fdb913e592da2810d72",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.PotentialRestriction"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TwoRowCompletion": {
+      "sha256": "a2ac2543c7ffd1c5a6ebe30a39449bdee8eb043090523ea6b803c9e2c78aae93",
+      "imports": [
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.FreshSeat": {
+      "sha256": "9acdcf64c3068fb0de11990ae31b367b117d0f9379341b5dd38e4733531bede1",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.PotentialRestriction",
+        "MinimumMultiplicity.AllocationTheory.TwoRowCompletion"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.MovingOldBounds": {
+      "sha256": "f634d18fd242360a026a3ecb130ebb3dac9ddb25d9fa677871fe980cf9496b82",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.MatchedMoving",
+        "MinimumMultiplicity.AllocationTheory.FreshSeat"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ShadowRigid": {
+      "sha256": "87ba88e906b8ed19147dce1a2cc9206d10b53052ce9ec42806167507cb518bd4",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.PotentialRestriction"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ManyCrossing": {
+      "sha256": "713c0a896843f30d24c5dd220202db87da1fa9ab060192391063d12987ab9700",
+      "imports": [
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.CrossingBankStrict": {
+      "sha256": "a984226a1d31fa3291e4b933fe3ef6d95d051d28cd7886b74ffa02baf9070732",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ShadowRigid",
+        "MinimumMultiplicity.AllocationTheory.ManyCrossing"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.CrossingScalar": {
+      "sha256": "357d69685d4227a5e532f16560bbb499e45a30688c7d7c311cebba4aac8c9aa3",
+      "imports": [
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.FloorTrim": {
+      "sha256": "5d32eb46b9a4099782f6744c56ecd10cbb0e876a641ce9f168d3435cf28ec103",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.CrossingScalar"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.FloorTrimBridge": {
+      "sha256": "c08f4ff7c4b876c5a7ea8e953335eb6e0b52599540cdbb64c311c84b2731a247",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.FloorTrim",
+        "MinimumMultiplicity.AllocationTheory.PotentialRestriction"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.StableSeat": {
+      "sha256": "7efde2884f4570f8a184bcc13d06dd4903945b21554917c0df92071492d5411e",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.FloorTrimBridge",
+        "MinimumMultiplicity.AllocationTheory.FreshSeat"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.CrossingBankExact": {
+      "sha256": "d8457598171b953bc4142f9c5fa56684556c6cdac4b36362a4c440a786f66bef",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.CrossingBankStrict",
+        "MinimumMultiplicity.AllocationTheory.StableSeat"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ExactCoseats": {
+      "sha256": "a969f62481f769c9ce65e9a21b41c7dc1e2b5ca3a36f388cef1fc59e990e0e90",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.CrossingBankExact"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.DividerTicket": {
+      "sha256": "a24249e349430c5445f10f3fa916f9caf84800b75b7112bc630c2e7f88dcfb67",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TwoRowCompletion"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RigidLeaf": {
+      "sha256": "ea3dfbcd22f97725fa76cc09162c13af754609f003db07e6178d3bbdefe841c9",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.MovingOldBounds",
+        "MinimumMultiplicity.AllocationTheory.ExactCoseats",
+        "MinimumMultiplicity.AllocationTheory.DividerTicket"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RigidPath": {
+      "sha256": "8e39d1b37e0d1b63921b7e22e508849e7366bdc02d7ead6f2cba2802d97d3f42",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RigidLeaf"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ExactSender": {
+      "sha256": "99d8df03376abdaed352b05bfe13772cc57b0ba0fb612ddca1aa6084b43240db",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RigidPath"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RigidCrossed": {
+      "sha256": "93c7b3015f0743fb1ab914eed562a2ca6098670dbb2a3ef37ab3f9f40835d0c5",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ExactSender"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.CrossedBudget": {
+      "sha256": "18c327c2034e99add368b61f74e22907c83c8c5844f23670bdca9ca895f5b824",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RigidCrossed"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.CrossedLeafCash": {
+      "sha256": "dd00a720c81d1c1ee6c0d5c1a494bb73bd2c7b625234a07002cb5dd9fec8b445",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.CrossedBudget"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RigidWidthBudget": {
+      "sha256": "974dc5dfcadbf933956831f14b52961071cc6ea5b8b3c81fa96c0dcae57dc490",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.CrossedLeafCash"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RigidWidthAssembly": {
+      "sha256": "7c91b24bfb7de16e2b8a64ce976a56f3f3029bda03c6b54d1c903a4d0981a08a",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RigidWidthBudget"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.DoubleBoardWidth": {
+      "sha256": "80317216bce6803ee5ff628d2e2bbb3cecce21d49db0a855a4be2e5f0ae4ad87",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RigidWidthAssembly"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.StableSeatAll": {
+      "sha256": "4fb7d7505db8e6c8294fcd9595ce6af3df185b0d031a0d004070281cf808c011",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.StableSeat"
+      ]
+    },
+    "MinimumMultiplicity.InventoryTheorem.MaximalShadow": {
+      "sha256": "253092d2fd05e5bd5c668b95db3cf2252dd767e4494c8e65b45d5434d3c30a6b",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.DoubleBoardWidth",
+        "MinimumMultiplicity.AllocationTheory.StableSeatAll"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RowPotentialTools": {
+      "sha256": "9da8d5fc0c3dd148b979cc2a89f80ff1190d6d0fdf8c2c6d5b42eaf15dc170ae",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.StableSeatAll"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RowPotentialPermute": {
+      "sha256": "db40f306c63b0af4ade063f908d8880c0cfbdfe377e08bcaa06ae8c005383e79",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RowPotentialTools"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChartQuote": {
+      "sha256": "33f9325f6c692ea77b864d83905329dc984516305cd0d473db3e4203ea2d1c6a",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RowPotentialPermute",
+        "MinimumMultiplicity.AllocationTheory.FloorTrim"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChartMarkedPorts": {
+      "sha256": "347fd9b871fc3d0face93f9cc61aa2788f27229ac1d4e6a414c92c407ec58e8c",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ChartQuote"
+      ]
+    },
+    "MinimumMultiplicity.InventoryTheorem.DoubleShadow": {
+      "sha256": "732a573fb987fbf8c0b14a657d7cc96b7f20c1a1b9f27afccfcfd46427a7d93d",
+      "imports": [
+        "MinimumMultiplicity.InventoryTheorem.MaximalShadow",
+        "MinimumMultiplicity.AllocationTheory.ChartMarkedPorts"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.HouseRelease": {
+      "sha256": "1b8f4f08ca35399320a58614f839abfc6e80655e8e4072b4562e5b9d555a2316",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.FixedReceiptLaw"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.PairReleasePhysical": {
+      "sha256": "ba0196102efb5bae1c359e9acd41524e85c46a3590ecbcce725260b7c223a6d0",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.HouseRelease"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.PairReleaseMarket": {
+      "sha256": "1dd505a901e5b71d44a00daffc5145eb100d24a16173bae78b00e031c60c6935",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.PairReleasePhysical"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.PairTailDeal": {
+      "sha256": "0d4351f2049161a359915205d8b40530bf750b1d35c7efb3d4ce4a6e990d7a69",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.PairReleaseMarket"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.SingletonTerminal": {
+      "sha256": "2966e4120b439e4ffac0d3e5ccb1400585cc67a0652d41ae88d53835fbc61120",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.HouseRelease",
+        "MinimumMultiplicity.AllocationTheory.TerminalStock"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.PairTerminal": {
+      "sha256": "ba5e77accfe8d321af4e7a83455d96b026ee9772f4714283428c8cafd5ecad74",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.PairTailDeal",
+        "MinimumMultiplicity.AllocationTheory.SingletonTerminal"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.Unmatched.Stock": {
+      "sha256": "845f761be88e505cd716787048930324df48d918e8b2514be8912d4480f2da1c",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.FreshSeat",
+        "MinimumMultiplicity.AllocationTheory.TerminalStock",
+        "MinimumMultiplicity.AllocationTheory.PairTerminal"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.Unmatched.HighReceipt": {
+      "sha256": "503b03b873c26d25d55fba092fa02578bd1fb4400b22557a49f5ebf7d21dac5b",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.Unmatched.Stock"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.Unmatched.CrossRow": {
+      "sha256": "1a91ba9d0f147a72648f598e61b1767d635f670ea699601db2e2111612533aec",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.Unmatched.HighReceipt",
+        "MinimumMultiplicity.AllocationTheory.FixedReceiptLaw",
+        "MinimumMultiplicity.AllocationTheory.FreshSeat"
+      ]
+    },
+    "MinimumMultiplicity.Stationary.MinimalTop": {
+      "sha256": "ba8519ba669489bbfdab02055812257d5d55c57e0e82e14e92aa7b78d028254f",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.Unmatched.CrossRow",
+        "MinimumMultiplicity.AllocationTheory.StableSeat"
+      ]
+    },
+    "MinimumMultiplicity.Stationary.HalfStock": {
+      "sha256": "39d3d61f07cbdc5c1decbfd42b5ff18740c192b518ceaddce4be68bf47d9c6c4",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TwoRowCompletion"
+      ]
+    },
+    "MinimumMultiplicity.Stationary.TerminalReserve": {
+      "sha256": "e4c48bf4ada40a5b1bf3e23b7ed18f2043e47d63a300d095b45f615afb18e871",
+      "imports": [
+        "MinimumMultiplicity.Stationary.HalfStock",
+        "MinimumMultiplicity.AllocationTheory.StableSeat"
+      ]
+    },
+    "MinimumMultiplicity.Stationary.RawReserve": {
+      "sha256": "4488537e824ec95da392e05a39befa0e18d62183a2a3abb9a16d8602e525bb93",
+      "imports": [
+        "MinimumMultiplicity.Stationary.TerminalReserve",
+        "MinimumMultiplicity.AllocationTheory.Unmatched.CrossRow"
+      ]
+    },
+    "MinimumMultiplicity.Stationary.OneLow": {
+      "sha256": "d458b7deae7ff0d052ce43ce9f005e73dc1036d2205acffc27e0d4b841dc9122",
+      "imports": [
+        "MinimumMultiplicity.Stationary.RawReserve",
+        "MinimumMultiplicity.AllocationTheory.CrossingBankExact"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ObserverExchange": {
+      "sha256": "77eef9634f335ac295a5cbcc04d38c7340c3adf7128c7bbb06fbe11520939c8d",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.SingletonTerminal"
+      ]
+    },
+    "MinimumMultiplicity.Stationary.NoUnmatched": {
+      "sha256": "65b461614b28a1bad5d1e4dc36fdeae17d8a805d6b22d2efd415949834cdf624",
+      "imports": [
+        "MinimumMultiplicity.Stationary.MinimalTop",
+        "MinimumMultiplicity.Stationary.OneLow",
+        "MinimumMultiplicity.AllocationTheory.ObserverExchange"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TwoMarksNormalize": {
+      "sha256": "8d624fec31bc88641857618fc6b93a8d4000921862d1b78b2e8c6c44f04faa5a",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.MatchedMoving",
+        "Mathlib.Algebra.Group.End"
+      ]
+    },
+    "MinimumMultiplicity.PartitionGeometry.GenuineQuotePair": {
+      "sha256": "36221de68a24bca63d75840168b2d3feeb0ee1be498facfe2abc1dac496436f7",
+      "imports": [
+        "MinimumMultiplicity.Stationary.NoUnmatched",
+        "MinimumMultiplicity.AllocationTheory.ChartQuote",
+        "MinimumMultiplicity.AllocationTheory.TwoMarksNormalize"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.GuardedHouse": {
+      "sha256": "bb41edea293a797046e21c8dbb15a9e3c9fed42a3820687de603be9d547fd745",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.TwoCuts"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.PhysicalHouse": {
+      "sha256": "8a06bee5022b2610389867f530c87e1d45685f13b16563e16c41fc8591fc4fe7",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.GuardedHouse"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseCone": {
+      "sha256": "3cb59722db799dfcfe28e360b0595f941e2ae569087c23878ba910c2709bb4d9",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.PhysicalHouse"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseMount": {
+      "sha256": "8d50f39cba92a645b9bba64b77d57e242d1d4a1f70715d03d2bf066e8119759c",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseMarkers": {
+      "sha256": "d05bce619f7f8d1bb307c701fd4534ad60faebe727a3ac157de2000df1242efa",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseMount"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeBig0": {
+      "sha256": "0a9622ca96a98d4c68d27ecea844f50ee8dc2742f27cbf2b9b227a89a56681ac",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeBig1": {
+      "sha256": "ea2ec7fbdff9480e0fba85f8c28835f892f79a0b035c15d09d1a234b1de5f9db",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeBig2": {
+      "sha256": "385dec9f83d0af53a1d3f921f77803018bc82d2b7648c6156767b159a3684447",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeBig3": {
+      "sha256": "a598846e64ded04d53d0586617783dc747acbd449b43d03bb5ad71969320ed56",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeBig4": {
+      "sha256": "ddeb515dd9d4c273115ef90523f05dbe97d7330f32bb5648aec78c94f36965e0",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeBig5": {
+      "sha256": "d69d15d8792af223e21caceaea35607c25eb94b0049761794742c9f31c45dcb5",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeBig6": {
+      "sha256": "8e23b60068286ebbf6d396174dcc4477ecf106772c219b7dec6e56952115e7a8",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeBig7": {
+      "sha256": "ae7330831fe97f45b0870c95bf31bb1ab5596c96e6849212ccc63f5f766e110b",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeBig8": {
+      "sha256": "b1b781322d0c251da1e0921df92c3fd851d256e04f010a0d04850ba70dccee05",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeBig9": {
+      "sha256": "654dcee66f5f18997c162f71c086198c5d9d1d0f3b6249f32fe5e5d3bdfaa423",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeBig10": {
+      "sha256": "cb0bb0dfb33d0bfa6a231f6e75d1e458fa3b1c7908fe7c6dedae40a4e303ab32",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeBig11": {
+      "sha256": "e11237c558694904efc4e90189a05a54af261a6595fa448632a1f54f7d3315a2",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeBig12": {
+      "sha256": "28263072d202dafd2a4418a0017b3bcdb5a7ddb23b48efd5fcbac062abd7ef17",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeBig": {
+      "sha256": "1320174d5f86c7769d6b4375ea6af2f611fcb93b1d2d0113c4b21050c862c6b0",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseConeBig0",
+        "MinimumMultiplicity.ValuationTools.HouseConeBig1",
+        "MinimumMultiplicity.ValuationTools.HouseConeBig2",
+        "MinimumMultiplicity.ValuationTools.HouseConeBig3",
+        "MinimumMultiplicity.ValuationTools.HouseConeBig4",
+        "MinimumMultiplicity.ValuationTools.HouseConeBig5",
+        "MinimumMultiplicity.ValuationTools.HouseConeBig6",
+        "MinimumMultiplicity.ValuationTools.HouseConeBig7",
+        "MinimumMultiplicity.ValuationTools.HouseConeBig8",
+        "MinimumMultiplicity.ValuationTools.HouseConeBig9",
+        "MinimumMultiplicity.ValuationTools.HouseConeBig10",
+        "MinimumMultiplicity.ValuationTools.HouseConeBig11",
+        "MinimumMultiplicity.ValuationTools.HouseConeBig12"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall0": {
+      "sha256": "124ee312dc6afc35c8de225ba8530dec243ee12f6a18fee97fe636577ca1cfe6",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall1": {
+      "sha256": "53c08a6897e4e4b8954705aa5d74af0be553cde8915245e69971c354a977a5aa",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall2": {
+      "sha256": "1b050dc77e193e2cf87fd68760dfc8e5e6778df124e59768695fcf65bd0c1263",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall3": {
+      "sha256": "8270b20ce32f5e0203927622575a3735a2158ca87a201a79caa99ad07b734af1",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall4": {
+      "sha256": "6156f28124e65728f553c2534e5f7253462a4edac4090c28c9bd126863a3907e",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall5": {
+      "sha256": "cecd22921d28a4e2aa7a4ed0d8cd091bab0af1fe9edf12a2f46ad537ac2c97db",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall6": {
+      "sha256": "370cb491ce6922cf6ec8150c0262d18cda14b2870b960792dca948423a4cc77a",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall7": {
+      "sha256": "cf410ee9f351d937b92c3031bb84988035b07130d21b03ef08367b71e3e78cfd",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall8": {
+      "sha256": "00ce60cc757f323026bd2e43c0de5c035a5b99a01cd40b352598c6e00e87273e",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall9": {
+      "sha256": "c26c9edec5b22378ef25c6784ee9c518e041bebd4acbe031b394754b510dd09a",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall10": {
+      "sha256": "319fda22edf472d9ba3bbd59dd914c8746325e4c77ec41a2a6eb18be649a5409",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseCone"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseConeSmall": {
+      "sha256": "4f85aaefc52333888358e07afa689f9c2ad6cadc104af1045a236a3e6d82051e",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseConeSmall0",
+        "MinimumMultiplicity.ValuationTools.HouseConeSmall1",
+        "MinimumMultiplicity.ValuationTools.HouseConeSmall2",
+        "MinimumMultiplicity.ValuationTools.HouseConeSmall3",
+        "MinimumMultiplicity.ValuationTools.HouseConeSmall4",
+        "MinimumMultiplicity.ValuationTools.HouseConeSmall5",
+        "MinimumMultiplicity.ValuationTools.HouseConeSmall6",
+        "MinimumMultiplicity.ValuationTools.HouseConeSmall7",
+        "MinimumMultiplicity.ValuationTools.HouseConeSmall8",
+        "MinimumMultiplicity.ValuationTools.HouseConeSmall9",
+        "MinimumMultiplicity.ValuationTools.HouseConeSmall10"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.TwoSingletons": {
+      "sha256": "5f634dab18ef9df12670d799a9ff1f0a59ebd51e24d05055191f09814c22ee96",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseMarkers",
+        "MinimumMultiplicity.ValuationTools.HouseConeBig",
+        "MinimumMultiplicity.ValuationTools.HouseConeSmall"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.TwoSingletonsPhysical": {
+      "sha256": "15bbf76c9c1ebbd18835256cd3338cfe593ec7849162a546a82f7bab145a3b01",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.TwoSingletons"
+      ]
+    },
+    "MinimumMultiplicity.Singletons.SingletonCriteria": {
+      "sha256": "4e7e3b21e1e7b45b0460c3854ea763ed9d32700f1d5be55f41a54f539a3b93b1",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.TwoSingletonsPhysical",
+        "MinimumMultiplicity.AllocationTheory.CertifiedTwo",
+        "MinimumMultiplicity.AllocationTheory.TwoRowCompletion"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.NoCommon.SingleOutsiderVeto": {
+      "sha256": "635f29ff30f7dafe114d453a61b48e08e5a7a1e99afd15e60c834c3adba2f447",
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Basic.Real.Basic"
+      ]
+    },
+    "MinimumMultiplicity.Singletons.StationaryMatched": {
+      "sha256": "b9e65d795754e39d0e92972a7d6010ce9118bf5be5c4b9b42de3e1055298fe84",
+      "imports": [
+        "MinimumMultiplicity.Singletons.SingletonCriteria",
+        "MinimumMultiplicity.AllocationTheory.NoCommon.SingleOutsiderVeto"
+      ]
+    },
+    "MinimumMultiplicity.Singletons.PriceCuts": {
+      "sha256": "60946aa4d9da57547f55bf23dd9d0ec2efed6265db66bdc3037b2477b9a3f89d",
+      "imports": [
+        "MinimumMultiplicity.Singletons.StationaryMatched",
+        "MinimumMultiplicity.AllocationTheory.FloorTrim",
+        "MinimumMultiplicity.AllocationTheory.DividerTicket"
+      ]
+    },
+    "MinimumMultiplicity.Singletons.TrueMarks": {
+      "sha256": "966ab3d97eddd1ab9742988e155e9b54d0db1036c2cba38ba783d8f302f518fc",
+      "imports": [
+        "MinimumMultiplicity.Singletons.PriceCuts"
+      ]
+    },
+    "MinimumMultiplicity.Singletons.Permuted": {
+      "sha256": "77bf118f1aa29a076d6e2919334cca588824527ef017e5b4588948eb0d779e72",
+      "imports": [
+        "MinimumMultiplicity.Singletons.TrueMarks"
+      ]
+    },
+    "MinimumMultiplicity.Singletons.ScalarCutter": {
+      "sha256": "545f009abf0d5dc876478ed985dafe89e7d1aa9b92a613a38340c6c8bddb4ed2",
+      "imports": [
+        "MinimumMultiplicity.Singletons.TrueMarks"
+      ]
+    },
+    "MinimumMultiplicity.Singletons.Transposed": {
+      "sha256": "07107d7e4a4eba4f956e7e0d6b0f0c803b525e525ddb282377136591c3bc41ae",
+      "imports": [
+        "MinimumMultiplicity.Singletons.Permuted",
+        "MinimumMultiplicity.Singletons.ScalarCutter"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TwoMarkerBid": {
+      "sha256": "af22f99973dd45eb422a3e35066ed757087490dc0f50d741bce1d621cf0992f6",
+      "imports": [
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Tactic.Push"
+      ]
+    },
+    "MinimumMultiplicity.Singletons.Shifted": {
+      "sha256": "6f870b473e05644504a0e1b846d5c5d67083c7f6f1bd16574ed6cd9096e0e368",
+      "imports": [
+        "MinimumMultiplicity.Singletons.TrueMarks",
+        "MinimumMultiplicity.AllocationTheory.TwoMarkerBid"
+      ]
+    },
+    "MinimumMultiplicity.Singletons.Changing": {
+      "sha256": "e32be095fc8a872941b0c949da56d0b17edbe9b58f862f98bfb4074b279b3020",
+      "imports": [
+        "MinimumMultiplicity.Singletons.TrueMarks"
+      ]
+    },
+    "MinimumMultiplicity.Singletons.OneBare": {
+      "sha256": "b5ada20ced633ac53bac1664f72cb75a2476ceed9432b0925e6b36dc34336690",
+      "imports": [
+        "MinimumMultiplicity.Singletons.Transposed",
+        "MinimumMultiplicity.Singletons.Shifted",
+        "MinimumMultiplicity.Singletons.Changing"
+      ]
+    },
+    "MinimumMultiplicity.SingletonDonation.PureDonationCore": {
+      "sha256": "e1d1b48d5ad613c9939174d4e74f9eacad66a936dc677c7b65ee09a968a1b04b",
+      "imports": [
+        "MinimumMultiplicity.Singletons.SingletonCriteria"
+      ]
+    },
+    "MinimumMultiplicity.SingletonDonation.PureDonationRecuts": {
+      "sha256": "222e2297d21efd653c2766748544a380edbae83160bc6c6cc41819ec7a739d6f",
+      "imports": [
+        "MinimumMultiplicity.SingletonDonation.PureDonationCore"
+      ]
+    },
+    "MinimumMultiplicity.SingletonDonation.PureDonationMain": {
+      "sha256": "6c63c6a6e1d0365f7e95202621c84606180172ac7be8b79b20bfe13526206114",
+      "imports": [
+        "MinimumMultiplicity.SingletonDonation.PureDonationRecuts"
+      ]
+    },
+    "MinimumMultiplicity.SingletonDonation.PureDonationFloorRule": {
+      "sha256": "b11e4831c5ef40f3e71f72e987d50cece02ff3042f76338047ff8836c8b8e380",
+      "imports": [
+        "MinimumMultiplicity.SingletonDonation.PureDonationMain",
+        "MinimumMultiplicity.AllocationTheory.FloorTrim"
+      ]
+    },
+    "MinimumMultiplicity.Singletons.OneBareJoint": {
+      "sha256": "ad2c5fc2b105c44b415a74ecf61b210a49f70873938774da47b1a8ba07ed1cf0",
+      "imports": [
+        "MinimumMultiplicity.Singletons.OneBare",
+        "MinimumMultiplicity.SingletonDonation.PureDonationFloorRule"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.StationarySwitch": {
+      "sha256": "70cb19895223cad4d4e76345bd5f49b6069e6dbaaac40276892539fd4c372ba8",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RowPotentialTools"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ReceiptTicketCore": {
+      "sha256": "dbfdae317d3a33b7fd1ec4d60a7fe39280de6b522fd190257ad85104beda3758",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RowPotentialPermute",
+        "MinimumMultiplicity.AllocationTheory.TwoRowCompletion",
+        "MinimumMultiplicity.AllocationTheory.TwoAllInventory",
+        "MinimumMultiplicity.AllocationTheory.StationarySwitch"
+      ]
+    },
+    "MinimumMultiplicity.ExteriorGeometry.TwoFloors": {
+      "sha256": "853bdd2d4ef006aeb33dda4450abd863a84fe94d188f8b04a69fae5480db93e9",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.DividerTicket"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.UniqueDoubleBoard": {
+      "sha256": "ddffefb4d397eb8ed51e5fed75e5acae2bd63bfb1dc93b12a45cf692d965beb3",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.DoubleBoardWidth"
+      ]
+    },
+    "MinimumMultiplicity.ExteriorGeometry.UniqueHigh": {
+      "sha256": "828ddf11a8f2003b7e9a94606f8a1dbd3db612f6d3e57272b500b56f961568fa",
+      "imports": [
+        "MinimumMultiplicity.ExteriorGeometry.TwoFloors",
+        "MinimumMultiplicity.AllocationTheory.UniqueDoubleBoard"
+      ]
+    },
+    "MinimumMultiplicity.ExteriorGeometry.CycleHead": {
+      "sha256": "7d5b989dab53710d2eb4aea226a121cb867b478d943da93c7e4ab012232c8d3f",
+      "imports": [
+        "MinimumMultiplicity.ExteriorGeometry.UniqueHigh"
+      ]
+    },
+    "MinimumMultiplicity.ExteriorGeometry.PhysicalRoll": {
+      "sha256": "95cffbaea88ca56e1c825611f02c5df436b58aacb893b1706bc341e571a930c0",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.UniqueDoubleBoard"
+      ]
+    },
+    "MinimumMultiplicity.PartitionGeometry.ThreeCycle": {
+      "sha256": "4926054630483ac49a11209914755179c41023bd6a93e5e2a085c213b40f465d",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.MatchedMoving",
+        "MinimumMultiplicity.AllocationTheory.CertifiedTwo",
+        "MinimumMultiplicity.Singletons.OneBareJoint",
+        "MinimumMultiplicity.AllocationTheory.ReceiptTicketCore",
+        "MinimumMultiplicity.ExteriorGeometry.CycleHead",
+        "MinimumMultiplicity.AllocationTheory.TwoMarksNormalize",
+        "MinimumMultiplicity.ExteriorGeometry.PhysicalRoll"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TranspositionRoster": {
+      "sha256": "b3765b5a10f1704e64f2f31b8a525650b236692806b2f4b31142b8faa2adb988",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.StableSeatAll"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TranspositionDonation": {
+      "sha256": "d177f8d57510f40e9db00b1274d72d33fc9ae80252101b85f82cc03b0d268af5",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TranspositionRoster"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TranspositionDivision": {
+      "sha256": "d9d78136fda3a0b616d5d241c29bcc12abdb4a2dd29f4e9cd6cca2d5c4100e54",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TranspositionDonation"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TranspositionCrossing": {
+      "sha256": "7a7f09e63adb0020f84aa3ab43df2a76f88c4f28f0960ddc47a1a04edb3dab45",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TranspositionDivision"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TranspositionFinish": {
+      "sha256": "57b95c89114bfedf7f2b2d57bcf9b6c64c817af4c1d2430c23802e4c0369d7f3",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TranspositionCrossing"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TranspositionQuotes": {
+      "sha256": "778dfdcf2310f2023c7393d2bd987e3031453a4ab47db72039d3a0e6d986d296",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TranspositionRoster",
+        "MinimumMultiplicity.AllocationTheory.RowPotentialTools"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TranspositionComplete": {
+      "sha256": "8314c40dfbbf99819f2cdaf033a256d7c495a033e314269e712fd80a5132f36a",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TranspositionFinish",
+        "MinimumMultiplicity.AllocationTheory.TranspositionQuotes"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.FamilyMarket": {
+      "sha256": "01d70d9b0e52587af6065838db21c2579307807de664f701758cb87c3ec7482e",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseMount"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.FamilyPhysical": {
+      "sha256": "0a9643ed9a8309cc6b8dc243c08545526fa5e0dcf4766438b9664b4a25459f64",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FamilyMarket"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.Family00": {
+      "sha256": "5e4bb42aad01e19ca02477773c6213b38e59f12a6a28d5253474bdd17d2ce910",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FamilyMarket"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.Family01": {
+      "sha256": "ee96dbe49050de16e14bd35c85798ca56d9fd3525a47e34521f0516d5a8892b4",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FamilyMarket"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.Family02": {
+      "sha256": "f978daeeeec06491fcf897414011a5df23c9976b4b8ccba2d5e5d47df9e0f02b",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FamilyMarket"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.Family10": {
+      "sha256": "11dc4003c8871f18aaaa236095c3785a620e9cdda873accd891fa12e284c461e",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FamilyMarket"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.Family11": {
+      "sha256": "724e4423e3718d3689e55c5c7e092d9dc17831aa56a33c51bbc95d0ccaf731bb",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FamilyMarket"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.Family12": {
+      "sha256": "90478299bf34a68fb4f969ce42b9de3914eda03ddeb064c6447acf22b8cd6d25",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FamilyMarket"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.Family20": {
+      "sha256": "816823d42570b06086fd185e39cc36587de8e63792f916a218500e86d13d19a7",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FamilyMarket"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.Family21": {
+      "sha256": "3f775e88080335c44c5969c7eaa0c69d6bef4b8792c36cd1334b6b3e1059c8d8",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FamilyMarket"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.Family22": {
+      "sha256": "bb71a8bdf595fd71c48671b99797b03e43c5ffd581f4f358bf230f0ed02c6f32",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FamilyMarket"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.FamilyLedger": {
+      "sha256": "b451aefac82f784a1a0ae8c8fbc90a116be3e55b79a81801292105c94c910bbe",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.Family00",
+        "MinimumMultiplicity.ValuationTools.Family01",
+        "MinimumMultiplicity.ValuationTools.Family02",
+        "MinimumMultiplicity.ValuationTools.Family10",
+        "MinimumMultiplicity.ValuationTools.Family11",
+        "MinimumMultiplicity.ValuationTools.Family12",
+        "MinimumMultiplicity.ValuationTools.Family20",
+        "MinimumMultiplicity.ValuationTools.Family21",
+        "MinimumMultiplicity.ValuationTools.Family22"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.AllRungsUpper": {
+      "sha256": "562f9c02987b7581cc65158b4d92c6b965d5963e6751eef30961010aed51e3e7",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FamilyPhysical",
+        "MinimumMultiplicity.ValuationTools.FamilyLedger"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.FamilyPerturb": {
+      "sha256": "3a77e1283a3ec74781ad0990acf2a377e4d9eaf25ed47e6f8ce96a67eb9952b8",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.AllRungsUpper"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseClassMinimum": {
+      "sha256": "fb60e679060fcfc50b6d838d342408e5a9eb6f54ceb2f0a4c6edb0fdfebff6f1",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.AllRungsUpper",
+        "MinimumMultiplicity.ValuationTools.TwoSingletonsPhysical"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.HouseClassPositive": {
+      "sha256": "2c58e71c73ec30bbfc301570f65c9d25f4d0c4c45b6970f374477840cd0e8b5a",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FamilyPerturb",
+        "MinimumMultiplicity.ValuationTools.HouseClassMinimum"
+      ]
+    },
+    "MinimumMultiplicity.ValuationTools.EveryLargeInventory": {
+      "sha256": "e55b5470c0a9be0acf390618f9a737c856e822c6e799efc13dcd19f6d1fce3e0",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.HouseClassPositive"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.IncidenceInterface": {
+      "sha256": "0312d3b92654f42ba92c73191a027819009c492e888e3a177e1951fd5468ecab",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.CertifiedTwo",
+        "MinimumMultiplicity.ValuationTools.EveryLargeInventory",
+        "Mathlib.Data.Fintype.EquivFin"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.StrongPricing": {
+      "sha256": "34f766f0f04b0505b4513bb2d2c8c7b52ddc0593500edb23183fe0d0b672e8f4",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.IncidenceInterface"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ExactTwoBridge": {
+      "sha256": "9d2d05455335756e01e05389f847bbab70e3334763c488dd3aa8440b2e2c6da9",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.StrongPricing",
+        "MinimumMultiplicity.AllocationTheory.ThreeMaps"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.MatrixCatalogue": {
+      "sha256": "a650b0756763b81cd717b11790bb5aca8123bdbca8ca2b6a50c679a6ee3e4fff",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.IncidenceInterface",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Sigma"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.CanonicalMatrix": {
+      "sha256": "d41a7a32852998e4a5d4810e600c94c9022d1e99f0e97c99007d1c2f62d1be64",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.MatrixCatalogue"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RowContradiction": {
+      "sha256": "8a7c304a68361d418dc14f976a5a877a79e4e6eb1b58b378e52ebec6f4580ad0",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.CanonicalMatrix"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RowExits": {
+      "sha256": "c0f8530362a53260a39739eca1468900fc88063875e7a14fb8e824e260b34ecf",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RowContradiction"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.MonotoneTransport": {
+      "sha256": "77e4322fe2ad50b64260eb5b463b495fd1d297a08b8f4908e8823392627132a7",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RowExits",
+        "MinimumMultiplicity.AllocationTheory.ThreeMaps"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TwoChoiceLedger": {
+      "sha256": "0bfe67967d87a92a1fbf9d219287b4d00ddc7ed69857f8518982f98739a4af3f",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.MonotoneTransport"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChoicePair0": {
+      "sha256": "0a896d134b2e02d78c1a72e3fe74e14332e3d67247e9f9be7c27c21db434bb5d",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TwoChoiceLedger"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChoicePair1": {
+      "sha256": "0d99260f17933c19adac9f88243f25e1cad2d975f5fbf7d325d63198d0e50696",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TwoChoiceLedger"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChoicePair2": {
+      "sha256": "7136be2542f917681f2080c8cc64a5bab9b9391d2a4e751157e33258f0d8f9cc",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TwoChoiceLedger"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChoicePair3": {
+      "sha256": "62b6907f886047eef997ed3460beeaee1722ba6a9abf00578863affd80e5808a",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TwoChoiceLedger"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChoicePair4": {
+      "sha256": "acf28b83b00afbac3f0d05f79a56ab39af8b5c5d1acc249c14013f1a4f5c029e",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TwoChoiceLedger"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChoicePair5": {
+      "sha256": "907917c09f79c81085bdf3bc59b5c6aa482518b73d0280ab5cf059c14b397ee2",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TwoChoiceLedger"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChoicePair6": {
+      "sha256": "f7a17119960128c1c77e7041ae8080a7e9c625ab99519ada28753f67b4d106fd",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TwoChoiceLedger"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TwoChoice": {
+      "sha256": "33ac2882672f0d092c995af1f5ee4596da1ce21e814c32c7960c0ea74dfa36d3",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ChoicePair0",
+        "MinimumMultiplicity.AllocationTheory.ChoicePair1",
+        "MinimumMultiplicity.AllocationTheory.ChoicePair2",
+        "MinimumMultiplicity.AllocationTheory.ChoicePair3",
+        "MinimumMultiplicity.AllocationTheory.ChoicePair4",
+        "MinimumMultiplicity.AllocationTheory.ChoicePair5",
+        "MinimumMultiplicity.AllocationTheory.ChoicePair6"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.AssemblyPorts": {
+      "sha256": "19c339763da1a1a68ef03562be11339d689ef295dc1f8a8638ba658a9c416bb9",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ExactTwoBridge",
+        "MinimumMultiplicity.AllocationTheory.TwoChoice"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.MarkedPorts": {
+      "sha256": "6756566cac0c5e03721ce95bcc7736f16f574898f880aefe8ffd389902b3b030",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.AssemblyPorts",
+        "MinimumMultiplicity.AllocationTheory.PotentialRestriction"
+      ]
+    },
+    "MinimumMultiplicity.ExteriorGeometry.ActualMarks": {
+      "sha256": "11af372d576c1302ac2f820a0e9796112bd747bb4a7a0745732874c79a45a223",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ChartMarkedPorts",
+        "MinimumMultiplicity.AllocationTheory.MarkedPorts"
+      ]
+    },
+    "MinimumMultiplicity.PartitionGeometry.PhysicalPartition": {
+      "sha256": "43a60797e416c78a25f4664502bccfe2d68fbe8c75517a5b3ac0a3e2c18dbd94",
+      "imports": [
+        "MinimumMultiplicity.PartitionGeometry.ThreeCycle",
+        "MinimumMultiplicity.AllocationTheory.TranspositionComplete",
+        "MinimumMultiplicity.AllocationTheory.ChartQuote",
+        "MinimumMultiplicity.ExteriorGeometry.ActualMarks"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChartTicketCore": {
+      "sha256": "a8780b066e4730d21b5e11d34a80689b91bb89e75db917b70762a29cd9799abf",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ChartQuote",
+        "MinimumMultiplicity.AllocationTheory.ReceiptTicketCore",
+        "MinimumMultiplicity.AllocationTheory.ThreeMaps"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChartStationaryOrigins": {
+      "sha256": "3c4f8b8f9348f807dfbd9915a90298b21bfd3a289d7b6dddd719051f71becede",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ChartTicketCore",
+        "MinimumMultiplicity.AllocationTheory.ChartMarkedPorts",
+        "MinimumMultiplicity.AllocationTheory.UniqueDoubleBoard"
+      ]
+    },
+    "MinimumMultiplicity.ExteriorGeometry.MixedLarge": {
+      "sha256": "957d37a6a7316d08283efd9975a369d19bc68789f68e6e76d504b15b51b0a26c",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ChartTicketCore",
+        "MinimumMultiplicity.AllocationTheory.ChartStationaryOrigins"
+      ]
+    },
+    "MinimumMultiplicity.ExteriorGeometry.MixedSmallStock": {
+      "sha256": "9dca3356482684424ba684f029f5d47f3cf6b99619ff34857c1b33c5c8297a6c",
+      "imports": [
+        "MinimumMultiplicity.ExteriorGeometry.MixedLarge",
+        "MinimumMultiplicity.AllocationTheory.ReceiptTicketCore",
+        "MinimumMultiplicity.AllocationTheory.RigidLeaf"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChartCoseat": {
+      "sha256": "31af0808e5953c2b791459f85d51f54e5b0decab5529d2f4f87d6aef06af4ca7",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ChartTicketCore",
+        "MinimumMultiplicity.AllocationTheory.ExactCoseats"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChartCrossing": {
+      "sha256": "a40b131397e076e11b2d12a280684c97ffbdbef2dbef2351de525a768d00bc68",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ChartCoseat"
+      ]
+    },
+    "MinimumMultiplicity.ExteriorGeometry.MixedSmallCup": {
+      "sha256": "a251859688212de73bece54a5c9ce6ae0fb6cdaff2542415d9adafaca56ae9bd",
+      "imports": [
+        "MinimumMultiplicity.ExteriorGeometry.MixedSmallStock",
+        "MinimumMultiplicity.AllocationTheory.ExactSender",
+        "MinimumMultiplicity.AllocationTheory.ChartCoseat",
+        "MinimumMultiplicity.AllocationTheory.ChartCrossing"
+      ]
+    },
+    "MinimumMultiplicity.ExteriorGeometry.MixedVeto": {
+      "sha256": "dd51508bb134e178ff730817d27ed283d9ee858807ff6530bd4c3e9ce09b47b7",
+      "imports": [
+        "MinimumMultiplicity.ExteriorGeometry.MixedSmallCup"
+      ]
+    },
+    "MinimumMultiplicity.ExteriorGeometry.MixedCross": {
+      "sha256": "71a7e020cb8fdbbe7030f01bfec528b44a298af5d6a82fd14844bea88841e4c9",
+      "imports": [
+        "MinimumMultiplicity.ExteriorGeometry.MixedVeto"
+      ]
+    },
+    "MinimumMultiplicity.ExteriorGeometry.MixedBank": {
+      "sha256": "eb54628d64aa00aa8d50a9ab95da69154b500d9a5f699f966bdbd3f3d17efdf3",
+      "imports": [
+        "MinimumMultiplicity.ExteriorGeometry.MixedCross"
+      ]
+    },
+    "MinimumMultiplicity.ExteriorGeometry.MixedSmaller": {
+      "sha256": "37027a8311ebbaa56fa50108d8f0430a4845835c47bb1e8906681703a0b01580",
+      "imports": [
+        "MinimumMultiplicity.ExteriorGeometry.MixedBank"
+      ]
+    },
+    "MinimumMultiplicity.ExteriorGeometry.MixedLayout": {
+      "sha256": "d2b6468b24e52955c0de109e571096ab6f9ea9aa176dfd990f839387ce3c8495",
+      "imports": [
+        "MinimumMultiplicity.ExteriorGeometry.MixedCross"
+      ]
+    },
+    "MinimumMultiplicity.ExteriorGeometry.MixedDoor": {
+      "sha256": "08b6417147fdf3459e2cdb879e3228c9393d4436560c234c3c74f6fa8ed56e52",
+      "imports": [
+        "MinimumMultiplicity.ExteriorGeometry.MixedSmaller",
+        "MinimumMultiplicity.ExteriorGeometry.MixedLayout"
+      ]
+    },
+    "MinimumMultiplicity.PartitionGeometry.StationaryNoncross": {
+      "sha256": "4ece0eaf8875b38a1a6b89cf96fd360a8de2b95c875e225831033c22f1a7c0d6",
+      "imports": [
+        "MinimumMultiplicity.PartitionGeometry.PhysicalPartition",
+        "MinimumMultiplicity.ExteriorGeometry.MixedDoor"
+      ]
+    },
+    "MinimumMultiplicity.StationaryInterpolation": {
+      "sha256": "b2e981e185505917c87ae3b3c0b0968b86e6c120bda0f1cf36f2bce95f350fd2",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ChartQuote",
+        "MinimumMultiplicity.AllocationTheory.MatchedMoving"
+      ]
+    },
+    "MinimumMultiplicity.PartitionGeometry.NoncrossingClassification": {
+      "sha256": "11845fa9235fec0ea470d979c243ba67cfc63b4f9455ac9e93abb780d66a8c3d",
+      "imports": [
+        "MinimumMultiplicity.PartitionGeometry.StationaryNoncross",
+        "MinimumMultiplicity.StationaryInterpolation"
+      ]
+    },
+    "MinimumMultiplicity.PartitionGeometry.StationaryNoncrossing": {
+      "sha256": "098d86134db80852b2b601a9525f8ffe365b1fd68495fe62d886ee25c360fa90",
+      "imports": [
+        "MinimumMultiplicity.PartitionGeometry.NoncrossingClassification",
+        "MinimumMultiplicity.InventoryTheorem.DoubleShadow"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RotationNoCross": {
+      "sha256": "ff9aed02bc41f6b247539778bf5fb176a5d71b61a45d2fcf1c4913168d26c913",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ChartStationaryOrigins"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RotationRigidBudget": {
+      "sha256": "cef40f2c84f172bf431fba9c84ffee91a21ced3d0fa16fbdbfbbeff5b9d54205",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RotationNoCross"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RotationBothRigid": {
+      "sha256": "b82765ebba8435dfb9f8d05270ca47766bd3b515195e7e4fc93751e6eda2ec59",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RotationNoCross",
+        "MinimumMultiplicity.AllocationTheory.RotationRigidBudget"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChartDoubleFloor": {
+      "sha256": "c861e20f6794801f1dfb20388c488f7e703f460a8af46ad4c98a4a8b5799dea4",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RigidLeaf",
+        "MinimumMultiplicity.AllocationTheory.ChartCrossing"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChartMarkerDouble": {
+      "sha256": "a3bfde550e936d65f1a71280a1bb0a56a3ab314bbcc3de10c4d84a1d25525e80",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ChartDoubleFloor"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RotationSoleBudget": {
+      "sha256": "c18ddf7b3f46907a54564eca9ec3ccbd0b9a81db75f0539ae878318f0d1f60b8",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RotationBothRigid",
+        "MinimumMultiplicity.AllocationTheory.ChartMarkerDouble"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RotationFourSides": {
+      "sha256": "884062484501448b26308ca6671beadd93303a5bb23b25d4ee3407bbc98e865b",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RotationSoleBudget"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.NoCommonTriple": {
+      "sha256": "a9a5ad14bcd33febf4070a7a83330f35fb4cac8a28e31cc48b801b77401077e6",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.UniqueDoubleBoard",
+        "MinimumMultiplicity.AllocationTheory.TwoMarksNormalize"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.NoCommonPathNormalize": {
+      "sha256": "edfe2a451cd4b99f57258f48f8dc096996684c41422fc7c65294a0cf346a4282",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.NoCommonTriple"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.MovingSupportPlus": {
+      "sha256": "93023777be3e477ec7d03fd0da3399cd7e32885bf80e8aa71644b46894f625fc",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.NoCommonTriple"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.MarkedParcelStock": {
+      "sha256": "d967db1f52d0e6a77bb9ff8e61e28922254fb00532a0495082e87f48f9bff614",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.NoCommonPathNormalize",
+        "MinimumMultiplicity.AllocationTheory.MovingSupportPlus"
+      ]
+    },
+    "MinimumMultiplicity.IntegralBounds.Clause": {
+      "sha256": "bef487b109b7e4762e039f34d6ecf0c58ebabea9011ca4724ad5667762694c46",
+      "imports": [
+        "Std"
+      ]
+    },
+    "MinimumMultiplicity.IntegralBounds.Farkas": {
+      "sha256": "e60f597060d5d90dc4a7781ef1ab8b6afe1cd48cdae82f91a31e1ace65387b33",
+      "imports": [
+        "MinimumMultiplicity.IntegralBounds.Clause",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ]
+    },
+    "MinimumMultiplicity.IntegralBounds.Bank": {
+      "sha256": "c6edb9195cc7cdf818677928f5b81a587163c046bf0e6bdce4f8576ef0b68da5",
+      "imports": [
+        "MinimumMultiplicity.IntegralBounds.Farkas"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.NineMask": {
+      "sha256": "f1ad42a5ce30f76464b952c3416cbd6db7f1433090efd9ca7a6aa069ac378d69",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ReceiptTicketCore",
+        "MinimumMultiplicity.IntegralBounds.Bank"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ExtendedMovingMask": {
+      "sha256": "5420a3a4364a46ad6a5980a637322b52b295497f6f639368042c3c189e623803",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.NineMask"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.MovingChartLicences": {
+      "sha256": "23777d58be98f248931e1179528734b08994e80d0b44b243a7afff2f7a9cf3f4",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.MarkedParcelStock",
+        "MinimumMultiplicity.AllocationTheory.ExtendedMovingMask",
+        "MinimumMultiplicity.AllocationTheory.ChartTicketCore"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.MovingMarkCash": {
+      "sha256": "71bd95186861a6c1fbdca04cc760499e20469fa09c1e76073f0e57e2953919f6",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.MovingChartLicences"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RotationTwinCash": {
+      "sha256": "fabc61b1982cb168c6be137d182ff4d79b5484ec24bea94bb68df5037d8ead2b",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RotationFourSides",
+        "MinimumMultiplicity.AllocationTheory.ChartStationaryOrigins",
+        "MinimumMultiplicity.AllocationTheory.MovingMarkCash"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RotationTwinDebt": {
+      "sha256": "28203ddd5adf2a69d8e036d30b8c674419ac7f947dbe654e768625fe092e2878",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RotationTwinCash"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RotationTwinFloor": {
+      "sha256": "c92cbf040f1f2cabb69089de1169995cfe0df1dd95367a2628be76d7a8f68512",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RotationTwinDebt"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RotationTwinForward": {
+      "sha256": "77bbc3e749752a1c2b322f45b08294783f00af55a76054d9f2654fe7330df74f",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RotationTwinFloor"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RotationTwinLevels": {
+      "sha256": "d931bd6c7fbba8fc399790dc6d13c8744f7ae1edf3db7469e0c8c415c48d7c1d",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RotationTwinCash"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RotationSwap": {
+      "sha256": "539e2c7680736c098be98f0ee8d9ba53742a29a8463fd6db4c412b26735dbd40",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ChartCoseat"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RotationAffordable": {
+      "sha256": "cadcebe30b8c8947d0cf11759e051de7bd2d6e7fe56a9d1fa37e123473eed9aa",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RotationSwap"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.RotationComplete": {
+      "sha256": "7b62065b38acaf9887226e054b3a19fb1649073f3bd363f6845f2a2212ab7a22",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RotationFourSides",
+        "MinimumMultiplicity.AllocationTheory.RotationTwinForward",
+        "MinimumMultiplicity.AllocationTheory.RotationTwinLevels",
+        "MinimumMultiplicity.AllocationTheory.RotationAffordable"
+      ]
+    },
+    "MinimumMultiplicity.InventoryTheorem.Dispatch": {
+      "sha256": "fd70d169ffbd0fd2cd6f6cf45a13434de75b02764e7ac29de986b967002c950d",
+      "imports": [
+        "MinimumMultiplicity.InventoryTheorem.DoubleShadow",
+        "MinimumMultiplicity.PartitionGeometry.GenuineQuotePair",
+        "MinimumMultiplicity.PartitionGeometry.StationaryNoncrossing",
+        "MinimumMultiplicity.AllocationTheory.RotationComplete"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.TwoHighFinish": {
+      "sha256": "c4b2908fb231112a826f8f761e03bc1f138fc95d69be3ffa78d1805488862727",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RowPotentialPermute",
+        "MinimumMultiplicity.AllocationTheory.ShadowRigid"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.MaskLicensing": {
+      "sha256": "292632af21ab09ffdd0b8341bae3c0f98f72a9c63edbcb0ba21c39f486044b7e",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.TwoHighFinish",
+        "MinimumMultiplicity.AllocationTheory.NineMask",
+        "MinimumMultiplicity.AllocationTheory.ChartTicketCore",
+        "MinimumMultiplicity.IntegralBounds.Clause"
+      ]
+    },
+    "MinimumMultiplicity.AllocationTheory.ChartFees": {
+      "sha256": "09acc59ffd198e2e42a68bace71de5208dbb8997729688a3b458b3afd818c806",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.MaskLicensing"
+      ]
+    },
+    "MinimumMultiplicity.Stationary.ExactMarkedCrossed": {
+      "sha256": "4fce15ba5f12b956a3d5bbd3b5ccff34cd5a88afbffc1af3ab5d3293dda2f42a",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.CrossedLeafCash",
+        "MinimumMultiplicity.AllocationTheory.RigidCrossed",
+        "MinimumMultiplicity.AllocationTheory.DoubleBoardWidth",
+        "MinimumMultiplicity.AllocationTheory.RowPotentialPermute",
+        "MinimumMultiplicity.AllocationTheory.StableSeatAll",
+        "MinimumMultiplicity.AllocationTheory.UniqueDoubleBoard",
+        "MinimumMultiplicity.AllocationTheory.ReceiptTicketCore",
+        "MinimumMultiplicity.AllocationTheory.RigidWidthBudget",
+        "MinimumMultiplicity.AllocationTheory.ChartFees",
+        "MinimumMultiplicity.AllocationTheory.ChartDoubleFloor",
+        "MinimumMultiplicity.AllocationTheory.RotationTwinForward"
+      ]
+    },
+    "MinimumMultiplicity.Stationary.OpposedMarkGraph": {
+      "sha256": "7b3caec5fa31f0259217dd7d8f2ef1cc02b99dad40b6ca4915c447fe61abca10",
+      "imports": [
+        "MinimumMultiplicity.Stationary.ExactMarkedCrossed"
+      ]
+    },
+    "MinimumMultiplicity.Stationary.StrictStraightTransfer": {
+      "sha256": "c3a9975ef800f1b8b555a70185c3dd98f97e0c7fdbd26a7238f57931ccd93e98",
+      "imports": [
+        "MinimumMultiplicity.Stationary.OpposedMarkGraph"
+      ]
+    },
+    "MinimumMultiplicity.Stationary.StationaryStrictCrossed": {
+      "sha256": "db0d321a4fdb288244279f63211dd1b23ca95e82577d6c48598068d66ae8b4e1",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.RigidPath",
+        "MinimumMultiplicity.AllocationTheory.ChartDoubleFloor",
+        "MinimumMultiplicity.AllocationTheory.RotationNoCross",
+        "MinimumMultiplicity.AllocationTheory.RigidWidthAssembly",
+        "MinimumMultiplicity.AllocationTheory.RotationTwinForward",
+        "MinimumMultiplicity.Stationary.StrictStraightTransfer",
+        "MinimumMultiplicity.InventoryTheorem.MaximalShadow",
+        "MinimumMultiplicity.AllocationTheory.ChartMarkedPorts"
+      ]
+    },
+    "MinimumMultiplicity.Stationary.StationaryGauge": {
+      "sha256": "9540835ec8163b18044f2775b77596b57e19f91d5000c5bcb7de94358b7eb156",
+      "imports": [
+        "MinimumMultiplicity.AllocationTheory.ChartStationaryOrigins",
+        "Mathlib.Data.Fin.VecNotation",
+        "MinimumMultiplicity.Stationary.ExactMarkedCrossed",
+        "MinimumMultiplicity.InventoryTheorem.DoubleShadow",
+        "MinimumMultiplicity.Stationary.StationaryStrictCrossed"
+      ]
+    },
+    "MinimumMultiplicity.Sharpness": {
+      "sha256": "6b70446489b6d25a2f3d11d36376abf25693cf585d5b2ec45db9fb01a4a6e077",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.EveryLargeInventory",
+        "MinimumMultiplicity.ValuationTools.FiniteRepricing"
+      ]
+    },
+    "MinimumMultiplicity.MinimumTransfer": {
+      "sha256": "0200b94d8bb51bb08c587e3cb74a19bca5844f491de115b060147cef03272cc3",
+      "imports": [
+        "MinimumMultiplicity.Singletons.OneBareJoint",
+        "MinimumMultiplicity.Sharpness",
+        "MinimumMultiplicity.AllocationTheory.MatchedMoving"
+      ]
+    },
+    "MinimumMultiplicity.LiteralEFX": {
+      "sha256": "f0afe21a2f745e5f125ce8da1e4f54d5c515cb0cb28a90a656a87de1e54695d5",
+      "imports": [
+        "MinimumMultiplicity.ValuationTools.FiniteRepricing"
+      ]
+    },
+    "MinimumMultiplicity.InventoryTheorem.Exact": {
+      "sha256": "a1770b9906bcf470a3a4a996f623ab6f30e7269bc6d31c50a80069d55434c937",
+      "imports": [
+        "MinimumMultiplicity.InventoryTheorem.Dispatch",
+        "MinimumMultiplicity.Stationary.StationaryGauge",
+        "MinimumMultiplicity.MinimumTransfer",
+        "MinimumMultiplicity.LiteralEFX"
+      ]
+    },
+    "MinimumMultiplicity": {
+      "sha256": "f012485951a4526baf29b0aa25863fec9385f57ba6ade8d807817c952be9adf3",
+      "imports": [
+        "MinimumMultiplicity.InventoryTheorem.Exact"
+      ]
+    }
+  }
+}

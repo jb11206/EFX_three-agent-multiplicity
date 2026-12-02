@@ -1,0 +1,16 @@
+{
+  "agent_count": 3,
+  "valuation_model": "nonnegative additive real valuations",
+  "allocation_labels": "goods and agents are labelled",
+  "complete": true,
+  "deletion_test": "each actual good in the other agent's bundle, including goods the observer prices at zero",
+  "finite_cases": [
+    {"goods": 6, "minimum": 3},
+    {"goods": 7, "minimum": 3},
+    {"goods": 8, "minimum": 3},
+    {"goods": 9, "minimum": 3}
+  ],
+  "general_case": {"least_goods": 4, "minimum": 3},
+  "sharp_witness_data": "sharp-witnesses.json",
+  "general_proof": "../proof/arbitrary-inventory.md"
+}

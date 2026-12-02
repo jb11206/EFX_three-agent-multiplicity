@@ -1,11 +1,19 @@
 # EFX_three-agent-multiplicity
+
 Three agents, four or more goods and exactly three EFX allocations in the worst case. Proved with the help of a tireless and suspiciously patient co-author.
 
-## Result
+## Exact Multiplicity of EFX Allocations for Three Agents with Additive Valuations
 
-For three agents with nonnegative additive valuations, every finite set of at least four indivisible goods admits at least three complete labelled EFX allocations. For each inventory size in that range, a positive integer valuation profile has exactly three.
+This repository accompanies the preprint of that title. For three agents with nonnegative additive valuations, every finite set of at least four indivisible goods admits at least three complete labelled EFX allocations. For each inventory size in that range, a strictly positive integer profile has exactly three.
 
-An EFX comparison removes each actual good from the other agent's bundle in turn, even if the observer values that good at zero. Owner maps are counted on the original labels.
+For EFX, each actual good is removed in turn from the other agent's bundle, including goods that the observer values at zero. The count distinguishes labelled owner maps, not just unordered partitions.
 
-- [The sharp family and its proof](proof/sharpness.md)
-- [The six-, seven-, eight- and nine-good witnesses](examples/README.md)
+| Material | Where to start |
+|:---|:---|
+| Manuscript | [PDF](manuscript/exact-multiplicity-three-agents.pdf) and [editable source](manuscript/README.md) |
+| Analytical reading route | [Proof guide](proof/arbitrary-inventory.md), [foundations](proof/foundations.md) and [sharp family](proof/sharpness.md) |
+| Complete Lean proof | [Theorem](lean/src/MinimumMultiplicity.lean), [literal formulation](lean/src/MinimumMultiplicity/LiteralEFX.lean) and [local verification](lean/README.md) and [independent kernel check](lean/external-check/README.md) |
+| Six, seven, eight and nine goods | [Finite cases and exact sample counts](examples/README.md) |
+| Other three-agent results | [Supplementary mathematical notes](results/README.md) |
+
+The universal lower bound proves the additive three-agent case of the multiplicity lower bound proposed in Neoh and Teh, [*Understanding EFX Allocations: Counting and Variants*](https://arxiv.org/abs/2504.03951), Conjecture 6.1. Three-agent existence is due to Chaudhury, Garg and Mehlhorn, [*EFX Exists for Three Agents*](https://arxiv.org/abs/2002.05119).

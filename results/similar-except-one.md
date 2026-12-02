@@ -1,0 +1,8 @@
+# Two near-clones off a single exceptional item
+For three agents, the minimum is three even in the class where two valuation rows agree item for item away from a single good. The general theorem supplies the lower bound.
+
+## Sharp upper bound 3 even for literal agreement away from h
+
+Take the established positive all-m three-map SharpFamily, m≥4, physical indices 0,...,m−1, t=2^m and common binary increments 2^g on every row. Its integer multiple coefficients are A=(3,3m−10,3m−11,0,3,...,3), B=(1,3,2,0,...,0), C=(2,1,3,0,...,0). Set h=1 and replace B by B' = B + (t,2t,t,0,...,0). Thus B' and C now agree **pointwise** on every ordinary item and their bids on h differ.
+
+The changed B row has exactly the same subset order as old B, so no EFX allocation is gained or lost. Cancel the intersection of the two compared subsets. Ordinary comparisons at old and new B are lexicographic first on presence of 2, then 0, then the binary tail, since both marker differences and marker 0 exceed the whole tail t−8. If one side H contains h, its comparison against an ordinary side O has new difference equal to the old difference plus at least zero. If O contains both 0 and 2, H cannot contain either, and this change is exactly zero. Otherwise the old difference is already positive: old B(h)−B(2)=t−2>t−8, where 2 was the higher ordinary marker. Consequently all comparison signs are identical, including all physical deletion tests. An exact exhaustive JS diagnostic checked all 3^m maps and all disjoint old/new B subset comparison signs, m=4 through 10 inclusive; each old and new count was 3, with zero differing signs. The all-m upper of three relies on the already established SharpFamily, not that finite diagnostic alone.
