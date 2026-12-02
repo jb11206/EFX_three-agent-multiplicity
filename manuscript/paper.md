@@ -5,10 +5,11 @@ date: "2 December 2026"
 lang: en-GB
 documentclass: article
 fontsize: 11pt
-geometry: margin=28mm
+papersize: letter
+geometry: [top=29mm, bottom=27mm, left=28mm, right=28mm]
 colorlinks: true
-linkcolor: blue
-urlcolor: blue
+linkcolor: black
+urlcolor: MidnightBlue
 abstract: |
   We determine the minimum number of complete envy-free-up-to-any-good (EFX) allocations for three agents with nonnegative additive valuations. On every labelled set of \(m\ge4\) goods, at least three distinct labelled EFX allocations exist, and a strictly positive integer profile attains exactly three. Each deletion test applies to every actual good in a rival bundle, including a good the comparing agent values at zero. The lower-bound proof rules out a profile with exactly two allocations, decomposing their physical intersections into same-partition, disjoint-bundle, rotating-bundle and stationary-bundle cases. In the stationary case both outside cuts may genuinely cross, and exact and strict prices at the fixed owner's bundle are treated separately. The unrestricted lower bound and sharpness are verified in Lean against an independent specification of labelled owner maps and literal deletion.
 ---
@@ -37,5 +38,5 @@ The proof is a contradiction to the hypothesis that exactly two labelled allocat
 
 The price comparisons used to find a third allocation are not hypothetical thresholds selected to fit the argument. For each agent a two-seat threshold is maximised over admissible physical partitions. The matched-maxima argument represents every threshold on an actual incumbent. The reallocation rules use those genuine values to distinguish strict payment from exact payment at a retained bundle.
 
-The case analysis below proves the lower bound using the supporting lemmas. The appendices derive the maximal-price reduction, double-attainment argument and remaining geometric cases. Where a technical lemma is left to the formal appendix, the supplementary source contains its full checked proof.
+The case analysis below proves the lower bound using the supporting lemmas. The appendices derive the maximal-price reduction, double-attainment argument and remaining geometric cases. The PDF states the result and gives the proof structure, the sharp construction and the detailed arguments in the appendices. Some supporting lemmas are cited by their Lean declarations rather than proved in full in the text. Their proofs are in the companion source described in the formal verification section.
 
