@@ -13,6 +13,8 @@ def note(path):
 
 def section(path, title):
     text = note(path).split("\n", 1)[1].strip()
+    if path == "proof/double-attainment.md":
+        text = text.split("## 4. Concordance with the formal proof", 1)[0].rstrip()
     text = re.sub(r"^(#{2,6}) \d+\. ", r"\1 ", text, flags=re.M)
     text = re.sub(r"\[([^\]]+)\]\((?:[a-z0-9.-]+\.md|[a-z0-9.-]+\.json)(?:#[^)]+)?\)", r"\1", text)
     if path == "proof/arbitrary-inventory.md":

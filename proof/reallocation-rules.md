@@ -75,10 +75,13 @@ The maximal-potential argument supplies the following support rules.
    yields an old EFX whole bundle above the maximum inside that rival.
    Thus if both outsiders accept and no potentially expensive old
    receipt is contained in either rival, the proposed allocation is
-   EFX. When an exact own receipt is known to occur at only one old
-   allocation for that agent, one can instead use its local list of
-   old co-seats. The [crossed stationary arguments](stationary-exact.md)
-   specify when the global or local version is used.
+   EFX. In the exact-two reduction every maximising admissible stock
+   admits an acceptability matching. This gives a local version:
+   catalogue the expensive co-seats on **every** old partition
+   containing the exact packet as a whole, regardless of its owner.
+   A unique old owner does not imply a unique physical partition.
+   The [crossed stationary arguments](stationary-exact.md) describe
+   where to use the global or local version.
 
 A row is marked on an old allocation if it attains its maximum using
 its own bundle and some acceptable alternate on that partition. In

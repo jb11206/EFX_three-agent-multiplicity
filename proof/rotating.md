@@ -1,26 +1,27 @@
 # Complete arbitrary-inventory exclusion of a rotating common physical packet
 
-**Theorem .**
+**Proposition.**
 Let three agents have arbitrary finite nonnegative additive valuations
 and literal EFX (delete EVERY actual rival good, including zero-valued
 goods). Suppose two labelled complete EFX maps X,Y induce DIFFERENT
 unordered physical partitions and some identical physical nonempty
 packet K occurs at DIFFERENT owners in X and Y. Then the original
 profile has at least three distinctly labelled complete EFX maps.
-There is NO rank, parity, price, width, or native rigidity hypothesis.
+There is no rank, parity, price, width, or native rigidity hypothesis.
+
 ## Weak and actual-matched normal-form entrance
 
 Assume exactly those two maps EFX. If either has any singleton, use
-the verified all-inventory one-bare theorem (`BareAll.weak_three_of_one_bare`).
+the singleton lemma in the foundations.
 If an empty receipt occurs at original weak prices, it too cannot be a
 hypothetical exact-two incumbent: make a tiny strictly positive price
 admixture in all rows while keeping every original nonincumbent's
 failed literal head. Universal lower2 then preserves BOTH old maps, but
 an empty seat at a positive-price 3-agent market with m≥3 forces each
 nonempty rival to be a singleton, so the inventory would have ≤2 goods.
-At m=0 there is no nonempty K. At m=1,2 the labelled singleton
-allocations always pass (three at m=1, six at m=2), so the conclusion
-holds outright.
+At m=0 there is no nonempty K. At m=1,2,3 every assignment giving the goods distinct owners passes.
+There are three such maps at m=1 and six at either m=2 or m=3, so the
+conclusion holds outright.
 The setting of interest is m≥4. We may suppose every original packet
 nonbare and no empty seats, and refine to positive subset-generic.
 Every failed original outsider owner map remains failed by openness;

@@ -10,7 +10,9 @@ For EFX, each actual good is removed in turn from the other agent's bundle, incl
 
 | Material | Where to start |
 |:---|:---|
-| Manuscript | [PDF](manuscript/exact-multiplicity-three-agents.pdf) and [editable source](manuscript/README.md) |
+| Shorter research paper | [PDF](manuscript/exact-multiplicity-three-agents.pdf): result, proof structure and sharp construction, with Lean for some supporting arguments |
+| Complete hand proof | [PDF](manuscript/exact-multiplicity-three-agents-complete-hand-proof.pdf): all mathematical arguments in one document |
+| Manuscript sources | [Source and build instructions](manuscript/README.md) |
 | Analytical reading route | [Proof guide](proof/arbitrary-inventory.md), [foundations](proof/foundations.md) and [sharp family](proof/sharpness.md) |
 | Complete Lean proof | [Theorem](lean/src/MinimumMultiplicity.lean), [literal formulation](lean/src/MinimumMultiplicity/LiteralEFX.lean) and [local verification](lean/README.md) and [independent kernel check](lean/external-check/README.md) |
 | Six, seven, eight and nine goods | [Finite cases and exact sample counts](examples/README.md) |

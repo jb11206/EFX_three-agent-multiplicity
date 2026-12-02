@@ -1,0 +1,3131 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Latin Modern Roman}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[top=29mm,bottom=27mm,left=28mm,right=28mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{british}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Latin Modern Roman}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\usepackage{needspace}
+\emergencystretch=3em
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=3000
+\raggedbottom
+\AtBeginDocument{\title{Exact Multiplicity of EFX Allocations\\for Three Agents with Additive Valuations\\[0.55em]{\large Complete hand proof}}}
+\AddToHook{cmd/section/before}{\Needspace{5\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace{4\baselineskip}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Exact Multiplicity of EFX Allocations for Three Agents with Additive Valuations},
+  pdfauthor={J. Bratby},
+  pdflang={en-GB},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={MidnightBlue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Exact Multiplicity of EFX Allocations for Three Agents with
+Additive Valuations}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Complete hand proof}
+\author{J. Bratby}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the minimum number of complete envy-free-up-to-any-good
+(EFX) allocations for three agents with nonnegative additive valuations.
+On every labelled set of \(m\ge4\) goods, at least three distinct
+labelled EFX allocations exist, and a strictly positive integer profile
+attains exactly three. Each deletion test applies to every actual good
+in a rival bundle, including a good the comparing agent values at zero.
+The lower-bound proof rules out a profile with exactly two allocations,
+decomposing their physical intersections into same-partition,
+disjoint-bundle, rotating-bundle and stationary-bundle cases. In the
+stationary case both outside cuts may genuinely cross, and exact and
+strict prices at the fixed owner's bundle are treated separately. The
+supporting arguments and complete hand proof are included. A separate
+Lean verification is available.
+\end{abstract}
+
+\clearpage
+\pdfbookmark[1]{Contents}{manuscript-contents}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+\section{Introduction}\label{introduction}
+
+Envy-freeness up to any good (EFX) asks that for each ordered pair of
+agents, deleting any one good from the second agent's bundle removes the
+first agent's envy of it. Chaudhury, Garg and Mehlhorn established
+existence for three agents with additive valuations {[}1{]}. This work
+concerns a different question: how many \emph{different complete
+allocations} are guaranteed to be EFX? Neoh and Teh study this counting
+question and propose a lower bound of \(n\) allocations for \(n\) agents
+{[}2, Conjecture 6.1{]}. For three agents the cases of four and five
+goods already follow from their small-inventory bounds and sharp
+examples {[}2, Proposition 3.6, Theorem 3.8 and Appendix D.1{]}. The
+result here establishes the same minimum without any upper bound on the
+inventory, proving the additive three-agent case of Conjecture 6.1.
+
+A labelled allocation distinguishes two assignments that differ on the
+owner of any good, even if the three physical bundles are the same. This
+distinction matters: permuting a single partition can give several
+allocations, whereas in other cases a new partition is necessary.
+Throughout, valuations are nonnegative and additive, and EFX quantifies
+over each good, whether or not it contributes value to the comparison.
+
+\section{Model and result}\label{model-and-result}
+
+Let \(G\) be a finite set of \(m\) labelled goods, and let
+\(I=\{0,1,2\}\). A complete allocation is a function \(x:G\to I\), with
+bundles \(X_i=x^{-1}(\{i\})\). For each \(i\), a profile specifies
+\(v_i:G\to\mathbb R_{\ge0}\); extend \(v_i\) to subsets by summation.
+The set \(\mathcal E(v)\) consists of the owner functions for which
+
+\[
+v_i(X_i)\ \ge\ v_i(X_j\setminus\{g\})
+\qquad(i\ne j,\quad g\in X_j).
+\]
+
+\textbf{Theorem 1.} For every finite \(G\) with \(|G|\ge4\), the minimum
+of \(|\mathcal E(v)|\) over these profiles is 3. Equality is attained by
+a strictly positive integral profile in which every row has distinct
+prices for distinct subsets.
+
+For comparison, the minima for \(m=0,1,2,3\) are \(1,3,6,6\),
+respectively. Assigning each good to a different agent gives that many
+EFX allocations for any profile. At strictly positive prices, an
+allocation putting two goods together leaves some empty agent unable to
+afford a one-good deletion when \(m\le3\). Thus no further allocations
+are required in the minimum.
+
+\section{Lower bound}\label{lower-bound}
+
+The proof is a contradiction to the hypothesis that exactly two labelled
+allocations exhaust \(\mathcal E(v)\). A two-allocation bound supplies
+these two allocations. Finite generic refinement keeps all originally
+failed owner maps excluded; the two-allocation bound guarantees that the
+same two allocations survive. A separate singleton argument allows all
+bundles to be assumed nonempty and nonsingleton.
+
+The price comparisons used to find a third allocation are not
+hypothetical thresholds selected to fit the argument. For each agent a
+two-seat threshold is maximised over admissible physical partitions. The
+matched-maxima argument represents every threshold on an actual
+incumbent. The reallocation rules use those genuine values to
+distinguish strict payment from exact payment at a retained bundle.
+
+The case analysis below gives the structure of the proof. The appendices
+establish the two-seat maximum and the support rules, exclude
+singletons, and prove each of the physical partition cases. All
+mathematical ingredients used to obtain the third allocation are proved
+in this paper. The accompanying Lean verification is independent of the
+written proof.
+
+\section{Case analysis}\label{case-analysis}
+
+Fix three labelled agents and a finite set of \(m\ge4\) indivisible
+goods. A complete allocation is a function assigning every good to
+exactly one agent. At a valuation profile \(v\), write
+\(i(S)=\sum_{g\in S}v_i(g)\). Put
+
+\[
+H_i(S)=\max_{g\in S} i(S\setminus\{g\})
+\]
+
+for a nonempty bundle, and \(H_i(\varnothing)=0\). Since prices are
+nonnegative, the latter convention is equivalent to imposing no
+restriction from an empty competing bundle. A complete allocation
+\((X_i)_i\) is EFX if \(i(X_i)\ge H_i(X_j)\) for each \(i\ne j\).
+
+\textbf{Theorem.} The minimum possible number of these allocations is
+three, over all nonnegative additive valuation profiles. In fact
+equality is attained by a strictly positive integer profile for every
+\(m\ge4\).
+
+The sharp construction proves attainment independently. What follows is
+the route through the lower bound; the named appendices prove all the
+supporting results.
+
+\subsection{Reduction to two positive, subset-generic
+allocations}\label{reduction-to-two-positive-subset-generic-allocations}
+
+Use the two-allocation lower bound for three additive agents. If the
+theorem fails, there are exactly two EFX allocations \(X,Y\). Every
+other owner map has a strictly failed literal deletion test. There are
+only finitely many maps; choose a small perturbation keeping a selected
+failure for each excluded map, making item prices positive and all
+subset sums within each row distinct. No excluded map can enter, and the
+two-allocation bound forces both \(X,Y\) to survive.
+
+At positive prices an empty owner would force every competing bundle to
+have at most one good, which is impossible here. An allocation with a
+singleton also forces a third by the singleton lemma in Appendix C. We
+may therefore assume both remaining allocations have only bundles of
+size at least two.
+
+\subsection{Actual maximal prices and
+reallocation}\label{actual-maximal-prices-and-reallocation}
+
+For a physical complete partition, an agent \emph{accepts} a seat when
+the value of that seat covers the largest deletion value of every other
+seat. Define \(\beta_i\) by maximising the smaller \(i\)-price of two
+different seats which \(i\) accepts on a complete partition, subject to
+the remaining seat being accepted by at least one other agent. Call such
+a partition with its two specified seats admissible for \(i\).
+
+The reallocation rules fix notation and describe the support tests. The
+following two uses of the maximum drive the case analysis.
+
+\begin{itemize}
+\tightlist
+\item
+  If a different agent accepts one seat, the two remaining whole values
+  cannot both exceed \(\beta_i\). If both other agents accept their
+  assigned seats and \(i\)'s new seat exceeds \(\beta_i\), \(i\) can be
+  retained there.
+\item
+  At equality, one works with the actual expensive old co-seats. The
+  relevant test is physical containment, not equality of the prices of
+  two invented bundles. Splitting the only possible expensive old
+  receipt prevents the corresponding obstruction.
+\end{itemize}
+
+The matched-maxima lemma says each row attains its actual maximum on one
+of \(X,Y\), through its own seat and an accepted alternate. Call that
+row \emph{marked} on that board. A cycle of alternate acceptances on a
+board can be assigned simultaneously. If the two old partitions differ,
+any nonidentity such cycle immediately gives a third allocation.
+
+\subsection{Exhaustive geometry}\label{exhaustive-geometry}
+
+There are two main cases: the unordered bundle partitions of \(X,Y\)
+agree, or they differ.
+
+\subsubsection{Same unordered partition}\label{same-unordered-partition}
+
+The relative permutation is a transposition or a 3-cycle. For a
+transposition, the fixed owner has a matched maximum by the reallocation
+argument above; the nonbare transposition lemma in Appendix D produces a
+third. For a 3-cycle, both boards give each agent one of its two
+acceptable seats. A third acceptable seat would create a third
+assignment to these same bundles. The physical 3-cycle argument uses the
+genuine matched prices to force a common direction of preference, and
+then trades one cheapest good from each bundle around the cycle. The
+resulting allocation is new even as an unordered partition.
+
+\subsubsection{Different unordered
+partitions}\label{different-unordered-partitions}
+
+\begin{itemize}
+\tightlist
+\item
+  If the partitions have no common whole bundle, the double-attainment
+  argument in Appendix E applies.
+\item
+  If a common whole bundle changes owner, the rotating-bundle argument
+  in Appendix F applies.
+\item
+  Otherwise there is a single common whole bundle \(K\), which stays
+  with its owner C. Two common bundles would force the third as their
+  physical complement.
+\end{itemize}
+
+Write the exterior bundles at A and B in the two allocations as \(P,Q\)
+and \(S,T\). They are two cuts of the same exterior \(G\setminus K\).
+Their four pairwise intersections either are all nonempty or leave
+exactly one empty. If two cells were empty the two unordered cuts would
+agree.
+
+If a diagonal cell is empty, by relabelling we may write the exterior
+cuts as \((P,S+D)\) and \((S,P+D)\) for disjoint \(P,S,D\), with
+\(D\ne\varnothing\). Deleting the same good in \(D\) from the opposite
+seat in the two boards forces both \(A(P)\ge A(S)\) and
+\(A(S)\ge A(P)\). This contradicts subset-genericity.
+
+If an off-diagonal cell is empty, write the corresponding cuts as
+\((P,Q+D)\) and \((P+D,Q)\). For any \(U\subseteq D\), the cut
+\((P+U,Q+(D\setminus U))\) is EFX with \(K\) fixed. Each mover has a
+weakly larger own bundle and smaller rival than on its smaller-receipt
+old board; C can use the old board with the larger corresponding rival.
+When \(|D|\ge2\), this supplies a third allocation. If \(|D|=1\), the
+two moving owners' whole receipts are physically absent from the
+opposite board. The double-path exclusion makes their actual marks
+opposite, and the one-transfer lemma of Appendix G then applies.
+
+Finally suppose all four exterior cells are nonempty. The two moving
+owners must again attain on opposite boards by the double-path
+exclusion. The fixed custodian may attain on one or both, and the old
+\(K\) has \(C(K)\ge\beta_C\). Appendix H treats both \(C(K)>\beta_C\)
+and \(C(K)=\beta_C\), including a mark on both incumbents. These cases
+exhaust the stationary crossed geometry.
+
+In every case there is a third allocation, contradicting the assumed
+exact pair. The weak-price reduction preserves each labelled good and
+every literal deletion; the contradiction therefore holds at the
+original values, including zeros and ties.
+
+\section{Sharpness}\label{sharpness}
+
+Write \(m=k+4\); name the cores \(g_0,g_1,g_2\), the marker \(z\), and
+\(k\) individually labelled extras. Use the integer rows
+
+\begin{longtable}[]{@{}lrrrrr@{}}
+\toprule\noalign{}
+Agent & \(g_0\) & \(g_1\) & \(g_2\) & \(z\) & Each extra \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & 3 & \(3k+2\) & \(3k+1\) & 0 & 3 \\
+B & 1 & 3 & 2 & 0 & 0 \\
+C & 2 & 1 & 3 & 0 & 0 \\
+\end{longtable}
+
+Each row must receive a core. If \(B\) or \(C\) did not, it would have
+value zero and some other packet with at least two cores would expose a
+positive core after deleting another. If \(A\) did not, its value would
+be at most \(3k\); some other packet would contain two cores, among
+which at least one is \(g_1\) or \(g_2\) and can be exposed by deleting
+another. Consequently every row holds exactly one core.
+
+Suppose \(A\) holds \(g_j\) with \(j=1\) or \(2\). It must be bare
+because the native outsider of \(g_j\) values it above its own core. The
+other nonzero-index core must be bare too. If \(j=2\), \(A\) values
+\(g_1\) more highly; if \(j=1\), the outsider with \(g_0\) values
+\(g_2\) more highly at either outside row. Therefore every noncore good
+lies with the holder of \(g_0\). Delete \(z\) from that packet: the
+remaining \(A\)-value \(3k+3\) is larger than \(A(g_j)\), contradiction.
+
+So \(A\) has \(g_0\). If an extra went to an outsider, \(A\)'s own value
+would be at most \(3+3(k-1)=3k\), whereas deleting that extra exposes
+the outsider's core at a value \(>3k\). Thus every extra stays at \(A\).
+The outsiders cannot exchange \(g_1,g_2\): if \(z\) is with either
+outsider, deleting \(z\) exposes the other outsider's lost favourite; if
+\(z\) is with \(A\), deleting \(z\) exposes \(g_0\), which \(C\) values
+more than the misplaced \(g_1\). The only possibilities are
+\(A:g_0+\text{extras}\), \(B:g_1\), \(C:g_2\) with \(z\) at any one of
+them. Each of the three is strictly envy-free, since its own whole value
+is strictly above both rivals' whole values at every row.
+
+Finally index \(g_0,g_1,g_2,z\) and the extras by \(j=0,\ldots,m-1\),
+and replace row \(i\)'s integer item price \(c_i(g_j)\) by
+\(2^m c_i(g_j)+2^j\). Every price is a positive integer. Distinct
+subsets have distinct totals because the binary parts are different
+residues in \([0,2^m-1]\). Any nonzero old integer price difference of
+two subsets contributes at least \(2^m\) in absolute value; their binary
+parts differ by at most \(2^m-1\). Thus all old strict comparisons
+retain their signs. Each excluded owner map still fails its old strict
+literal deletion inequality, and the three strictly envy-free maps
+remain strictly envy-free, hence EFX. This proves exact attainment under
+positive subset-generic integer prices at every size, with no bounded
+enumeration.
+
+\section{Formal verification}\label{formal-verification}
+
+The principal checked declaration is
+\texttt{MinimumMultiplicity.\allowbreak{}exact\_\allowbreak{}three}. It
+quantifies over an arbitrary finite type of goods with decidable
+equality, assumes at least four goods, and returns the least member of
+the set of realised EFX counts on that type. Nonnegativity is part of
+the definition of that set. No geometric condition, positivity
+assumption, or case-dispatch hypothesis remains.
+
+An independent definition of an owner map is used in a second
+declaration,
+\texttt{MinimumMultiplicity.\allowbreak{}literal\_\allowbreak{}answer}.
+The definition quantifies over all \(i\ne j\) and each \(g\) with
+\(x(g)=j\), and compares the sum for owner \(i\) with the sum for owner
+\(j\) over goods unequal to \(g\). Both the count and all deletion tests
+are on the original labelled goods. Neither permutations of agents nor
+goods of zero value are identified or discarded.
+
+The final theorem was checked using Lean 4.36.0 with the ordinary kernel
+at trust level zero. Its axiom audit reports only propositional
+extensionality, classical choice, and soundness of quotients. The four
+finite evaluations at six to nine goods are illustrations of the sharp
+family, not the method of verification of the universal theorem. The
+\href{https://github.com/jb11206/EFX_three-agent-multiplicity}{companion
+repository} includes the complete source, a pinned verifier, and a
+concordance connecting the mathematical lemmas to their formal proofs.
+This verification is not a premise of the written proof.
+
+\clearpage
+\appendix
+
+\section{Two allocations and genuine
+maxima}\label{two-allocations-and-genuine-maxima}
+
+For a row \(i\), let \(i(S)\) be its additive value for a physical
+bundle \(S\). Write \(H_i(S)=\max_{g\in S}i(S\setminus\{g\})\), with
+\(H_i(\varnothing)=0\). A row \textbf{accepts} a seat on a partition if
+that seat pays every literal deletion head of every other seat.
+Including tests against its own seat changes nothing at nonnegative
+prices. Whenever there are three nonempty, disjoint seats, distinct
+assignments of those seats to the labelled agents give distinct owner
+maps. A plus sign between physical sets below denotes disjoint union.
+
+\subsection{The two-allocation
+baseline}\label{the-two-allocation-baseline}
+
+\textbf{Lemma.} For three agents and at least three goods, every
+nonnegative additive profile admits at least two complete labelled EFX
+allocations.
+
+It suffices to prove this for positive prices with distinct subset sums
+within each row. Indeed, number the goods \(0,\ldots,m-1\), and add
+\(\varepsilon 2^j\) to the price of good \(j\) at each row. For
+sufficiently small \(\varepsilon>0\), every old strict subset comparison
+survives, and old ties between distinct physical sets are separated by
+binary uniqueness. In particular, no old non-EFX map becomes EFX: its
+strictly failed comparison against one actual deletion head survives.
+This implication, not preservation of every old EFX map, is what
+transfers the lower bound. If the old profile has only two EFX maps, the
+lower bound forces both to survive the perturbation.
+
+Work now at positive subset-generic prices and designate a row C. Choose
+a complete ordered partition \((L,K,R)\) \textbf{admissible for C}: C
+accepts both \(L\) and \(K\), and at least one of the other rows accepts
+\(R\). Maximise the smaller C-value of the first two packets and call
+that number \(\beta_C\). This objective is attainable and positive. For
+the initial stock, start with three nonempty packets and minimise the
+sum of squares of their C-values over partitions whose three values are
+at least the initial minimum. A violation by a literal deletion \(g\)
+from a dearer packet permits transferring \(g\) to the poorer packet;
+the new smaller value is at least the old smaller value and the sum of
+squares strictly decreases. In fact for old values \(a,b\) and transfer
+price \(s>0\), the change is \(-2s(b-a-s)<0\), since the violation gives
+\(b-s>a\). Thus C accepts all three packets of the minimiser. An
+outsider accepts at least its own most valuable packet; put that packet
+in the third position. The admissible set is finite, and at a maximum
+the first two positive, disjoint packets cannot tie by
+subset-genericity. Order them so that
+
+\[
+\beta_C=C(L)<C(K).
+\]
+
+The same balancing argument preserves any prescribed common lower floor
+on the packets, for a scalar partition into two or three parts. Two
+other consequences will be used explicitly:
+
+\begin{itemize}
+\tightlist
+\item
+  On any complete partition, if an outsider accepts one seat, the other
+  two seat values at C cannot both exceed \(\beta_C\). If either of the
+  two rich seats fails to pay a head of the other, keep an
+  inclusion-minimal subset of the dearer seat whose C-value still
+  exceeds the cheaper whole, and send the remainder to the third seat.
+  Otherwise retain the seats. The resulting two rich seats pay each
+  other's heads, and the outsider at the third seat keeps acceptance
+  because its seat grows and both rivals shrink or stay. If the third
+  seat does not expose any head above either first whole, the stock is
+  already an admissible improvement. If it does, all three seats now
+  have whole C-values strictly above \(\beta_C\); apply three-way scalar
+  balancing above that floor, then place an outsider's preferred seat
+  third. Either outcome contradicts maximality.
+\item
+  A useful repair formulation of this argument is: if two seats clear a
+  floor, pay each other's heads, and an outsider accepts the third seat,
+  then either the stock is admissible or the third seat also clears the
+  floor. In the latter event apply scalar balancing above the floor.
+\end{itemize}
+
+\subsubsection{The four matchings and the terminal
+alternative}\label{the-four-matchings-and-the-terminal-alternative}
+
+There are four assignments in which C receives \(L\) or \(K\): for each
+choice there are two orders for A and B on the remaining seats. The
+third seat R is nonempty: otherwise an outsider accepting it would force
+each of the two remaining seats to have size at most one, impossible
+with at least three goods at positive prices. If any of these
+assignments uses only accepted seats, it is EFX and C has an accepted
+alternate with the smaller of its two seat values exactly \(\beta_C\).
+
+Otherwise both outsiders accept only \(R\). For example, if A accepts
+\(R\) but B accepts either \(L\) or \(K\), give B that seat and C the
+other one. As at least one outsider accepts \(R\) and all rows have at
+least one acceptable seat, failure of all four assignments leaves only
+the stated possibility. At outsider \(i\), take a cheapest physical good
+\(g_i\in R\) and put \(h_i=i(R\setminus\{g_i\})=H_i(R)\). Since the
+dearer of \(L,K\) is rejected and its value already pays the heads of
+both \(L,K\), we have
+
+\[
+\max\{i(L),i(K)\}<h_i. \tag{1}
+\]
+
+If \(i(L+g_i)\le h_i\), take an inclusion-minimal \(P\subseteq L+g_i\)
+with \(C(P)>\beta_C\). Such \(P\) exists by positivity and each of its
+deletion heads costs at most \(\beta_C\). Keep \(K\) and put the rest of
+\(L+R\) into \(E\). The two prospective C-seats \(P,K\) pay each other's
+heads: \(P\) is above C's old \(L\), which paid the heads of \(K\), and
+the heads of \(P\) are below \(C(K)\). Row \(i\) accepts \(E\), since
+\(E\) contains \(R\setminus\{g_i\}\) and pays even the wholes \(P,K\) at
+that row. The repair argument would improve the maximum. Therefore both
+outsiders satisfy
+
+\[
+i(L+g_i)>h_i>i(K). \tag{2}
+\]
+
+Keep \(K\) intact and let A divide \(L+R\). Its trial cut
+\(L+g_A,\ R\setminus\{g_A\}\) funds both sides strictly above \(A(K)\).
+Scalar balancing preserves that lower bound and gives a two-way EFX cut
+in A's valuation. Give B its preferred side and A the other. At B the
+total value of \(L+R\) is strictly above \(2B(K)\) by (2) and (1), so
+B's chosen side pays even the whole \(K\). Both outsiders accept, and A
+would also accept the side offered to B. If C accepts \(K\), this gives
+an EFX allocation with C receiving \(K\). If C rejects \(K\), one of the
+two new sides has an actual head priced above \(C(K)\). Keep an
+inclusion-minimal subset of that side with whole C-value above \(C(K)\),
+and move the rest to the opposite side. The row assigned the opposite
+side still accepts; that side grows and its rivals shrink or stay. The
+two rich C-seats, namely the trimmed subset and \(K\), now pay each
+other's heads. The repair argument again contradicts maximality. Thus
+the cut gives the promised allocation with C at \(K\).
+
+Repeat the cut with B as divider and A as chooser. If the two physical
+owner maps differ, we already have two. If they coincide, the two
+outsiders each accept the other's packet on the common partition;
+swapping these two nonempty packets yields the second map without
+changing C's \(K\). Both outcomes here are complete and labelled. In
+particular a failed admissible maximum yields \textbf{two distinct EFX
+maps with C receiving the same \(K\), with \(C(K)>\beta_C\)}.
+
+To conclude the baseline, suppose the market has only one EFX map. It
+has at least one by the preceding matching-or-terminal argument. For
+every choice of C the terminal alternative would contradict uniqueness,
+so every row has a different accepted seat in the unique allocation.
+Direct an arrow from each row to one such seat's current owner. A
+directed cycle of length at least two gives a second EFX assignment on
+the same physical partition, a contradiction. The seats are nonempty: a
+positive-price row with an empty receipt would force both other seats to
+be of size at most one, incompatible with at least three goods. This
+completes the two-allocation proof.
+
+\subsection{A genuine mark on one of the two
+incumbents}\label{a-genuine-mark-on-one-of-the-two-incumbents}
+
+Assume there are exactly two positive subset-generic EFX allocations.
+For each row C, \(\beta_C\) is the actual maximum just defined, not a
+chosen reserve price. The \textbf{matching-or-terminal dichotomy} of the
+preceding subsection already proves the existence of a mark at any row
+which changes its physical receipt between the two incumbents: the
+terminal alternative would force it to receive the same packet in both.
+Here a \textbf{mark} means an incumbent on which the row accepts a
+different packet as well as its own, with the smaller of the two whole
+values equal to the maximum. Both outsiders must actually accept their
+own EFX seats, so this smaller value cannot exceed the true maximum.
+
+For completeness consider any designated C with a failed maximising
+\((L,K,R)\). Its terminal allocations exhaust the two incumbents and
+both give C the same \(K\), so no outsider can also keep the same
+receipt: full physical complement would then identify the two maps. For
+either outsider \(i\), the dichotomy therefore gives a mark at its true
+\(\beta_i\). At either incumbent \(i(K)<h_i<i(R)\) by (1) and
+positivity. The other two packets partition \(L+R\), whose total
+\(i\)-value is less than \(2i(R)\). Thus no pair of physical incumbent
+packets has both values at least \(i(R)\). Consequently
+
+\[
+\beta_i<i(R)\qquad(i=A,B). \tag{3}
+\]
+
+We will use the following reallocation rules. The price cap of the
+preceding subsection applies after relabelling any row as C. If a
+proposed C-seat exceeds \(\beta_C\) and both outsiders already accept
+their seats, C accepts as well: a veto at C would give a rival with
+whole value above \(\beta_C\), contrary to the cap using the other
+outsider's acceptance. At equality we use the \textbf{exact-seat support
+rule}: on a complete proposed cut \(F,U,V\) with \(C(F)=\beta_C\) and
+both outsiders accepting \(U,V\), suppose that neither \(U\) nor \(V\)
+contains any whole packet from any old EFX allocation that costs C
+strictly more than \(\beta_C\). Then C accepts \(F\). To see this,
+suppose \(C(U)>\beta_C\) and take an inclusion-minimal \(J\subseteq U\)
+still worth more than \(\beta_C\). Keep \(F\) as it is and put the
+remainder of \(U\) into \(V'=V+(U\setminus J)\). The outsider on \(V\)
+still accepts the enlarged seat. Every \(J\)-head is at most \(\beta_C\)
+at C, by minimality. Every \(V'\)-head is also at most \(\beta_C\): if a
+deletion of \(z\) left more, then \(F+z,\ J,\ V'\setminus\{z\}\) would
+be three packets each strictly above \(\beta_C\), so three-way scalar
+balancing would improve the maximum. Therefore C accepts both \(F,J\) on
+the modified stock, which is admissible at the maximum. The
+matching-or-terminal argument from the preceding subsection displays
+\(J\) whole in some complete EFX allocation: either keep the stock and
+use a matching, or take the terminal output with C at \(J\). This
+contradicts the containment assumption on \(U\). Apply the same argument
+to \(V\); both whole rival prices are now at most \(C(F)\), which proves
+acceptance. In the present terminal, the sole old packet costing C
+strictly above \(\beta_C\) is \(K\): on each incumbent C already has
+\(K\), and the price cap, applied using either outsider's accepted seat,
+excludes prices above \(\beta_C\) at the other two seats.
+
+The following three steps rule out that terminal.
+
+\textbf{Mixed inequality and one low outsider.} On the complete cut
+\((L+g_i,K,R\setminus\{g_i\})\), both of the first two whole values at C
+exceed \(\beta_C\); thus outsider \(i\) cannot accept the last seat.
+Deleting the added \(g_i\) would expose only \(L\), and all heads of
+\(K\) are also already paid by (1). Therefore there is an actual
+\(p_i\in L\) with
+
+\[
+i(L-p_i+g_i)>h_i .
+\tag{4}
+\]
+
+The inequality holds when \(p_i\) is chosen cheapest in \(L\) at \(i\).
+It then gives \(i(p_i)<i(g_i)\), since \(i(L)<h_i\).
+
+At least one outsider, say A, satisfies \(H_A(K+g_A)\le h_A\). If both
+fail this inequality, at each row \(i\) there is \(y_i\in K\) with
+\(i(K-y_i+g_i)>h_i\): deleting \(g_i\) would expose only the cheap
+\(K\). Both \(K-y_i\) and \(R-g_i\) are nonempty, because
+\(i(g_i)\le h_i\) by cheapest choice and (1). Let A start from the two
+crossing packets \(K-y_A+g_A\) and \(R-g_A+y_A\), each worth more than
+\(h_A\). Minimise the sum of squares over the cuts of \(K+R\) which
+cross both old packets on both sides and keep this initial floor. A
+transfer that would cure a literal violation cannot destroy crossing:
+the new donor would then lie in a proper subset of \(K\) or \(R\) (the
+other side still meets both old packets), of price at most \(h_A\); a
+violating deletion leaves a donor strictly above the original recipient,
+hence strictly above \(h_A\). The transfer argument therefore gives a
+crossing scalar EFX cut at A. At B its own high inequality implies
+\(B(K+R)>2h_B\), since \(B(K-y_B+g_B)>h_B\) and \(B(R-g_B)=h_B\); thus B
+takes a side covering all \(L\)-heads. The divider A also clears those
+heads by (1). Neither side contains all of \(K\). With C at the
+exact-price \(L\), the exact-seat rule now completes the allocation,
+contradicting C's fixed receipt \(K\).
+
+\textbf{One reserve suffices.} Let \(F\subseteq L+K\), \(F\ne K\), and
+assume both outsiders' heads of \(F\) are bounded by their respective
+\(h_i\). For one outsider, say A, write \(D=(L+K)\setminus F\) and
+suppose that \(A(D+g_A)\ge h_A\). Then \(C(F)\le\beta_C\). For if it
+were greater, A could start with the two raw pieces \(R-g_A,\ D+g_A\) at
+floor \(h_A\). When \(B(D+R)\ge2h_B\), a scalar A-recut followed by B
+taking its preferred side gives both outsiders their EFX guards against
+each other and \(F\). When \(B(D+R)<2h_B\), instead give B \(R-g_B\),
+which B values at \(h_B\) and strictly prefers to the other side
+\(D+g_B\). At A, this other side clears \(h_A\) because \(g_A\) was an
+A-cheapest good of \(R\). Also \(A(R-g_B)\le h_A\). In both cases the
+strict support rule at C gives a third map, since \(F\ne K\).
+
+\textbf{Minimal crossing and complementary seat.} Choose \(p=p_A\) from
+(4) for the low outsider A. All A-heads of \(K+p\) cost at most \(h_A\),
+since \(A(p)<A(g_A)\); compare the same deletion inside \(K\), and for
+the mixed goods compare the deletion of the added good. The A-reserve
+\(A(L-p+g_A)\) is above \(h_A\). If \(B(K+p)\le h_B\), the one-reserve
+conclusion would force \(C(K+p)\le\beta_C\), which is impossible. So
+take an inclusion-minimal \(T\subseteq K\) with \(B(T+p)>h_B\). It is
+nonempty by (1); deleting \(p\) gives the cheap \(T\), and all other
+deletions are paid by minimality. The A-heads of \(T+p\) inherit the
+bound from \(K+p\), and the accompanying A-reserve only grows. The
+one-reserve conclusion gives
+
+\[
+C(T+p)\le\beta_C,\qquad
+C(M)>\beta_C,\qquad M=(L-p)+(K\setminus T).
+\]
+
+The second inequality follows by subtracting from
+\(C(L+K)=\beta_C+C(K)\). Also \(M\ne K\), since \(T\ne\varnothing\) and
+no element of \(T\) belongs to \(L\).
+
+On the complete physical cut assigning \(M\) to C, \(R\) to A and
+\(T+p\) to B, B accepts. Its receipt exceeds \(h_B\), paying every
+R-head; it also pays even \(M\), since \(B(K\setminus T)<B(p)\) follows
+from \(B(K)<h_B<B(T+p)\). Now the cap at A, using B's acceptance, forces
+\(A(M)\le\beta_A\), since \(A(R)>\beta_A\) by (3). Thus A accepts \(R\):
+it pays even the whole \(M\) and pays every head of \(T+p\). The
+strictly above-maximum C-seat lifts, yielding a third labelled EFX map.
+The maximising stock used here was arbitrary, so every maximising
+admissible stock admits a matching. This proves that \textbf{every row},
+whether it changes receipt or not, has a genuine mark on one of the two
+allocations. This proof does not assume that the incumbents have no
+singleton.
+
+\section{Support and reallocation
+lemmas}\label{support-and-reallocation-lemmas}
+
+These support lemmas use only the foundational arguments established
+above. They do not assume the singleton or partition cases.
+
+Write \(i(U)\) for the additive value of the physical set \(U\) and
+\(H_i(U)=\max_{u\in U}i(U-u)\), with \(H_i(\varnothing)=0\). One can
+test heads of the proposed own seat as well as those of the rivals: its
+own head is never stronger than its whole price. If \(U\subseteq V\),
+then \(H_i(U)\le H_i(V)\), by making the same deletion from both
+nonempty sets. Replacing \(p\in U\) by a physically fresh \(q\) with
+\(i(q)\le i(p)\) cannot raise \(H_i(U)\): deleting \(q\) leaves \(U-p\),
+and deleting a retained label exposes no more than deleting that label
+from \(U\) before the exchange. The valuations below are positive unless
+explicitly stated otherwise.
+
+\subsection{The genuine quote and strict
+support}\label{the-genuine-quote-and-strict-support}
+
+The actual quote \(\beta_i\) is the maximum of \(\min(i(P),i(Q))\) over
+complete physical cuts \((P,Q,E)\) on which \(i\) accepts both \(P,Q\)
+and some outsider accepts \(E\). It is positive with at least three
+goods by the two-allocation argument. Relabelling people or rearranging
+the physical seats in the stock definition does not change the
+admissible family of a given observer. If \(i\)'s own and an alternate
+are both accepted on an EFX allocation, their smaller value is at most
+\(\beta_i\): list those two seats first and the third seat's actual
+owner is an accepting outsider. Thus a witness with both prices at least
+\(\beta_i\) indeed attains it.
+
+\textbf{All-three-high embargo.} If a physical three-cut had a common
+lower floor \(d>\beta_i\) at \(i\), minimise the squared sum of its
+three values over cuts maintaining \(d\). A violation \(y-i(g)>x\)
+allows transferring the actual good \(g\) from the dearer side of value
+\(y\) to the poorer of value \(x\); both retain the floor and the
+squared sum drops by \(2i(g)(y-x-i(g))>0\). So all seats at the
+minimiser are acceptable to \(i\). Put an outsider's favourite seat
+third. The resulting admissible stock has a greater potential,
+contradiction.
+
+\textbf{One-outsider cap.} If on a complete physical cut \(P,Q,E\) an
+outsider accepts \(E\), then \(\min(i(P),i(Q))\le\beta_i\). Otherwise
+order \(i(P)\le i(Q)\). If the two seats do not already pay each other's
+heads, keep a minimal \(J\subseteq Q\) with \(i(J)>i(P)\) in place of
+\(Q\) and transfer the remainder to \(E\). We now have two mutually paid
+seats strictly above the quote, and the outsider still accepts its
+enlarged seat against rivals that only shrank or stayed. If that third
+seat has an \(i\)-head above either reserved whole, it too exceeds the
+quote, violating the all-three-high embargo. Otherwise the new cut is
+admissible above the quote. Neither possibility is allowed. No
+acceptance at \(i\) was assumed.
+
+\textbf{Strict support.} If a complete trial has both outsiders actually
+accepting and \(i\) assigned an above-\(\beta_i\) seat \(F\), use the
+cap with each outsider to bound the \emph{whole} of each rival by
+\(\beta_i\) at \(i\). Then \(i\) accepts, so the assignment is EFX. The
+same cap inequalities hold on an old EFX map on which the assigned seat
+at \(i\) is strict.
+
+\subsection{Exact support and the physical
+catalogue}\label{exact-support-and-the-physical-catalogue}
+
+\textbf{Expensive-rival display.} Let \(F,D,E\) form a complete physical
+cut with \(i(F)=\beta_i<i(D)\), and let an outsider accept \(E\). Some
+complete EFX allocation displays an above-\(\beta_i\) whole receipt
+\(J\subseteq D\). If every maximising stock for \(i\) matches, that
+allocation can be required to display \(F\) and \(J\) \emph{together},
+not necessarily with \(i\) holding \(F\).
+
+Choose \(J\subseteq D\) inclusion-minimal above the quote and move
+\(D\setminus J\) to \(E'\). Every \(J\)-head costs at most \(\beta_i\),
+and the outsider still accepts \(E'\) against \(F,J\). If
+\(i(E'-z)>\beta_i\) for some \(z\in E'\), then \((F+z,J,E'-z)\) violates
+the all-three-high embargo, since \(i(z)>0\). Thus all \(E'\)-heads are
+at most the quote. Row \(i\) accepts both \(F,J\) on the new stock,
+whose potential is exactly \(\beta_i\). If it matches, the matching
+preserves both physical seats. If it fails to match, the terminal
+alternative in Appendix A.1.1 gives two different complete EFX
+allocations both assigning the higher packet \(J\) to \(i\). Either exit
+displays \(J\); only the matching exit need also display \(F\).
+
+\textbf{Literal-head strengthening.} If instead an actual \(z\in D\)
+satisfies \(i(D-z)>\beta_i\), apply the display result to
+\((F,D-z,E+z)\). The enlarged outsider still accepts by monotonicity.
+One obtains \(J\subseteq D-z\), rather than merely \(J\subseteq D\). In
+particular the expensive old whole \(J\) is a \emph{proper} subset of
+\(D\).
+
+\textbf{Exact support.} On a complete trial with \(i:F\) exactly at
+\(\beta_i\) and both outsiders accepting, either display result may be
+applied to each rival in turn, using the other outsider. If neither
+rival contains an expensive old whole seat, both rival \emph{whole
+prices} are at most the quote. More generally, if no actual deletion of
+either rival contains such a seat, both rivals' \emph{heads} are at most
+the quote, enough for EFX. This weaker hypothesis allows a rival to be
+itself an above-floor old whole. It does \textbf{not} imply the
+whole-price bound.
+
+The unrestricted catalogue is all physical seats of all full EFX
+allocations. If all maximisers match, restrict to co-seats from
+allocations displaying \(F\) \textbf{at any owner}. The restriction also
+holds if no two distinct EFX allocations at \(i\) have the same own
+receipt: the unmatched terminal exit is then impossible for the trimmed
+stock. In an exhaustive pair \(X,Y\) with \(X_i\ne Y_i\) that hypothesis
+follows. If \(F\) appears nowhere on \(Y\), only the co-seats of \(F\)
+on \(X\) suffice. Merely knowing that \(Y_i\ne F\) is not a reason to
+omit Y's co-seats if it displays \(F\) at a different owner.
+
+There is no circularity. Use the \emph{global} whole-seat display in the
+unmatched-terminal elimination, as in the matched-maximum argument. That
+proof starts from an arbitrary failed maximising ordered stock, so it
+proves that \textbf{every} such stock matches under the exhaustive
+two-map hypothesis, not merely existence of a good maximiser. The local
+co-seat version is available afterwards. At a moving row it is also
+available independently by no repeated own receipt. With subset-generic
+prices, the genuinely matched numerical quote has a unique physical
+floor set, the cheaper of the two matched seats. Any packet or head
+equal to that quote in value is physically that set. In particular
+simultaneous attainment on two incumbents implies they share that
+physical set, not that the row holds it on both.
+
+\subsection{Two-row Pareto completion, peeling, and old-price
+bounds}\label{two-row-pareto-completion-peeling-and-old-price-bounds}
+
+\textbf{Weak scalar balancing.} Given a nonempty two-cut, preserve its
+minimum scalar value \(d\). Among nonempty two-cuts whose two values are
+at least \(d\), minimise the greater value; among ties minimise the
+cardinality of a larger-valued side, considering both orientations in a
+tie. A violating deletion \(g\) from the greater side \(Q\), with
+\(y-w(g)>x\), permits moving \(g\) to the smaller. The donor remains
+nonempty because its new value is \(>x\ge0\); the floor is retained. For
+\(w(g)>0\) both new values are \(<y\), contradiction. For \(w(g)=0\) the
+larger-valued side stays strictly larger but loses one label, again
+contradiction. Thus the scalar cut pays in both orientations even under
+nonnegative prices and literal zero deletions.
+
+\textbf{Two-row Pareto completion.} Let disjoint nonempty partial seats
+\(P,Q\) on an exterior pool \(W\) be assigned to A,B, and suppose
+\(A(P)\ge H_A(Q)\), \(B(Q)\ge H_B(P)\). There is a complete EFX two-cut
+of \(W\) preserving or increasing both individual own values at
+nonnegative prices. If \(A(P)\ge A(W\setminus P)\), keep \(P\) at A and
+give its full complement to B; A pays the larger rival whole and B grows
+while facing the same \(P\). The symmetric case
+\(B(Q)\ge B(W\setminus Q)\) is identical. Otherwise let A balance
+\(P\mid(W\setminus P)\) at floor \(A(P)\); B chooses its preferred side,
+worth at least \(B(W)/2>B(Q)\). A takes the other, reaching its floor
+and paying all opposite heads. This preserves prices, not necessarily
+the old sets.
+
+\textbf{Protected completion.} Let \(T,P,Q\) be pairwise disjoint, with
+\(P,Q\) nonempty, and each outsider assigned one of \(P,Q\) paying the
+other's heads and \(T\)'s heads. If \(i(T)>\beta_i\), complete on
+\(W=G\setminus T\) by the two-row lemma. The outsiders continue paying
+\(T\)'s heads since their own values are preserved. Strict support
+completes at \(i:T\). All abandoned goods appear in the completed
+complement. At equality this argument alone gives no conclusion: the
+recut may spoil the needed physical containment tests.
+
+\textbf{Proper peeling.} Let \(X\) be EFX and \(T\subsetneq X_i\) with
+\(i(T)>\beta_i\). The two old outside receipts pay each other and
+\(T\)'s heads by head monotonicity. They are nonempty under positivity
+and at least three goods: any empty owner would force every rival to be
+a singleton or empty, so the inventory would have size at most two.
+Protected completion gives a new complete EFX map with \(i:T\). In an
+exhaustive pair it must be \(Y\), so \[
+ i(T)\le\beta_i\quad\text{for every proper } T\subsetneq X_i
+ \text{ other than the physical }Y_i .
+\] The exception is actual set equality, not equality of prices,
+cardinality or inclusion. In a genuinely crossed stationary pair the
+moving seats each meet both old exterior rivals, ruling out containment
+in the corresponding opposite-board mover seat; the fixed seat is
+identical, so no proper own head equals it either.
+
+\textbf{Old foreign heads and atoms.} If \(X\) is EFX, \(j\ne i\), and
+\(g\in X_j\), then \(i(X_j-g)\le\beta_i\). Otherwise EFX forces
+\(i(X_i)>\beta_i\); monotonicity forces \(i(X_j)>\beta_i\). The third
+row accepts its seat, contradicting the cap. Every proper subset of the
+foreign receipt also satisfies the bound by deleting any missing label
+and then using monotonicity. If \(i(g)>\beta_i\) and the inventory has
+at least three goods, give the outsiders two distinct other singletons
+as partial seats and apply protected completion with \(T=\{g\}\). All
+heads of the three partial seats are zero. There is therefore a complete
+EFX allocation with \(i:\{g\}\); on an exhaustive nonbare pair all atom
+prices are at most the quote.
+
+A subset-generic old foreign EFX comparison is strict because the
+compared sets are disjoint, and the own receipt is nonempty. If all old
+heads at a row are bounded by its quote, any old seat priced at or above
+the quote is accepted. A rigid row accepts only its assigned seat \(T\);
+its \(H_i(T)\) is strictly greater than both other whole prices, since
+otherwise the greatest-valued rival would already pay every head. When
+two old unordered partitions differ, every directed cycle of alternate
+acceptances on one old allocation gives a third, by rotating its
+distinct nonempty whole sets. In particular if two rows are flexible
+there, the third must be rigid.
+
+\subsection{Simultaneously crossing prescribed old
+divisions}\label{simultaneously-crossing-prescribed-old-divisions}
+
+Let \(\mathcal F\) be a family of old two-cuts of the same pool \(S\); a
+new cut crosses it if each new side meets each side of every family
+member. Suppose every old side's A-head is at most \(h\) and there is a
+crossing cut with both A-values strictly above \(h\). Maximise the
+smaller A-value over crossing cuts. If a deletion \(g\) from \(D\)
+violates against its complement \(E\), then \(A(D-g)>A(E)>h\). Transfer
+\(g\) to \(E\). If \(D-g\) loses an intersection with an old side \(L\)
+of \(L\mid R\), it is contained in \(R\) and lacks a label
+\(r\in E\cap R\), because the old recipient already crossed. Thus
+\(A(D-g)\le A(R-r)\le h\), contradiction. The same argument preserves
+its intersection with \(R\), for each old cut independently. The
+transfer preserves all crossings and both new values beat the old lesser
+value, impossible. Hence the optimum is scalar EFX on both sides.
+
+Now B may choose its higher-valued side. It pays a floor \(f\) if
+\(B(S)\ge2f\); a separate named raw split realising this floor on both
+sides suffices. Both outsiders pay each other and a fixed seat whose
+respective heads do not exceed their achieved floors. Each old exterior
+packet is split. If the old family exhausts the actual co-seat catalogue
+for a retained bank, the exact bank can be paid by Appendix B.2; strict
+payment needs no such exclusion. Still check novelty against the two
+maps: crossing every old board that displays the fixed seat suffices.
+
+For example, on \(X=(i:K,A:P,B:Q)\) with nonbare \(P,Q\), swap
+\(p\in P\) and \(q\in Q\). The new exterior crosses the old one. If
+\(A(q)\ge A(p)\) and \(B(p)\ge B(q)\), each mover gains weakly and sees
+an opposing substitution for a no-dearer item, so both accept. A strict
+\(K\) lifts; an exact \(K\) also lifts if \(X\) is the only full EFX
+board displaying \(K\). Thus this exchange is forbidden at a physically
+unique at-or-above-floor bank in an exhaustive pair. When the other
+board displays \(K\), one cannot ignore its actual co-seats.
+
+\subsection{Common rigid-divider
+comparisons}\label{common-rigid-divider-comparisons}
+
+These statements are not sector enumerations. Their proofs allow any
+finite inventory and can be cited each time the named physical
+hypotheses hold. Assume exhaustive positive subset-generic incumbents
+\(X,Y\).
+
+\textbf{Two independently funded dividers.} For fixed \(K\) and outside
+agents B,C, suppose each can independently split its complement into two
+nonempty pieces each paying its own \(K\)-head. Run scalar division with
+either row as divider and the other choosing. Chooser budgets follow
+from the two-piece lower bounds on their own independent raw split. If
+the two labelled outputs coincide, the common physical cut pays both
+floors in both orientations and is scalar EFX in both rows, so reversing
+the two outside owners gives another assignment. Thus there are two paid
+outside assignments. If \(i(K)>\beta_i\), both lift by strict support.
+In particular if only one old map gives \(K\) to \(i\), a raw funded cut
+at one outsider precludes such a cut at the other. At equality no
+analogous uniqueness inference follows without further containment
+guards.
+
+\textbf{Rare-seat rigid donation and no triangle.} Let
+\(X=(i:K,B:P,C:Q)\), with \(K\) physically absent from \(Y\),
+\(i(K)\ge\beta_i\), \(i(P)<\beta_i\), and C rigid on X. Set
+\(c=H_C(Q)\), and choose \(q\) C-cheapest in \(Q\). Rigidity implies
+\(c>\max(C(P),C(K))\). On donating \(q\) to B, B accepts and C still
+pays \(K\). The retained \(Q-q\) is nonempty, and \(Q\) is split, so
+only the C-guard against \(P+q\) can fail: if both outsiders paid, exact
+or strict support would give a third (only \(Q\) could be an expensive
+co-seat; \(X\) changes and \(Y\) has no \(i:K\)). The failed deletion
+cannot delete \(q\) and expose just \(P\). Consequently \[
+ c<H_C(P)+C(q).
+\] This gives a raw C-funded split \((P+q)\mid(Q-q)\) for \(K\), since
+both values are at least \(c>C(K)\). If \(B(P)+B(Q)\ge2H_B(K)\), let C
+balance and B choose. Every C-scalar EFX split of \(P+Q\) instead splits
+\(Q\), as a seat opposite a whole \(Q\) would be contained in \(P\) and
+unable to pay \(c\). Thus the division also passes exact support if
+needed and gives a third. Therefore \(B(P)+B(Q)<2H_B(K)\). As B accepts
+\(P\) already, B does not accept \(Q\) on \(X\).
+
+\textbf{Exact-sender comparison.} In the same old arrangement, suppose C
+is rigid and B accepts \(Q\), but make no assumption on the \(i\)-price
+of \(P\); it is enough that \(Y_i\ne K\), not that \(K\) is entirely
+absent from \(Y\). Then \(i(K)\le\beta_i\). Otherwise at the strict
+\(K\), B's two accepted outside seats guarantee that its chooser pays
+\(H_B(K)\). If C can furnish a raw cut at its own \(H_C(K)\) floor,
+scalar balance with B choosing gives a new allocation: it splits \(Q\)
+as above and lifts at strict \(K\). If not, take \(q\) C-cheapest in
+\(Q\). We have \(C(Q-q)>C(K)\); absence of the raw cut forces
+\(C(P+q)<H_C(K)\). Give \(P+q\) to B and \(Q-q\) to C. B grows with
+shrinking rivals; C pays even the entire \(P+q\) and \(K\). Again the
+map lifts and is new. This proves the bound.
+
+\textbf{Crossed-budget and minimum comparisons.} Write
+\(X=(i:K,C:Q,B:F)\); \(K\) absent at every owner on \(Y\),
+\(i(K)\ge\beta_i\), \(Q,F\) nonbare, C rigid and B accepting \(Q\). For
+\(q\in Q\) C-cheapest and any \(f\in F\), put \(c=H_C(Q)\). Then \[
+ C(F-f)+C(q)\le c,\qquad H_C(F)+C(q)\le c,\qquad B(q)<B(f).
+\] If the first failed, the crossed swap \((C:Q-q+f,B:F-f+q)\) supplies
+two exterior C-prices strictly above \(c\), and by rigidity \(c\) bounds
+all old heads at C. Balance preserving crossing and let B choose, paid
+because it accepts both old outside seats. The cut splits both old
+co-seats and lifts at \(K\), yielding a third. The second inequality
+follows by choosing an actual C-cheapest member of \(F\). For the last
+inequality use the real swap without balancing: C's new price is
+\(c+C(f)\), pays \(K\) even whole, and the new B-heads are bounded by
+either \(C(F)\) or \(H_C(F)+C(q)\), both at most \(c\). If
+\(B(q)\ge B(f)\), B gains and its rival substitution is for a no-dearer
+good at B; here both outsiders would accept and the physically crossed
+map would lift at \(K\). Contradiction. More generally, on the same
+swap, if B's new receipt pays \(H_B(K)\), its veto must be an actual
+head of \(Q-q+f\): C already accepts and the physical catalogue for
+\(K\) is settled. To exclude deletion of the newly inserted \(f\), check
+the remaining \(Q-q\) at B separately.
+
+\textbf{Fresh strict target cash bound.} Suppose \(X=(i:K,C:Q,B:F)\)
+with rigid C, \(i(F)>\beta_i\), and \(F\ne X_i,Y_i\). Let \(q\) be
+C-cheapest in \(Q\), \(c=H_C(Q)\), and assume the fee \(c<H_C(K)+C(q)\).
+If \(B(K+Q)<2a\) for \(a=H_B(F)\), then \(H_B(Q)<a\). For every actual
+\(t\in Q\), propose \(i:F,C:K+t,B:Q-t\). C's price satisfies
+\(C(K+t)\ge H_C(K)+C(q)>c\), pays the whole \(F\) by rigidity, and pays
+every head of \(Q-t\) by monotonicity. If \(B(Q-t)\ge a\), the outside
+total yields \(B(K+t)<a\). Then B pays \(F\)'s heads and the whole
+\(K+t\); strict support completes at the fresh \(i:F\), a contradiction.
+This applies to each literal \(t\), not merely a cheapest \(t\) at one
+row.
+
+\section{The singleton case}\label{the-singleton-case}
+
+\textbf{Statement.} For three labelled agents, an arbitrary finite set
+of at least four goods, and arbitrary nonnegative additive valuations,
+if any complete EFX allocation gives an agent a singleton, the profile
+has at least three complete labelled EFX allocations.
+
+\textbf{Foundational dependencies.} We use the following statements from
+the earlier general argument (none requires the absence of a singleton).
+The two-allocation baseline holds for three agents on any inventory of
+at least three goods. On a positive profile with distinct subset sums at
+each row, each row \(i\) has an actual maximum \(\beta_i\): maximise the
+smaller \(i\)-value of two different seats which \(i\) accepts on a
+complete partition, with some other row accepting the third seat. If
+precisely two EFX allocations exist, \textbf{every} ordered maximising
+admissible stock admits an acceptability matching assigning one of those
+two seats to \(i\); consequently \(i\) attains its maximum on an
+incumbent, through its own and a different acceptable seat. Finally the
+price cap is: if an outsider accepts one seat on a complete partition,
+the other two seats cannot both cost \(i\) strictly above \(\beta_i\).
+These are the two-allocation and matched-maximum foundations, proved
+separately by scalar balancing, the four matchings and the
+unmatched-stock contradiction. We shall not assume any singleton case of
+the theorem itself.
+
+Write \(i(P)\) for the additive value of a physical set,
+\(i(g)=i(\{g\})\), and \(H_i(P)=\max_{g\in P}i(P-g)\) (zero for the
+empty set). A row accepts a seat if its whole value pays all literal
+heads of the other seats. A plus sign between distinct physical goods or
+packets means disjoint union. Suppose, towards a contradiction, that
+there are only two EFX maps \(X,Y\), with a singleton on \(X\). Perturb
+to positive subset-generic prices by a sufficiently small binary
+perturbation, preserving every old strict failure. The two-allocation
+baseline implies that both original owner maps survive and that no other
+enters. Thus all the remaining arguments are at positive prices, with
+each row's distinct physical subsets taking distinct values. No
+incumbent has an empty seat: its observer would force both rivals to
+have at most one good each. If either incumbent has two singleton
+bundles, use the last section of this appendix. In the intervening cases
+assume there is at most one singleton per incumbent, so the two exterior
+seats on any singleton board are wide.
+
+\subsection{Three tools for actual
+receipts}\label{three-tools-for-actual-receipts}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Strict support.} On a full cut, if the two outsiders accept
+  their seats, a seat priced strictly above \(\beta_i\) at \(i\) is
+  acceptable to \(i\). Indeed the cap, using each accepting outsider in
+  turn, bounds each other's whole price at \(i\) by \(\beta_i\).
+\item
+  \textbf{Proper co-seat rule.} On a full cut \(F,D,E\), assume
+  \(i(F)\ge\beta_i\), and an outsider accepts \(E\). If \(F\) at \(i\)
+  cannot pay some head of \(D\), then some incumbent displays \(F\) and
+  a proper subset of \(D\) of \(i\)-value strictly above \(i(F)\) as two
+  of its physical seats. For if \(i(F)>\beta_i\), a failed head is
+  already impossible by the cap. At equality, choose an actual failed
+  deletion \(d\in D\), take an inclusion-minimal \(J\subseteq D-d\) with
+  \(i(J)>\beta_i\), and put the entirety of \(D-J\) into \(E'=E+(D-J)\).
+  The outsider still accepts \(E'\). All \(J\)-heads cost at most
+  \(\beta_i\) at \(i\). If some \(E'-z\) cost more, the cut
+  \(F+z,J,E'-z\) would put every whole strictly above the maximum.
+  Three-way scalar balancing above their minimum, followed by offering
+  an outsider its favourite of the three seats, contradicts maximality.
+  So all \(E'\)-heads cost at most \(\beta_i\). Hence \(F,J,E'\) is an
+  actual maximising admissible stock, and its acceptance matching gives
+  an incumbent displaying \(F,J\). In particular \textbf{one} outsider's
+  acceptance suffices to bound the heads of the opposite rival; the
+  result applies to each rival separately.
+\item
+  \textbf{Protected partial cut.} Suppose a target packet \(F\) for
+  \(i\) and two nonempty outsider packets \(P,Q\) are disjoint, not
+  necessarily covering the inventory. If both outsiders already pay each
+  other's literal heads and all heads of \(F\), then \(i(F)>\beta_i\)
+  implies a full EFX map with \(i:F\). To complete the outsiders' seats
+  in \(G-F\) without lowering either receipt value, write their initial
+  seats as \(P,Q\). If the first row values the entire complement of
+  \(P\) in \(G-F\) no more than \(P\), leave \(P\) in place and give the
+  complement to the other: the latter grows and retains its old guards
+  against \(P\). The symmetric case is identical. Otherwise each
+  outsider's entire complement of its own old seat costs it more than
+  that seat. The first outsider can then scalar-divide \(G-F\) into two
+  mutually head-paying sides each above its original floor (the cut
+  \(P,(G-F)-P\) already funds that floor; minimise the sum of squares
+  while keeping both parts at or above that floor). Give the second
+  outsider its preferred side, above its original floor since its total
+  is greater than twice that floor. Thus both still pay \(F\), and
+  strict support pays \(i\).
+\end{enumerate}
+
+We will also use two immediate consequences. First, \(i(h)\le\beta_i\)
+whenever \(i\) does not own \(\{h\}\) on at least one of \(X,Y\). If
+\(i(h)>\beta_i\), both orders of divide-and-choose on the complement
+produce EFX allocations with \(i:\{h\}\) (its heads cost zero to
+everyone). If the two outcomes coincide, both outsiders accept the
+other's packet, and their swap gives a second distinct outcome. Hence
+both old maps would give \(i\) the same singleton. Second, every foreign
+head on a fair board costs \(i\) at most \(\beta_i\): if a foreign head
+exceeds \(\beta_i\), the foreign whole and \(i\)'s own both exceed
+\(\beta_i\), contrary to the cap using the third row's acceptance. An
+own head also costs at most \(\beta_i\) if its physical remainder is not
+\(i\)'s receipt on either old map: use the protected partial cut at that
+head, keeping both outsider packets and leaving the deleted good free.
+Shrinkage of the target preserves the outsider payments.
+
+\subsection{Rigidity and one-atom
+donations}\label{rigidity-and-one-atom-donations}
+
+If the two old unordered physical partitions differ, each has a rigid
+row, meaning one that accepts only its own seat. Otherwise choose an
+alternate for every row; a directed cycle of length at least two yields
+a new assignment on the old partition. A rigid row's maximum own head
+strictly exceeds each rival whole at that row. Indeed, take the more
+valuable rival; if it is rejected, some own head must be more expensive,
+since both rival heads are bounded by that rival's whole value.
+
+On any board with \(b:\{h\}\), row \(b\) can accept the more valuable of
+the two exterior seats: the two exterior wholes bound their own heads
+and the head of the bare seat is zero. In particular it is not rigid.
+When both exterior seats are wide, \(h\) is \(b\)'s most valuable good,
+because every other physical atom survives a real deletion on its
+holder's exterior seat.
+
+Suppose every row values its old receipt at least as much as \(h\) on
+that board. Choose a rigid outsider \(a\). Donate an actual cheapest
+atom \(g\) of \(a\)'s packet to \(b\). The donor's remaining head pays
+every other whole at \(a\), and pays \(g\) since at least one other atom
+remains and was no cheaper. Row \(b\) grows and its rivals shrink or
+stay. The untouched outsider pays \(h\) by the premise and \(g\) because
+\(g\) survived an actual old donor deletion. Hence every new head is
+paid. More generally this donation works whenever the donor's remainder
+pays all heads of its own old packet and of the untouched packet, and
+\(h,g\); the coverage premise still pays \(h\) in the untouched row. If
+the old partitions differ, the new labelled map in either assertion must
+be the other incumbent whenever it exists.
+
+\subsection{The singleton remains at the same
+owner}\label{the-singleton-remains-at-the-same-owner}
+
+Suppose \(X_b=Y_b=\{h\}\). If the partitions differ, the donation
+argument shows there must be some deficient outsider on each board,
+i.e.~one whose own value there is less than its price for \(h\). Each
+deficient outsider has \(\beta_i\ge i(h)\), so it takes its mark on the
+other board. The two deficient rows must therefore be different. On
+\(Y\) the row deficient there accepts the bare \(\{h\}\), since it
+exceeds a whole receipt already paying all heads. The outsider deficient
+on \(X\) has its mark on \(Y\), and \(b\) accepts an alternate by the
+maximum-whole argument. This contradicts rigidity on \(Y\).
+
+If the partitions agree, the outsiders swap the two exterior packets and
+both accept both exterior seats. If one of them accepts \(\{h\}\),
+allocate it that singleton, give \(b\) a paid exterior seat and the
+remaining outsider the other. So both outsiders reject the bare seat,
+and any accepted exterior seat costs them above their price for \(h\).
+Fix an outsider \(a\); choose the highest actual exterior head at \(a\),
+and use the old board on which \(a\) holds the packet displaying it. The
+head exceeds \(a(h)\) by rejection of \(\{h\}\). Donate its deleted good
+to \(b\). The maximum-head condition and the preceding donation tests
+give a third map with \(b\) no longer bare.
+
+\subsection{Different partitions: a moving singleton cannot be
+underfunded}\label{different-partitions-a-moving-singleton-cannot-be-underfunded}
+
+Let \(X=(a:\{h\},b:P,k:K)\), where \(Y_a\ne\{h\}\), and suppose
+\(b(P)<b(h)\). Then \(b\) accepts \(\{h\}\) on \(X\); also
+\(a(P)<a(h)\), since otherwise \(a\) accepts \(P\) and the two can swap
+to obtain a third. The rigid row on \(X\) must be \(k\), so
+\(H_k(K)>k(P)\). Row \(k\) is marked on \(Y\). Row \(b\) is also marked
+on \(Y\) by the singleton bound; hence \(a\) must mark on \(X\), or all
+three would be flexible on \(Y\). Thus \(\beta_a=a(h)\).
+
+If some row \(j\ne a\) owns the physical \(\{h\}\) on \(Y\), row \(a\)
+accepts that packet there: every foreign head is at most \(\beta_a\);
+any deletion of \(a\)'s own new seat is different from its new seat and
+from \(\{h\}\), because \(h\) lies outside it, so the same head bound
+applies to its own heads. Together with the two marks on \(Y\) this
+again contradicts rigidity.
+
+If \(\{h\}\) is no seat of \(Y\), keep \(a:\{h\}\), let \(k\)
+scalar-divide \(P+K\) into two mutually acceptable packets, and let
+\(b\) choose its preferred side. Neither exterior packet can contain
+\(K\): at the opposite packet, \(k\) would receive a subset of \(P\) and
+fail against a maximal old \(K\)-head. Each outsider accepts its
+assigned seat, and the proper co-seat rule pays \(a\) for both rivals:
+the only board displaying the singleton is \(X\); its packet \(P\) is
+cheap at \(a\), and its packet \(K\) is not contained in either rival.
+The result differs from \(Y\) at \(a\), and from \(X\) since \(K\) is
+split. This is a third allocation.
+
+The same argument applies with the outsiders exchanged. Thus a moving
+singleton with different partitions is funded by every row's old
+receipt, and must be enlarged in \(Y\) by a \textbf{single} actual
+donation from a rigid row. It remains to consider same-partition moves
+and to rule out that pure donation.
+
+\subsection{Same partition: a transposition or a
+3-cycle}\label{same-partition-a-transposition-or-a-3-cycle}
+
+In a transposition moving the singleton, write \(X=(a:\{h\},b:P,c:Q)\)
+and \(Y=(a:P,b:\{h\},c:Q)\). Rows \(a,b\) accept both \(\{h\},P\) on
+this common partition. The mark at \(c\) gives it some alternate among
+those two. If either \(a\) or \(b\) accepted \(Q\), give it \(Q\), give
+\(c\) its alternate, and give the other mover the remaining packet. This
+gives a new assignment. Therefore neither accepts \(Q\). At \(a\) the
+only two acceptable seats are \(\{h\}\) and \(P\); since it both marks
+and does not always own the singleton, \(\beta_a=a(h)\). Rejection
+implies \(a(Q)<a(h)\), since price at least \(a(h)\) would already pay
+every head. At \(b\), rejection of \(Q\) implies \(H_b(P)>b(Q)\): the
+singleton's head is zero and \(Q\)'s own heads cost no more than its
+whole.
+
+Keep \(a:\{h\}\) and let \(b\) scalar-divide \(P+Q\); row \(c\) chooses.
+Neither exterior side can contain all of \(P\), because then \(b\), in
+its divider's valuation, would not accept the opposite subset of \(Q\)
+against the maximal head of \(P\). Row \(a\) is paid at equality by the
+proper co-seat rule: only the old packets \(\{h\},P,Q\) appear, \(Q\) is
+cheap, and neither rival contains \(P\). This is not \(X\) because \(P\)
+is split, nor \(Y\) because \(a\) is bare.
+
+For the 3-cycle, index rows by their \(X\)-seats, so that
+\(Y_i=X_{r(i)}\) for a cyclic permutation \(r\) of the rows. The only
+seats acceptable to \(i\) are \(X_i\) and \(X_{r(i)}\). For if it
+accepts the third one \(X_{r^2(i)}\), send it there, keep \(r(i)\) at
+its original seat, and send \(r^2(i)\) to its rotated seat \(X_i\). This
+is a third accepted assignment. Thus the row's actual mark uses
+precisely its two known seats.
+
+Write \(X_b=\{h\}\), \(a=r(b)\), \(d=r(a)\). Rows \(b,d\) have
+\(\beta_b=b(h),\ \beta_d=d(h)\), by their two-seat marks and the
+singleton bound; their other acceptable whole seat strictly exceeds that
+row's maximum, by subset-genericity. Row \(a\) rejects \(\{h\}\), so the
+largest actual head at \(a\) is strictly above \(a(h)\). Either it
+occurs on \(X_a\) or on \(X_d\), since the singleton head is zero. Give
+\(a\) the corresponding old board (respectively \(X\) or \(Y\)), and
+donate the actual deleted good \(g\) to that board's singleton-owner
+(respectively \(b\) or \(d\)). The donor accepts its shortened seat,
+since it holds the maximal head, which pays \(h\), and pays \(g\) by
+cheapest choice in that packet. The remaining untouched row
+(respectively \(d\) or \(b\)) has its non-singleton acceptable seat,
+strictly above its maximum, and prices the new pair \(\{h,g\}\) strictly
+above its maximum because the singleton itself equalled that maximum.
+The cap using the donor's acceptance is contradicted. No assumption
+about the other two rows' new acceptances is needed.
+
+\subsection{A pure donation from a
+pair}\label{a-pure-donation-from-a-pair}
+
+Write the old boards as \[
+X=(a:\{h\},b:\{u,z\},k:K),\qquad
+Y=(a:\{h,z\},b:\{u\},k:K).
+\] Here \(K\) has at least two goods, since both boards have only one
+singleton each once the two-singleton case is excluded. The physical
+labels \(h,u,z\) are distinct. From \(X,Y\), respectively, \(h\) is a
+favourite at \(a\) and \(u\) at \(b\). The boards have distinct physical
+partitions. All rows' old receipts on \(X\) cover \(h\) at their own
+values: for \(b\) use \(b(u)\ge b(h)\), and for \(k\) delete \(z\) from
+\(a\)'s pair on \(Y\). The donation rule on \(X\) therefore chooses
+\(b\) as its rigid row and \(z\) as the donated atom, since this is the
+only label whose owner changes between the incumbents. In particular
+\(b(K)<b(u)\) by rigidity, and \(b\)'s mark must be on \(Y\), giving
+\(\beta_b\le b(u)\). Reversing the roles gives \(a(K)<a(h)\) and
+\(\beta_a\le a(h)\). Also \(\beta_k\le k(K)\) because \(k\) keeps \(K\)
+and has a mark.
+
+We claim \(H_k(K)<k(u)\) and \(H_k(K)<k(h)\). For the first, take a
+\(k\)-cheapest \(t\in K\) and suppose \(k(K-t)\ge k(u)\). The disjoint
+partial cut \(a:\{h\},\, b:\{u,t\},\, k:K-t\) has both outsider rows
+\(a,k\) accepting their seats. Row \(a\) covers each pair head by its
+favourite and covers \(K-t\)'s heads by \(X\). Row \(k\) pays both pair
+heads, since it covers \(u\) by hypothesis and \(t\) by the cheapest
+choice. Its comparison with a bare rival has no cost. Row \(b\)'s new
+receipt costs strictly above \(b(u)\ge\beta_b\) and is physically
+different from both its old receipts, so protected completion gives a
+third map. The second inequality follows from exchanging \(a,b\),
+\(h,u\) and \(X,Y\).
+
+Try the complete map \((a:\{h\},b:\{u\},k:K+z)\). The head from deleting
+\(z\) is already paid at both singleton rows. If some remaining head
+\(D=(K-t)+z\), \(t\in K\), is not paid, choose a nonempty
+inclusion-minimal \(S\subseteq D\) with \(a(S)\ge a(h)\) or
+\(b(S)\ge b(u)\). Every head of \(S\) costs at most the corresponding
+favourite at both rows, by minimality. Say it is \(a\) that funds its
+favourite on \(S\). If \(k(\{h,t\})\ge H_k(S)\), use the partial cut
+\((a:S,b:\{u\},k:\{h,t\})\): row \(a\) pays both pair heads by its
+favourite threshold; \(b\) pays them by its own favourite, and pays the
+\(S\)-heads by minimality. Row \(k\) already pays by choice of this
+case. Otherwise choose \(x\in S\) with \(k(S-x)>k(\{h,t\})\), and use
+\((a:\{h\},b:\{u\},k:S-x)\). The two outsiders pay this even in whole
+value by minimality; \(S-x\) is nonempty. Both constructions have
+\(k\)'s receipt worth at least \(k(\{h,t\})>k(K)\) because
+\(k(h)>H_k(K)\ge k(K-t)\). Protected completion at \(k\) gives a fresh
+allocation. If it was \(b\) whose favourite was funded, interchange
+\(a,b\) and \(h,u\) in the same two constructions. Therefore no such
+unpaid head \(D\) exists, and the trial map with \(k:K+z\) is EFX and
+differs from both incumbents.
+
+\subsection{A pure donation leaving the donor
+wide}\label{a-pure-donation-leaving-the-donor-wide}
+
+Call the donor A, the other outsider B, and the original singleton-owner
+C. The two boards now are \[
+X=(A:Z,B:K,C:\{h\}),\qquad
+Y=(A:V,B:K,C:\{h,g\}),\quad V=Z-g,\quad |V|,|K|\ge2 .
+\] The donation from the rigid A on \(X\) uses its unique cheapest \(g\)
+in \(Z\), so \(H_A(Z)=A(V)>A(K)\). All rows originally cover the whole
+\(h\) at their own prices, and A has a mark on \(Y\) by its rigidity on
+\(X\). The partitions differ (for instance \(Y\) has no singleton).
+
+Choose B-cheapest \(s\in K\) and \(t\in Z\); put \(k_0=B(K-s)\) and
+\(r_0=B(Z-t)\), the maximum B-heads. The following three constructions
+are useful.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(k_0\ge\max\{B(h),r_0\}\), donate \(s\) from B to C starting at
+  \(X\). The donor covers both \(h,s\) and all old competitor heads, and
+  the unchanged row A pays \(h\) by the original coverage and \(s\) by
+  an old literal deletion in the wide \(K\). This is a third map (the
+  changed atom is in \(K\), not \(Z\)).
+\item
+  If \(r_0\ge\max\{B(h),k_0\}\) and A accepts \(K\) on \(Y\), take
+  \((A:K,B:Z-t,C:\{h,t\})\). Row B pays all \(K\)-heads and both
+  \(h,t\); row C has grown from \(X\) and its opponents' physical
+  packets are \(K\) and a subset of \(Z\). To pay row A, its acceptance
+  of \(K\) on \(Y\) covers \(h\) and every atom of \(Z\): it pays \(g\)
+  from the pair head, and every atom in \(V\) survives an actual
+  deletion in the wide \(V\). Moreover \(H_A(Z-t)\le H_A(V)\): for
+  \(t=g\) it is equality; otherwise for a deletion in \(Z-t\), if the
+  deleted item is \(g\) the head is also \(V-t\), and if not, exchange
+  the cheaper \(g\) in that head for \(t\) to get an actual \(V\)-head.
+  Therefore A pays all the other heads. The result has A on \(K\), new
+  for A.
+\item
+  If \(r_0\ge\max\{B(h),k_0\}\), \(C(K)\ge C(h)\), and A's mark on \(Y\)
+  uses the pair \(\{h,g\}\), take \((A:\{h,t\},B:Z-t,C:K)\). B is paid
+  as before. C's old receipt \(\{h\}\) on \(X\) pays \(H_C(Z)\) and
+  consequently every Z-atom; its new receipt \(K\) is at least as
+  valuable as \(h\), so pays both new rivals' heads. For \(t=g\), A
+  accepts as on the Y-partition. For \(t\ne g\), the pair strictly
+  exceeds \(\beta_A\) at A by its Y mark and unique cheapest \(g\); use
+  strict support. The result has C on \(K\), new for C.
+\end{itemize}
+
+If \(C(K)\ge C(h)\) and both B-heads \(k_0,r_0\) are at most \(B(h)\),
+simply exchange B and C on \(X\): B pays the heads of \(K,Z\) from its
+new singleton, C can take \(K\) without reducing its own value, and A
+has the same opposing packets. Otherwise choose the larger of
+\(k_0,r_0\). If \(k_0\) is larger, use the first construction. If
+\(r_0\) is larger, either A accepts \(K\) on \(Y\), giving the second,
+or its mark on \(Y\) must use the pair, giving the third. This settles
+\(C(K)\ge C(h)\).
+
+Suppose \(C(K)<C(h)\). We first show \(\beta_C\le C(h)\). A C-mark on
+\(X\) already gives this. If C marks on \(Y\), both A and C are flexible
+there, so B is rigid on \(Y\); hence \(k_0>B(\{h,g\})>B(h)\). If
+\(r_0\le k_0\) the first construction works. Otherwise the second works
+whenever A accepts \(K\). If it does not, A's mark grants \(\{h,g\}\) on
+\(Y\), so C cannot accept \(V\) there: exchanging A and C would give a
+fresh allocation on the Y-partition. C's mark must therefore use \(K\),
+giving \(\beta_C\le C(K)<C(h)\).
+
+For the final cut, keep C at \(\{h\}\) and let A scalar-divide \(Z+K\)
+with B choosing its preferred side. Both sides of the scalar cut split
+\(Z\): a side containing all \(Z\) would expose \(H_A(Z)>A(K)\), against
+a receipt contained in \(K\). The two outsiders accept, as the singleton
+head is zero. If \(C(h)>\beta_C\), use strict support. At equality use
+the proper co-seat rule twice. Only \(X\) displays \(\{h\}\) as a seat,
+with rivals \(Z,K\); \(Z\) is not contained in either proposed rival,
+and \(K\) is not expensive at C. The cut therefore pays C in all cases.
+It differs from \(X\) because \(Z\) is split, and from \(Y\) because C
+is bare. This finishes the wide pure donation.
+
+\subsection{Two singleton bundles: a fixed-size physical
+table}\label{two-singleton-bundles-a-fixed-size-physical-table}
+
+Here we prove the case left aside above, without restricting the number
+of goods. Name the rows \(0,1,2\), and write the old packets as
+\((0:T,1:\{b\},2:\{c\})\), with \(|T|\ge2\). Pick the two cheapest
+physical goods \(u,v\) of \(T\) at row 0, in nondecreasing order, and
+put \(R=T-\{u,v\}\). Other rows need not share this ordering. A
+five-digit word assigns each of \(b,c,u,v,R\), in that order, to its
+named row; \(R\) moves whole. The incumbent is \(12000\). Every word in
+the table will be compared by the actual first four owners, so empty
+\(R\) never creates a fictitious difference.
+
+Write \(b_i,c_i,u_i,v_i,r_i\) for the row's values of the corresponding
+objects. Set \(d_i=\min_{g\in R}i(g)\) if \(R\ne\varnothing\), and
+\(d_i=u_i+v_i\) if \(R=\varnothing\). The latter is a convention only
+for a numerical column of the table; there is then \textbf{no} deletion
+from \(R\) in the inventory. All six numbers are nonnegative in each
+row. At row 0, \[
+v_0-u_0\ge0,\qquad d_0-v_0\ge0.
+\] For \(i=1,2\), set \(s_1=b_1,\ s_2=c_2\). The old EFX comparisons
+give \[
+s_i-v_i-r_i\ge0,\qquad s_i-u_i-r_i\ge0,\qquad
+s_i+d_i-u_i-v_i-r_i\ge0.
+\] The last inequality deletes a cheapest actual item of \(R\) if \(R\)
+is nonempty; otherwise it just says \(s_i\ge0\). If \(R\ne\varnothing\),
+also \(r_0-v_0\ge0\), and if \(R=\varnothing\) then every \(r_i=0\).
+
+We use the sign of the following eight expressions, denoted
+\(G_0,\ldots,G_7\): \[
+\begin{array}{ll}
+G_0=b_0-v_0-r_0,&G_1=c_0-v_0-r_0,\\
+G_2=b_1-c_1,&G_3=c_2-b_2,\\
+G_4=u_0+r_0-b_0,&G_5=u_0+r_0-c_0,\\
+G_6=v_1+r_1-c_1-u_1,&G_7=v_2+r_2-b_2-u_2 .
+\end{array}
+\] A plus guard is \(G_j\ge0\) and a minus guard is \(-G_j\ge0\). The
+following table chooses the two alternatives to \(12000\) by indices
+given in the subsequent ledger. It covers all signs: first branch on
+\(G_0,G_1\). For \(+0,-1\) use \(G_2\); for \(-0,+1\) use \(G_3\);
+\(+0,+1\) is immediate. For \(-0,-1\) first use \(G_2,G_3\). Only the
+mixed subbranches \((-2,+3)\), \((+2,-3)\) need further tests (on
+\(G_7\), \(G_6\), respectively, preceded by \(G_4\), \(G_5\),
+respectively, when \(R\ne\varnothing\)). Equality satisfies either sign.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+\(R\) & Guards & Two alternative ledger lines \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Nonempty & \texttt{-0\ -1\ -2\ -3} & 1, 2 \\
+Nonempty & \texttt{-0\ -1\ -2\ +3\ -4\ -7} & 3, 4 \\
+Nonempty & \texttt{-0\ -1\ -2\ +3\ -4\ +7} & 5, 6 \\
+Nonempty & \texttt{-0\ -1\ -2\ +3\ +4} & 5, 7 \\
+Nonempty & \texttt{-0\ -1\ +2\ -3\ -5\ -6} & 8, 9 \\
+Nonempty & \texttt{-0\ -1\ +2\ -3\ -5\ +6} & 10, 11 \\
+Nonempty & \texttt{-0\ -1\ +2\ -3\ +5} & 10, 12 \\
+Nonempty & \texttt{-0\ -1\ +2\ +3} & 5, 10 \\
+Nonempty & \texttt{-0\ +1\ -3} & 13, 14 \\
+Nonempty & \texttt{-0\ +1\ +3} & 13, 5 \\
+Nonempty & \texttt{+0\ -1\ -2} & 15, 16 \\
+Nonempty & \texttt{+0\ -1\ +2} & 15, 10 \\
+Nonempty & \texttt{+0\ +1} & 15, 13 \\
+Empty & \texttt{-0\ -1\ -2\ -3} & 1, 17 \\
+Empty & \texttt{-0\ -1\ -2\ +3\ -7} & 18, 19 \\
+Empty & \texttt{-0\ -1\ -2\ +3\ +7} & 18, 20 \\
+Empty & \texttt{-0\ -1\ +2\ -3\ -6} & 21, 22 \\
+Empty & \texttt{-0\ -1\ +2\ -3\ +6} & 21, 23 \\
+Empty & \texttt{-0\ -1\ +2\ +3} & 18, 21 \\
+Empty & \texttt{-0\ +1\ -3} & 13, 14 \\
+Empty & \texttt{-0\ +1\ +3} & 13, 18 \\
+Empty & \texttt{+0\ -1\ -2} & 15, 16 \\
+Empty & \texttt{+0\ -1\ +2} & 15, 21 \\
+Empty & \texttt{+0\ +1} & 15, 13 \\
+\end{longtable}
+
+Here is the full short arithmetic ledger, so the table does not require
+a solver or a formal file. For a word \(p\), let \(P_j\) be its physical
+receipt at row \(j\). The five slots in a row's ledger correspond to
+\(b,c,u,v,R\). Slot \(l\) certifies \[
+i(P_i)-i(P_{p_l})+\delta_{il}\ge0,\qquad
+(\delta_{i1},\ldots,\delta_{i5})=(b_i,c_i,u_i,v_i,d_i).
+\] A dot means the object is owned by the observer, so there is no
+cross-row obligation. A word of symbols is a sum of nonnegative
+quantities; no multiplier appears unless explicitly prefixed. In the
+following legend every unindexed symbol uses the row of the slot:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\texttt{b,c,u,v,r,d}\) are the corresponding nonnegative values.
+\item
+  At row 0,
+  \(\texttt{x}=u_0+v_0+r_0,\ \texttt{y}=v_0-u_0,\ \texttt{z}=d_0-v_0\).
+\item
+  At rows 1 and 2,
+  \(\texttt{x}=s_i-v_i-r_i,\ \texttt{y}=s_i-u_i-r_i,\ \texttt{z}=s_i+d_i-u_i-v_i-r_i\).
+\item
+  \(\texttt{w}=r_0-v_0\) is used only for nonempty \(R\);
+  \(\texttt{n}=-r_i=0\) is used only for empty \(R\).
+\item
+  A digit refers to its signed guard expression from the preceding
+  table. Repetition adds the expression twice. A prefix \(\texttt{2:}\)
+  means the displayed sum equals twice the slot expression rather than
+  once.
+\end{itemize}
+
+Every entry is an identity by addition of these short expressions. For
+example, for word \(21100\), the row-0 obligation after deletion of
+\(b\) is \(v_0+r_0\), and \(\texttt{2:rxy}\) is exactly
+\(r_0+(u_0+v_0+r_0)+(v_0-u_0)\).
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Physical word
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Row 0 slots
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Row 1 slots
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Row 2 slots
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \texttt{21000} & \texttt{x\ x\ .\ .\ .} & \texttt{c\ .\ x2\ y2\ z2}
+& \texttt{.\ b\ x3\ y3\ z3} \\
+2 & \texttt{21100} & \texttt{2:rxy\ ry\ 1\ .\ .} &
+\texttt{cu\ .\ .\ uvx2\ udx2} & \texttt{.\ ry3\ 3\ vx3\ dx3} \\
+3 & \texttt{12100} & \texttt{ry\ 2:rxy\ 0\ .\ .} &
+\texttt{.\ bu\ .\ uvx\ udx} & \texttt{ry\ .\ 3\ uy\ dx} \\
+4 & \texttt{21200} & \texttt{ry\ 2:rxy\ 0\ .\ .} &
+\texttt{ry2\ .\ 2\ vx2\ dx2} & \texttt{.\ bu\ .\ v7\ d7} \\
+5 & \texttt{12100} & \texttt{ry\ 2:rxy\ 0\ .\ .} &
+\texttt{.\ bu\ .\ uvx\ udx} & \texttt{ry\ .\ 3\ vx\ dx} \\
+6 & \texttt{01022} & \texttt{.\ bu\ .\ uu4\ uuz4} &
+\texttt{ry2\ .\ 2\ vx2\ dx2} & \texttt{b7\ vr\ u7\ .\ .} \\
+7 & \texttt{12010} & \texttt{uw\ 2:uxw\ .\ 4\ .} &
+\texttt{.\ bv\ vvx\ .\ vdy} & \texttt{rx\ .\ vx\ 3\ dy} \\
+8 & \texttt{12200} & \texttt{2:rxy\ ry\ 1\ .\ .} &
+\texttt{.\ ry\ 2\ uy\ dx} & \texttt{cu\ .\ .\ uvx\ udx} \\
+9 & \texttt{21100} & \texttt{2:rxy\ ry\ 1\ .\ .} &
+\texttt{cu\ .\ .\ v6\ d6} & \texttt{.\ ry3\ 3\ vx3\ dx3} \\
+10 & \texttt{12200} & \texttt{2:rxy\ ry\ 1\ .\ .} &
+\texttt{.\ ry\ 2\ vx\ dx} & \texttt{cu\ .\ .\ uvx\ udx} \\
+11 & \texttt{20011} & \texttt{cu\ .\ .\ uu5\ uuz5} &
+\texttt{vr\ c6\ u6\ .\ .} & \texttt{.\ ry3\ 3\ vx3\ dx3} \\
+12 & \texttt{12020} & \texttt{2:uxw\ uw\ .\ 5\ .} &
+\texttt{.\ rx\ vx\ 2\ dy} & \texttt{cv\ .\ vvx\ .\ vdy} \\
+13 & \texttt{10222} & \texttt{c\ .\ 1\ y1\ yz1} & \texttt{.\ b\ x\ y\ z}
+& \texttt{uvr\ uvr\ .\ .\ .} \\
+14 & \texttt{20111} & \texttt{c\ .\ 1\ y1\ yz1} &
+\texttt{uvr\ uvr\ .\ .\ .} & \texttt{.\ b\ x3\ y3\ z3} \\
+15 & \texttt{02111} & \texttt{.\ b\ 0\ y0\ yz0} &
+\texttt{uvr\ uvr\ .\ .\ .} & \texttt{c\ .\ x\ y\ z} \\
+16 & \texttt{01222} & \texttt{.\ b\ 0\ y0\ yz0} &
+\texttt{c\ .\ x2\ y2\ z2} & \texttt{uvr\ uvr\ .\ .\ .} \\
+17 & \texttt{21100} & \texttt{2:rxy\ ry\ 1\ .\ .} &
+\texttt{cu\ .\ .\ cun\ udx2} & \texttt{.\ ry3\ 3\ bn\ dx3} \\
+18 & \texttt{12100} & \texttt{ry\ 2:rxy\ 0\ .\ .} &
+\texttt{.\ bu\ .\ bun\ udx} & \texttt{ry\ .\ 3\ cn\ dx} \\
+19 & \texttt{21200} & \texttt{ry\ 2:rxy\ 0\ .\ .} &
+\texttt{ry2\ .\ 2\ cn\ dx2} & \texttt{.\ bu\ .\ v7\ d7} \\
+20 & \texttt{01022} & \texttt{.\ bu\ .\ bun\ buzn} &
+\texttt{ry2\ .\ 2\ cn\ dx2} & \texttt{b7\ vr\ u7\ .\ .} \\
+21 & \texttt{12200} & \texttt{2:rxy\ ry\ 1\ .\ .} &
+\texttt{.\ ry\ 2\ bn\ dx} & \texttt{cu\ .\ .\ cun\ udx} \\
+22 & \texttt{21100} & \texttt{2:rxy\ ry\ 1\ .\ .} &
+\texttt{cu\ .\ .\ v6\ d6} & \texttt{.\ ry3\ 3\ bn\ dx3} \\
+23 & \texttt{20011} & \texttt{cu\ .\ .\ cun\ cuzn} &
+\texttt{vr\ c6\ u6\ .\ .} & \texttt{.\ ry3\ 3\ bn\ dx3} \\
+\end{longtable}
+
+If \(R\) is nonempty, every actual deletion in it costs at least
+\(d_i\); the ledger's last slot therefore implies every one of its
+literal cross-row tests. If \(R\) is empty, omit that physical test. The
+other four slots test their designated goods exactly, including at price
+zero. The chosen words and the original \(12000\) differ already on the
+four marked physical goods. This proves the two-singleton case. Combined
+with the earlier branches it proves the singleton lemma for all
+\(m\ge4\).
+
+\section{Two assignments of the same
+partition}\label{two-assignments-of-the-same-partition}
+
+\subsection{A width-free local two-row
+fact}\label{a-width-free-local-two-row-fact}
+
+If some row j gets receipt Q strictly above its genuine maximum b\_j,
+and only one old valid allocation gives Q to j, any outsider EFX split
+of the complement paying each observer's own H(Q) lifts at j by the
+strict receipt cap. Here H\_i(S) is the largest actual deletion head of
+S at i. If both outsiders can independently physically split the
+complement into two parts paying their own H(Q) whole-price threshold,
+there are two different such outsider allocations, impossible. Indeed in
+each divider direction the scalar maximin cut keeps that floor and is
+literal EFX: if the poorer side refuses an actual head, move exactly
+that deleted atom and both bundle values in the divider's row exceed the
+old minimum. Each other chooser pays its individual floor through half
+its total and likes its chosen side over the alternative. If both
+directions give the same output, the actual physical cuts coincide, and
+each row's scalar EFX holds in either orientation, so swapping the
+outputs is also valid. This is the width-free unique-high raw-shortfall
+law.
+
+\subsection{Options and quotes on a same-partition
+3-cycle}\label{options-and-quotes-on-a-same-partition-3-cycle}
+
+Write the old X as row i receiving physical P\_i and Y as row i
+receiving physical P\_\{r i\}, where r is a genuine 3-cycle and the
+three packets are disjoint nonempty. Under exactly two complete EFX
+maps, acceptance of physical seats at any row i on that fixed slate is
+\textbf{exactly} P\_i and P\_\{r i\}. Both are accepted because the two
+old allocations are fair. If row i also accepts P\_\{r² i\}, give that
+seat to i, give its old P\_i to r² i (it accepts its successor), and
+keep r i's own packet at r i. This is a third owner permutation on the
+slate.
+
+All three rows move, so their actual maxima match old maps (an unmatched
+stock gives two completions repeating an actual receipt at that row).
+For each row b\_i is therefore precisely min(i(P\_i),i(P\_\{r i\})): the
+matched stock has an old physical partition, grants its own and one
+acceptable alternate, and these are the only two acceptable physical
+seats. They have distinct prices at generic i. Define High(i) when
+i(P\_\{r i\})\textgreater i(P\_i). The relevant cap uses any full
+physical cut on the same original inventory, not necessarily one of
+these two partitions: no row sees two strict b\_i-high wholes when an
+outsider accepts the third.
+
+\subsection{\texorpdfstring{The generic head-order lemma behind
+\texttt{native\_head}}{The generic head-order lemma behind native\_head}}\label{the-generic-head-order-lemma-behind-native_head}
+
+Consider an old slate with primary j holding its unique old Q strictly
+above b\_j, row i holding M, and row t holding T. Suppose
+j(T)\ensuremath{\ge}b\_j, and t accepts M as well as its own T. Then
+H\_i(M)\textless H\_i(Q), provided M has at least two labels. Here
+uniqueness of Q is \textbf{at its actual j owner}, not global absence of
+the physical Q.
+
+For if H\_i(M)\ensuremath{\ge}H\_i(Q), let x be actual i-cheapest in M
+and form U=M−x and V=T+x. U is nonempty and pays H\_i(Q). If V also pays
+this price, i independently raw divides M+T for outside bank Q, and t
+independently raw divides M\textbar T because it accepts both against
+old Q. The local two-divider result would give two different whole fair
+outputs keeping j:Q, contradicting its uniqueness. If V does not pay
+H\_i(Q), then i accepts U against Q,V (pays Q heads and V even whole).
+But at j its retained Q is strict, and T+x is strictly above b\_j by
+j(T)\ensuremath{\ge}b\_j and positivity. The one-outsider strict cap
+prohibits both whole prices. This proves the lemma on every finite
+physical inventory. It is the mathematical body of the generic
+\texttt{coacceptor\_\allowbreak{}head\_\allowbreak{}domination} and
+\texttt{native\_head} parameters.
+
+\subsection{The two order directions enforce one global
+orientation}\label{the-two-order-directions-enforce-one-global-orientation}
+
+For any i write j=r i and t=r² i. If High(t), on Y the primary t holds
+P\_i strictly above its true b\_t; its old priced option P\_t sits at j
+and pays b\_t. Row i on Y holds P\_j; row j on Y holds P\_t and also
+accepts P\_j on the physical slate. Apply the preceding lemma to obtain
+H\_i(P\_j)\textless H\_i(P\_i).
+
+If not High(j), by genericity row j on X holds P\_j strictly above b\_j,
+with P\_t at row t paying b\_j as its other actual option. Row i owns
+P\_i, and row t accepts P\_i on the slate. The same local lemma gives
+the reversed H\_i(P\_i)\textless H\_i(P\_j). Hence High(t) entails
+High(j) around the cycle. Either all rows prefer their Y receipt or all
+prefer their X receipt. Interchanging the old boards and reversing r
+changes the latter into the former, so assume all High.
+
+\subsection{Actual grain exchange makes a
+third}\label{actual-grain-exchange-makes-a-third}
+
+For each row i choose its own actual cheapest g\_i\ensuremath{\in}P\_i,
+so h\_i=H\_i(P\_i)=i(P\_i−g\_i). By the already proved direction,
+H\_i(P\_\{r i\})\textless h\_i. Combining this head inequality with the
+strict whole price i(P\_\{r i\})\textgreater i(P\_i) shows i(g\_\{r
+i\})\textgreater i(g\_i): the actual head P\_\{r i\}−g\_\{r i\} pays at
+most H\_i(P\_\{r i\}), regardless of how that label ranks at i.
+
+There is also a backwards grain bound. If j=r i paid strictly more for
+g\_i than g\_j, swap just those two actual grains, leaving every other
+physical label in its old packet. Row i accepts: it improves its own
+actual grain and sees row j substitute a physically cheaper label as
+priced at i, so every actual rival-deletion head at j's new packet has a
+corresponding no-smaller old head (delete the received grain and compare
+the old removed one, or delete the same retained label). But at row j
+both its improved whole P\_j−g\_j+g\_i and the unchanged P\_\{r j\} are
+strictly above b\_j (the former grows from an already paid old option,
+the latter is its preferred option); contradicted by i's accepted third
+seat. Therefore j(g\_i)\ensuremath{\le}j(g\_j) for every i. In
+particular row i prices predecessor's actual g\_\{r²i\} at most its own
+g\_i.
+
+Now simultaneously exchange, giving row i the literal packet
+P\_i−g\_i+g\_\{r i\}. All selected grains are physically distinct, and
+this is a complete partition. Row i's own grows. Its successor's rival
+substitutes g\_\{r i\} by g\_\{r² i\}, which is strictly cheaper at row
+i by the preceding inequalities, so literal successor heads cannot rise.
+For its predecessor P\_\{r² i\}, the old whole was strictly below h\_i:
+that seat was not acceptable; it can only fail some head of P\_i or
+P\_\{r i\}, whose maximum \ensuremath{\le}h\_i (it cannot be below one
+of its own heads). The predecessor's new whole is therefore at most
+i(P\_\{r² i\})+i(g\_i)\textless h\_i+i(g\_i)=i(P\_i), so even its whole
+is paid. All three rows accept the rotated physical allocation. It is
+not X because each receives a different grain, and not Y because with
+all packets nonbare each row retains some actual label of its old P\_i,
+disjoint from physical P\_\{r i\}. Thus it is a third.
+
+\subsection{A nonbare transposition}\label{a-nonbare-transposition}
+
+\textbf{Lemma.} Suppose that two distinct complete labelled EFX
+allocations for three agents use the same physical partition, exchanging
+the two bundles of two agents and fixing the third. If all three bundles
+have at least two goods, these cannot be the only two EFX allocations.
+
+It suffices to work at positive prices with distinct subset sums: if the
+original market has exactly two EFX allocations, the repricing argument
+in the foundations retains both labelled maps. We will use the scalar
+balancing argument, the strict and exact support rules, and the result
+that each row of an exact-two market has a genuine mark on at least one
+incumbent. Write \(\beta_i\) for its true two-seat maximum.
+
+Suppose the only two EFX allocations are \[
+(A:S,\ B:P,\ C:Q)
+\quad\hbox{and}\quad
+(A:S,\ B:Q,\ C:P).
+\] For each row, acceptance depends on the physical partition and not on
+its labelling. Both movers therefore accept \(P\) and \(Q\). Use an
+actual mark of the stationary row \(A\), naming its marked alternate
+\(Q\). In particular \(A\) accepts \(Q\) and \[
+\beta_A\le A(Q).
+\] Neither mover can accept \(S\). If \(B\) accepted \(S\), the
+assignment \((A:Q,B:S,C:P)\) would be EFX; if \(C\) accepted \(S\), the
+assignment \((A:Q,B:P,C:S)\) would be EFX. Both are ruled out because
+the only old allocations give \(S\) to \(A\).
+
+Consequently for either mover \(i\), the only available physical pair of
+acceptable bundles on the incumbent partition is \(P,Q\). Its genuine
+mark on an incumbent must have these as the two seats. Also the whole
+value of the rejected \(S\) lies strictly below their common acceptance
+threshold. Thus \[
+\beta_i=\min\{i(P),i(Q)\},\qquad i(S)<\beta_i
+\quad(i=B,C).
+\tag{T1}
+\]
+
+\subsubsection{A leading bundle gives a crossing
+split}\label{a-leading-bundle-gives-a-crossing-split}
+
+Let \(i\) be either mover, and \(j\) the other one. Suppose
+\(H_i(P)\ge H_i(Q)\), and write \(h=H_i(P)\). Relabel the old
+allocations, if needed, so that the one under consideration assigns
+\(P\) to \(i\) and \(Q\) to \(j\). Since \(i\) rejects \(S\), the whole
+\(i(S)\) cannot pay some head of \(P\) or \(Q\), which gives \(i(S)<h\).
+
+Choose an \(i\)-cheapest good \(u\in P\). The actual donation \[
+(A:S+\{u\},\ i:P\setminus\{u\},\ j:Q)
+\] forces \[
+H_i(S)+i(u)>h.
+\tag{T2}
+\] Indeed, if the inequality failed, \(i\)'s new receipt would pay all
+heads of \(Q\) by the leading-bundle assumption and all heads of
+\(S+\{u\}\): deleting \(u\) exposes the cheap \(S\), and deleting an
+original good exposes at most \(H_i(S)+i(u)\). Agent \(A\) also accepts,
+since its own receipt grows, the other changed receipt shrinks, and
+\(Q\) stays. Finally \(j(Q)\ge\beta_j\) by (T1). If this is strict,
+strict support applies. If equal, neither rival contains any old whole
+bundle whose \(j\)-value exceeds \(\beta_j\): \(P\setminus\{u\}\)
+contains none of \(S,P,Q\), and \(S+\{u\}\) contains at most \(S\),
+which is cheap at \(j\) by (T1). Here \(P\) really has at least two
+goods. Exact support applies in this case. The resulting EFX allocation
+would give \(A\) the physically enlarged bundle, so could not be either
+incumbent. This proves (T2).
+
+Choose also an \(i\)-cheapest \(s\in S\). The two-way split \[
+(S\setminus\{s\})+\{u\}
+\quad\bigm|\quad
+(P\setminus\{u\})+\{s\}
+\tag{T3}
+\] crosses \(S\mid P\): each side meets each old bundle. The first side
+exceeds \(h\) by (T2), and the second does so by positivity. Thus
+\(i(S)+i(P)>2h\). The threshold \(h\) pays all old heads of \(S,P\),
+since \(i(S)<h=H_i(P)\). It follows that (T3) can be balanced at \(i\),
+above \(h\) and still crossing \(S\mid P\).
+
+We recall the crossing detail. Maximise the smaller value over crossing
+splits with both values above \(h\). A failed deletion from the dearer
+side would allow transferring the deleted good to the poorer side,
+bringing both values strictly above the old minimum. If the transfer
+destroyed crossing, the donor would have become a proper subset of an
+old bundle: it would have lost its last good from the other old bundle,
+and the recipient would still contain a good from the first. Its value
+would therefore be at most one of the old head bounds, at most \(h\), a
+contradiction.
+
+\subsubsection{The stationary row must refuse a leading
+bundle}\label{the-stationary-row-must-refuse-a-leading-bundle}
+
+Continue to assume \(H_i(P)\ge H_i(Q)\). Suppose that \(A\) accepts
+\(P\) on the old partition. Keep \(Q\) at \(j\), use \(i\)'s crossing
+scalar division of \(S+P\), and let \(A\) take its preferred side. Since
+\(A\) accepts both old \(S\) and old \(P\), each of their values at
+\(A\) is at least \(H_A(Q)\). Therefore \(A\)'s chosen side pays that
+bound by half the total; it also pays the other side's heads, being the
+preferred whole. Agent \(i\) accepts the remaining side by scalar
+balance and the fact that its value exceeds \(h\ge H_i(Q)\). Each new
+side crosses the old \(S\mid P\), so neither contains all of \(S\) or
+all of \(P\), nor does it contain \(Q\), which is disjoint. Since
+\(j(Q)\ge\beta_j\), the strict or exact support rule now gives a
+complete EFX allocation. It is new because the side at \(A\) meets \(P\)
+and is not \(S\). We have proved the implication \[
+H_i(P)\ge H_i(Q)
+\quad\Longrightarrow\quad
+A\text{ does not accept }P.
+\tag{T4}
+\] The proof works for either mover and with the physical names \(P,Q\)
+interchanged.
+
+\subsubsection{Give the marked alternate to the stationary
+row}\label{give-the-marked-alternate-to-the-stationary-row}
+
+Agent \(A\) accepts \(Q\). Apply (T4) with the physical names
+interchanged: \(H_i(Q)\ge H_i(P)\) is impossible at either mover. Hence
+\[
+H_i(P)>H_i(Q)
+\quad\text{and}\quad
+i(S)+i(P)>2H_i(P)
+\quad(i=B,C),
+\tag{T5}
+\] where the second inequality comes from (T3) applied separately in
+each mover's own valuation.
+
+Give \(Q\) to \(A\) and let \(B\) divide \(S+P\) using its balanced
+crossing cut. Let \(C\) pick its preferred side. Agent \(B\) pays the
+necessary heads by scalar balance and its floor \(H_B(P)>H_B(Q)\). The
+chooser pays the other side's heads and also all heads of \(Q\): (T5)
+gives \(C\)'s chosen side value at least half the total, strictly above
+\(H_C(P)>H_C(Q)\). Thus both movers accept. Neither crossing side
+contains any whole incumbent bundle. Since \(A(Q)\ge\beta_A\), the
+strict or exact support rule gives acceptance at \(A\) as well. This
+allocation has \(A\) at \(Q\ne S\), so it is a third complete labelled
+EFX map. This proves the lemma.
+
+\subsection{Same-partition case split}\label{same-partition-case-split}
+
+The relative permutation of two distinct labelled allocations of one
+three-bundle partition is either a transposition (one fixed row) or a
+3-cycle (none fixed). The nonbare 3-cycle is covered by the width-free
+hand argument above. For a nonbare transposition, the all-inventory
+matched-maxima theorem supplies the stationary row's actual matched
+maximum, and the nonbare transposition lemma just proved applies. The
+singleton theorem covers both permutations whenever any bundle is bare.
+This closes every same-partition positive subset-generic exact-two
+candidate, and thus all original nonnegative exact-two same-partition
+profiles by the retained-map perturbation.
+
+\section{The double-attainment
+exclusion}\label{the-double-attainment-exclusion}
+
+This appendix proves the inventory-independent exclusion used in the
+three-agent lower bound. It explains why two agents whose own bundles
+both disappear from the other allocation cannot both attain their
+two-seat maxima on the same allocation. It also gives the resulting
+exclusion of two allocations with no physical bundle in common.
+
+\subsection{Notation and the two-seat
+principle}\label{notation-and-the-two-seat-principle}
+
+Let \(M\) be a finite set of at least three indivisible goods. The three
+agents have strictly positive additive valuations, and each agent
+assigns different values to different subsets of \(M\). Write \(i(S)\)
+for agent \(i\)'s value of \(S\). Every bundle and every deletion is
+physical: two labels of equal status are still different goods.
+
+For a nonempty set \(S\), write
+
+\[
+H_i(S)=\max_{s\in S} i(S\setminus\{s\}).
+\]
+
+An agent \emph{accepts} a bundle of a given partition if its value is at
+least the value of every one-good deletion from every other bundle in
+that partition. Equivalently, one can also test deletions from the
+proposed own bundle, which never obstruct acceptance. The whole bundle
+of greatest value is always acceptable. An assignment of all three
+bundles to accepting agents is exactly a complete labelled EFX
+allocation. In a positive EFX allocation all bundles are nonempty: an
+empty bundle would require all rivals to have size at most one, which
+cannot cover at least three goods.
+
+For a specified agent \(i\), a partition \(S\mid T\mid R\) is
+\emph{admissible for \(i\)} if \(i\) accepts both \(S\) and \(T\), and
+at least one of the other two agents accepts \(R\). Its two-seat value
+is \(\min\{i(S),i(T)\}\). Let \(b_i\) be the maximum of these values. An
+EFX allocation is \emph{attaining for \(i\)} if \(i\) accepts an
+alternative bundle there and the smaller of the values of that bundle
+and her own is \(b_i\). These conditions imply that both bundles have
+value at least \(b_i\). Conversely, if both meet this bound and are
+acceptable, their minimum is exactly \(b_i\): together with the third
+agent's own acceptable receipt they give an admissible partition.
+
+We use the following two-seat principle. It is stated in its physical
+form because the second conclusion is essential at equality.
+
+\begin{quote}
+\textbf{Maximal two-seat principle.} For a given agent \(i\), the
+maximum exists. Either a complete EFX allocation attains it, or there
+are two distinct complete labelled EFX allocations giving \(i\) the same
+receipt. More precisely, for an admissible partition attaining \(b_i\)
+with distinguished receipts \(S,T\) ordered by \(i(S)<i(T)\), either
+that very partition has an EFX labelling assigning one of the two distinguished seats to row \(i\), or there are two distinct
+complete EFX allocations giving \(i\) the physical bundle \(T\).
+\end{quote}
+
+All subsequent uses of the principle have precisely the hypotheses
+stated here. In particular, whenever the only two EFX allocations give
+\(i\) different receipts, the repeated-receipt alternative is
+impossible.
+
+\subsubsection{Scalar balancing and two support
+rules}\label{scalar-balancing-and-two-support-rules}
+
+First, a scalar balancing observation. For one additive valuation,
+maximise the smaller value over two-way splits of a given set. If the
+smaller side fails a literal deletion of the larger, transfer the
+deleted good from the larger side to the smaller. Positivity and the
+failed inequality make both resulting values strictly greater than the
+old minimum, a contradiction. One may restrict the maximisation to
+splits with both values at least any already feasible threshold. The
+same transfer proof works: both values stay above the threshold. If a
+chooser values both sides of \emph{some} complete split at least \(d\),
+the chooser values the better side of \emph{every} split at least \(d\),
+because the total is at least \(2d\).
+
+There is a useful crossing version. Fix an old split \(U\mid V\) and a
+scalar threshold \(h\) that pays all the heads of both \(U\) and \(V\).
+A new split \emph{crosses} the old one if each new side meets each old
+side. Given a crossing split with both values strictly above \(h\),
+maximise the smaller value among crossing splits above \(h\). If the
+same transfer destroyed crossing, the donor after the transfer would be
+a proper subset of one old side: it lost its last good from the other
+old side, and the recipient still has a good from the former. The donor
+would then be worth at most \(h\), contrary to the failed-deletion
+inequality. Thus crossing can be maintained while balancing.
+
+\textbf{Strict support.} If an outsider accepts one bundle of a complete
+partition, the other two bundles cannot both be worth more than \(b_i\)
+to \(i\). Indeed, if all three bundles were worth more than \(b_i\),
+maximise the sorted triple of scalar bundle values lexicographically
+among all cuts with this property. Whenever a lower-valued bundle fails
+a deletion of a higher-valued bundle, transfer that deleted good. Both
+affected bundles then exceed the lower old value; the unaffected bundle
+is unchanged, so the sorted triple strictly improves. Thus a maximiser
+has all three bundles acceptable to \(i\), and any outsider may choose a
+favourite as the third bundle of an admissible partition, contradicting
+maximality of \(b_i\).
+
+Now suppose an outsider accepts \(R\) while the other bundles \(S,T\)
+both exceed \(b_i\). If \(i(S)<i(T)\), trim \(T\) to an
+inclusion-minimal subset worth more than \(i(S)\) and move the discarded
+goods to \(R\). The two distinguished receipts now pay each other's
+heads. The outsider remains accepting, since her own receipt grew and
+the rival shrank. If either distinguished receipt fails a deletion of
+the remaining bundle, all three whole values exceed \(b_i\), already
+ruled out. Otherwise the partition is admissible above \(b_i\), also
+impossible. If \(i(S)=i(T)\), the two receipts already pay each other's
+heads and no trimming is needed. This proves strict support. It follows
+that if the two other agents already accept their assigned bundles and
+\(i\)'s receipt is worth more than \(b_i\), then both rivals are worth
+at most \(b_i\) to \(i\) and \(i\) accepts as well.
+
+\textbf{Exact support.} Suppose that the only complete EFX allocations
+are \(X,Y\), that \(X_i\neq Y_i\), and that an outsider accepts \(E\) in
+a full partition \(K\mid D\mid E\) where \(i(K)=b_i<i(D)\). Trim \(D\)
+to an inclusion-minimal \(T\subseteq D\) above \(b_i\) and add the
+discarded goods to \(E\), obtaining \(E'\). All heads of \(T\) are at
+most \(b_i\) to \(i\). The same holds for heads of \(E'\): if
+\(i(E'\setminus\{g\})>b_i\), moving \(g\) to \(K\) gives three bundles
+all worth more than \(b_i\), which was ruled out above. The two
+distinguished seats \(K,T\) therefore both accept, and the outsider
+still accepts her enlarged \(E'\). This is an admissible maximum with
+strictly ordered distinguished values. By the maximal two-seat principle
+it has an EFX labelling, since \(i\) changes receipt between the only
+two EFX allocations.
+
+In particular, suppose \(K\) occurs in \(X\) but nowhere in \(Y\), and
+the contemplated assignment keeps \(K\) at its old owner \(i\). If
+\(i(K)=b_i\), any rival \(D\) worth more than \(b_i\), with the other
+outsider already accepting, must contain an old whole bundle of \(X\)
+worth more than \(b_i\) to \(i\): the trimmed \(T\) is such a bundle.
+Thus, at a retained \(K\) worth at least \(b_i\), it suffices that both
+other agents accept and no rival contain an above-\(b_i\) old whole
+bundle. This follows from exact support at equality and strict support
+above equality. In particular it applies when both new rivals split both
+old exterior bundles. Below, this test is used only when \(K\) occurs
+nowhere in \(Y\).
+
+\subsection{The double-attainment
+exclusion}\label{the-double-attainment-exclusion-1}
+
+\textbf{Proposition.} Suppose that \(X,Y\) are the only two complete
+labelled EFX allocations, all bundles of \(X\) are nonempty, and the
+bundles of two distinct agents in \(X\) each have size at least two and
+occur nowhere in \(Y\). Those two agents cannot both attain their maxima
+on \(X\). No absence condition is imposed on the third bundle of \(X\).
+
+In the proof, \(X=(A:F,B:P,C:Q)\) after relabelling the active agents.
+The bundles \(F,P\) are absent from \(Y\), but \(Q\) can occur there.
+Assume both \(A\) and \(B\) attain on \(X\).
+
+\subsubsection{Orienting the acceptance
+graph}\label{orienting-the-acceptance-graph}
+
+Put an arrow \(i\to j\) when \(j\neq i\) and \(i\) accepts \(X_j\). A
+directed cycle would give a different EFX labelling of \(X\)'s partition
+by assigning every agent in the cycle its successor's bundle. It differs
+from \(X\), since the three nonempty physical bundles are disjoint, and
+from \(Y\), since it displays \(F\) and \(P\). There is therefore no
+directed cycle. Both active agents have outgoing arrows. Consequently
+the third agent \(C\) has none: following outgoing arrows in a finite
+graph where every vertex has one would give a cycle. Write \(c=H_C(Q)\).
+Because \(C\) accepts neither \(F\) nor \(P\), both \(C(F)\) and
+\(C(P)\) are strictly below the common acceptance threshold. That
+threshold is \(c\): neither \(H_C(F)\) nor \(H_C(P)\) can exceed both
+\(C(F)\) and \(C(P)\). Thus
+
+\[
+C(F),\,C(P)<c=H_C(Q).
+\tag{1}
+\]
+
+In particular \(Q\) has at least two goods.
+
+The two active agents cannot point to each other. Up to interchanging
+them, the only possibilities are a fork \(A\to C\leftarrow B\), or a
+path \(B\to A\to C\), possibly with an additional arrow \(B\to C\). We
+first rule out the fork, then obtain the numerical consequences of the
+path.
+
+\subsubsection{The fork is impossible}\label{the-fork-is-impossible}
+
+Consider an active agent \(A\) who accepts \(Q\) but not \(P\). Then
+\(A(P)<b_A\le A(F)\): every acceptable receipt pays the common
+acceptance threshold, and the rejected \(P\) falls strictly below it.
+
+Here is a divider argument with \(F\) fixed at \(A\). Suppose \(C\) has
+a raw split of \(P\cup Q\) into two nonempty pieces each worth at least
+\(H_C(F)\), and suppose \(B(P)+B(Q)\ge 2H_B(F)\). Balance the raw split
+for \(C\) without losing its floor, and let \(B\) pick the preferred
+whole. Then \(B\)'s chosen side pays \(F\)'s heads, and \(C\)'s other
+side pays all needed heads by scalar balance and its floor. Neither
+piece of a scalar EFX split for \(C\) can contain all of \(Q\): the
+opposite piece would be contained in \(P\), too cheap to pay the largest
+actual head \(c\) of \(Q\) by (1). The only possible above-\(b_A\) old
+co-bundle at \(F\) is \(Q\), since \(A(P)<b_A\). As both outsiders
+accept, strict or exact support now keeps \(A:F\). This is a new
+allocation: the old \(Q\) has been split and \(F\) is absent from \(Y\).
+We conclude that the two stated divider and chooser conditions cannot
+hold together.
+
+If the graph were a fork, \(B\) would accept both \(P\) and \(Q\),
+giving \(B(P)+B(Q)\ge 2H_B(F)\). The old split \(P\mid Q\) would then be
+a forbidden raw split at \(C\) whenever \(C(P)\ge H_C(F)\), because
+\(C(Q)>C(F)\) by (1). Hence \(C(P)<H_C(F)\). By interchanging the two
+active agents we also obtain \(C(F)<H_C(P)\). This contradicts
+\(H_C(F)\le C(F)\) and \(H_C(P)\le C(P)\). Thus we may choose the path
+orientation with \(A\) accepting \(Q\) but not \(P\), and \(B\)
+accepting \(F\).
+
+\subsubsection{First donor comparison and the sender's strict
+preference}\label{first-donor-comparison-and-the-senders-strict-preference}
+
+Fix a \(C\)-cheapest \(q\in Q\) and a \(C\)-cheapest \(p\in P\), so that
+\(c=C(Q\setminus\{q\})\) and \(H_C(P)=C(P\setminus\{p\})\). The donation
+
+\[
+(A:F,\;B:P\cup\{q\},\;C:Q\setminus\{q\})
+\]
+
+forces the strict comparison
+
+\[
+c<H_C(P)+C(q).
+\tag{2}
+\]
+
+To see this, suppose the inequality fails. Agent \(B\)'s own receipt
+grows and the rival \(Q\) shrinks. Agent \(C\)'s receipt pays all heads
+of \(F\) by (1), and those of \(P\cup\{q\}\) because they are bounded by
+the larger of \(C(P)\) and \(H_C(P)+C(q)\). Indeed deleting \(q\) gives
+the first bound, and deleting any old good gives the second. The
+prospective rivals to \(F\) each miss part of \(Q\), since
+\(Q\setminus\{q\}\neq\varnothing\), and \(P\) is cheap to \(A\). The
+support rule with \(A:F\) therefore gives a third EFX allocation, a
+contradiction. This proves (2).
+
+The physical split \(P\cup\{q\}\mid Q\setminus\{q\}\) now pays the floor
+\(H_C(F)\) on both sides: the second side has value \(c>C(F)\) and the
+first has value larger than \(c\) by (2). The earlier divider argument
+gives
+
+\[
+B(P)+B(Q)<2H_B(F).
+\tag{3}
+\]
+
+Since \(B\) accepts \(P\), it follows that \(B\) cannot also accept
+\(Q\). Thus the possible extra arrow is absent. The sole alternate in
+\(B\)'s attainment is \(F\), and \(b_B=\min\{B(P),B(F)\}\).
+
+In fact
+
+\[
+B(P)=b_B<B(F).
+\tag{4}
+\]
+
+Suppose \(B(P)>b_B\). Keep \(P\) at \(B\), and let \(C\) divide
+\(F\cup Q\) while \(A\) chooses. If there is a raw split paying
+\(H_C(P)\) on both sides at \(C\), balance it as before. The chooser
+pays \(P\)'s heads because \(A\) accepts both \(F\) and \(Q\), whence
+\(A(F)+A(Q)\ge2H_A(P)\). Again scalar balance for \(C\) splits \(Q\),
+this time because \(C(F)<c\). Strict support at \(B:P\) then gives an
+allocation different from both \(X\) and \(Y\). Otherwise the raw split
+\(F\cup\{q\}\mid Q\setminus\{q\}\) must have \(C(F\cup\{q\})<H_C(P)\),
+since \(C(Q\setminus\{q\})=c>C(P)\). Give \(F\cup\{q\}\) to \(A\) and
+\(Q\setminus\{q\}\) to \(C\). Agent \(A\) gains and sees \(Q\) shrink;
+\(C\) pays the entire new \(A\)-bundle and \(P\)'s heads. Strict support
+again gives a third. Therefore \(B(P)=b_B\). Distinct-subset values at
+\(B\) make the other comparison in (4) strict.
+
+\subsubsection{The receiving agent's head
+comparisons}\label{the-receiving-agents-head-comparisons}
+
+Let \(f\) be an \(A\)-cheapest good of \(F\), put
+\(F_0=F\setminus\{f\}\), and write \(h=A(F_0)=H_A(F)\). We first obtain
+
+\[
+A(P)+A(Q)<2h,\qquad
+A(Q\setminus\{t\})<h\quad(t\in Q).
+\tag{5}
+\]
+
+For the first inequality, assign \(F\) to \(B\). This receipt is
+strictly above \(b_B\) by (4), and it is new at \(B\), because the old
+receipt there was \(P\) and \(F\) is absent from \(Y\). The raw split of
+\(P\cup Q\) derived from (2) lets \(C\) balance while paying \(H_C(F)\)
+on both sides. If the total at \(A\) were at least \(2h\), \(A\) could
+choose a side paying all of \(F\)'s heads as well. Strict support at
+\(B:F\) then gives a third allocation.
+
+For the second inequality, keep \(B:F\), give \(P\cup\{t\}\) to \(C\),
+and give \(Q\setminus\{t\}\) to \(A\). By (2) and \(C(t)\ge C(q)\), the
+new \(C\)-receipt costs more than \(c\) to \(C\). It pays \(F\)'s heads
+by (1) and the heads of \(Q\setminus\{t\}\) by the definition of \(c\).
+If \(A(Q\setminus\{t\})\ge h\), agent \(A\) would buy all heads of \(F\)
+and even the whole of \(P\cup\{t\}\) by the total shortage just proved.
+This would again yield a third allocation. This proves (5), for every
+actual \(t\in Q\).
+
+The \(C\)-cheapest good \(q\) also satisfies the following crossed
+comparison:
+
+\[
+H_C(F)+C(q)\le c.
+\tag{6}
+\]
+
+If not, take a \(C\)-cheapest \(s\in F\) and swap \(s\) with \(q\). In
+the resulting split of \(F\cup Q\), \(F\setminus\{s\}\cup\{q\}\) is
+worth more than \(c\) by the supposed failure of (6), and
+\(Q\setminus\{q\}\cup\{s\}\) is worth more than \(c\) by positivity. The
+split crosses \(F\mid Q\), since both bundles have size at least two.
+Balance while retaining crossing at \(C\), with threshold \(c\); this
+threshold pays all old \(F,Q\) heads by (1). Let \(A\) take the
+preferred side. It pays the heads of \(P\) since \(A\) accepted \(F\)
+and \(Q\) before; \(C\)'s other side also pays \(P\)'s heads since
+\(c>C(P)\). With both outside rows accepting and both old exterior
+bundles split, exact support at \(B:P\) gives a new allocation. This
+proves (6).
+
+Consider now the particular crossed swap
+
+\[
+(A:F_0\cup\{q\},\;B:P,\;C:(Q\setminus\{q\})\cup\{f\}).
+\tag{7}
+\]
+
+Agent \(C\) accepts: its receipt is worth at least \(c\), the heads of
+\(P\) are at most \(c\) by (1), and the heads of \(F_0\cup\{q\}\) are at
+most \(c\) by (1) and (6). If \(A(q)\ge A(f)\), then \(A\)'s own receipt
+does not fall in value and the opposing replacement \(q\mapsto f\) is
+for a no-dearer good at \(A\). Every actual head of the new \(Q\)-bundle
+is then no dearer than an old \(Q\) head: deleting the new atom gives
+the old head deleting \(q\); deleting an old atom gives its old head
+with \(q\) replaced by \(f\). Agent \(A\) would accept, and exact
+support at \(B:P\) would give a third allocation because (7) splits
+\(F\) and \(Q\). Hence \(A(q)<A(f)\). In conjunction with (5),
+
+\[
+A(Q)=A(Q\setminus\{q\})+A(q)<h+A(f)=A(F).
+\]
+
+Agent \(A\)'s sole alternate on \(X\) is \(Q\), so
+
+\[
+b_A=A(Q),\qquad H_A(Q)<h\le b_A,\qquad A(P)<h.
+\tag{8}
+\]
+
+Here \(h\le b_A\) holds because \(A\) accepts \(Q\). The last inequality
+follows from (5).
+
+The same physical swap (7) now gives a two-good starting set:
+
+\[
+\text{there is }d\in Q\setminus\{q\}\text{ with }A(q)+A(d)<A(f).
+\tag{9}
+\]
+
+Indeed \(A(F_0\cup\{q\})>b_A\) by (5), so \(A\) pays \(P\)'s heads even
+at its whole value by (8). Agent \(C\) still accepts (7), so \(A\) must
+fail an actual head of the new \(C\)-bundle, or exact support would
+again give a third. Deleting \(f\) cannot be that head, since
+\(A(Q\setminus\{q\})<h\). For an actual deleted
+\(d\in Q\setminus\{q\}\), the failed head therefore has value
+\(A(f)+A(Q)-A(q)-A(d)>A(F_0\cup\{q\})>A(Q)\). This gives (9).
+
+\subsubsection{The maximal affordable
+subset}\label{the-maximal-affordable-subset}
+
+Take an inclusion-maximal \(R\subseteq Q\) satisfying \(|R|\ge2\) and
+\(A(R)<A(f)\). Such a set exists by (9). It is proper:
+\(A(Q)\ge h\ge A(f)\), because \(F\) is nonbare and \(f\) is
+\(A\)-cheapest. Let \(t\) be \(C\)-cheapest in \(R\); write
+\(D=R\setminus\{t\}\) and \(Z=Q\setminus R\). Consider the full
+partition
+
+\[
+U=F_0\cup\{t\},\qquad V=P\cup D,\qquad W=Z\cup\{f\}.
+\]
+
+Both \(A(U)\) and \(A(W)\) exceed \(b_A=A(Q)\): the first by (5) applied
+to \(t\), and the second by \(A(R)<A(f)\). Thus neither \(B\) nor \(C\)
+can accept \(V\), by strict support at \(A\).
+
+At \(C\), receipt \(V\) nevertheless pays all of \(U\). In fact (2) and
+(6) give \(C(F_0)<C(P)\), and \(C(t)\le C(D)\) since \(D\) is nonempty
+and \(t\) is cheapest in \(R\). It also pays the \(W\)-head obtained by
+deleting \(f\): \(Z\subseteq Q\setminus\{t\}\), so
+\(C(Z)\le c<H_C(P)+C(q)\le C(P)+C(D)\). Thus the refusal by \(C\) at
+\(V\) comes from a head of \(W\) deleting a good of \(Z\). In particular
+\(C(W)>C(V)\ge C(U)\), and \(C\) accepts \(W\).
+
+Now \(C\) accepts \(W\) and \(A(U)>b_A\), so strict support implies
+\(A(V)\le b_A\). Also \(B(V)=B(P)+B(D)>b_B\) by (4) and positivity. If
+\(A\) accepted \(U\), strict support at \(B:V\) would make \(B\) accept
+\(V\), already ruled out. Hence \(A\) must fail a head of \(W\); it
+cannot fail \(V\), and deleting \(f\) from \(W\) gives \(Z\subseteq Q\)
+and value at most \(b_A\). There is therefore a physical \(z\in Z\) with
+
+\[
+h+A(t)<A(f)+A(Q)-A(R)-A(z).
+\]
+
+By (5), \(A(Q)-A(t)<h\). Combining the two strict inequalities yields
+\(A(R\cup\{z\})<A(f)\), contradicting maximality. This completes the
+double-attainment exclusion.
+
+\subsection{Consequences and scope}\label{consequences-and-scope}
+
+If \(X,Y\) share no physical bundle, each agent changes receipt between
+them. The maximal two-seat principle gives each agent an attaining
+allocation in \(\{X,Y\}\); the repeated-receipt alternative is
+unavailable. By the pigeonhole principle, two agents attain on the same
+allocation. Both their own bundles are absent from the other allocation,
+so the proposition applies if the old receipts are nonbare. In the
+unrestricted multiplicity proof, the singleton case is excluded
+separately before this proposition is used.
+
+If instead a physical bundle is retained at the same owner between two
+different partitions, and both outside bundles on each side are absent
+from the other partition, the proposition says that the two outside
+agents must attain on opposite allocations. Indeed at least one
+attainment exists per moving agent. They cannot both attain on the same
+allocation, and if one attained on both it would coincide with an
+attainment of the other.
+
+These arguments use positive distinct-subset prices only on a putative
+exact-two catalogue. The weak-price reduction chooses a sufficiently
+small positive distinct-subset perturbation preserving every old strict
+failed guard. Every new EFX map was then already fair at the old prices;
+the separate universal lower bound of two keeps the two labelled maps
+exactly. Thus which physical bundles occur is preserved, and all
+equalities or zero-valued deletions in the original market are
+respected. No attainment inequality at the perturbed prices is asserted
+to transfer back verbatim.
+
+\section{A common bundle that changes
+owner}\label{a-common-bundle-that-changes-owner}
+
+We are in the positive, subset-distinct exact-two reduction. The two old
+complete EFX allocations \(X,Y\) have different unordered partitions,
+all their bundles are nonbare, and \(K\) occurs at different owners.
+Relabel the agents so that \[
+X=(A:K,B:L,C:R),\qquad Y=(A:L',B:K,C:R').
+\] Write \(N=M\setminus K=L+R=L'+R'\), and let \(\alpha,\gamma,\beta\)
+be the genuine two-seat maxima of \(A,B,C\), respectively. A row accepts
+a seat when its whole value pays every literal head in the partition; a
+row is rigid if it accepts only its assigned seat. All sums and subsets
+below refer to physical goods.
+
+The underlying support rules are those proved in the foundations: (i)
+one accepting outsider rules out two other whole values both strictly
+above the designated row's true maximum; (ii) when the other two rows
+accept, an assigned row strictly above its maximum accepts too. We also
+use the actual matched-maxima result and the double-attainment theorem:
+two rows whose own packets on an old board are both absent as whole
+packets from the other board cannot both attain on that board. A
+directed nontrivial cycle of acceptances on one old board yields a third
+allocation, since neither old board outside that partition can equal the
+result.
+
+\subsection{Literal head bounds and two funded
+cuts}\label{literal-head-bounds-and-two-funded-cuts}
+
+\textbf{Old heads.} Every old foreign head at row \(i\) is at most
+\(\beta_i\). For an old board with own packet \(E\) and foreign \(D\),
+the third row accepts its own packet. If \(i(E)\le\beta_i\), the
+original EFX comparison gives the bound. Otherwise strict one-outsider
+support gives \(i(D)\le\beta_i\), which bounds every head of \(D\).
+
+A proper old own head \(H=E-g\) is also worth at most \(\beta_i\)
+whenever its physical bundle differs from the other old own receipt. For
+completeness, suppose \(i(H)>\beta_i\). Remove \(g\), temporarily
+leaving both outsiders' old packets in place. They both still accept,
+including against every head of \(H\). Complete their two partial
+packets on the inventory outside \(H\) without decreasing either
+utility. Here is a direct two-row proof of that step. If a row can buy
+the entire complement of its partial packet at its present utility, keep
+its packet and give the whole complement to the other. The first row
+pays the complement wholesale; the second grows and sees the same old
+rival. Otherwise, for each of the two rows its own utility is strictly
+below half the two-row total in its valuation. Let one divide by a
+scalar maximin cut, starting from its present packet against its
+complement, and let the other choose. The divider's smaller side is at
+least its current utility; the chooser gets at least half its total and
+hence at least its current utility. A maximin split is scalar EFX: a
+failing actual deletion could move that deleted atom to the poorer side
+so that both new values exceed the old smaller value. Thus the
+completion is two-row EFX and preserves both utility floors. In
+particular both still buy every head of \(H\). Strict support now gives
+a full EFX allocation keeping \(i:H\), different from either old board
+at row \(i\). This proves the fresh own-head bound.
+
+\textbf{Funded division at a uniquely held strict bank.} Suppose a row
+\(i\) owns \(F\) on one old board, \(i(F)>\beta_i\), and does not own
+\(F\) on the other. Write \(D\) and \(E\) for the old exterior packets
+of rows \(j,o\), respectively. If each outsider independently has a
+physical split into two nonempty sides both paying its own \(H(F)\), run
+the scalar maximin divided cut at either row and let the other pick. The
+chooser always has at least its floor on the larger-valued side, by the
+total across its own funded split. Both resulting assignments lift by
+strict support at \(i:F\). If they coincide, the physical cuts coincide
+and each outsider is paid on both sides and scalar EFX on that very cut;
+swapping the two outsiders produces a second allocation at \(i:F\).
+Either outcome contradicts the assumption that only one old map has this
+specified owner and bundle.
+
+Two consequences use the same fact:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Suppose \(o\) accepts \(D\) as well as its old \(E\), but \(j\) does
+  not accept \(E\) on the old board. Then every nonempty literal old own
+  head \(D-g\) has \(j(D-g)<H_j(F)\). Indeed \(o\) can fund both old
+  sides of \(D\mid E\) against \(F\), so \(j\) cannot have a funded
+  two-cut. If \(j(D-g)\ge H_j(F)\), its complement \(E+g\) would have
+  \(j(E+g)<H_j(F)\). The new trial \(i:F,j:D-g,o:E+g\) then pays both
+  outsiders: \(j\) buys all heads of \(F\) and even the whole \(E+g\),
+  while \(o\) only grows and its rival shrinks. Strict support yields a
+  third map. (In this proof the refusal by \(j\) is unnecessary; the
+  hypotheses with refusal are the instances used below.)
+\item
+  With \(o\) still accepting \(D\) and \(E\), we also have
+  \(j(E)<H_j(F)\), since old \(j:D\) already pays that floor. More
+  generally no proper nonempty subset \(U\subsetneq D\) can have
+  \(j(U)\ge H_j(F)\). Its physical complement in \(D+E\), if also
+  funded, gives the forbidden two funded directions; if not, it is
+  cheaper than \(U\), and the trial \(i:F,j:U,o:(D+E)\setminus U\) pays
+  both outsiders by the same growth and shrinkage argument. The trial is
+  new because \(U\subsetneq D\) and only the indicated old map gives
+  \(F\) to \(i\).
+\end{enumerate}
+
+In particular, if \(j\) is rigid on the old board, its maximal own head
+is above \(j(F)\), and thus above \(H_j(F)\). When \(o\) accepts both
+exteriors, the bank cannot be strictly above its owner's maximum. This
+last statement is used only when \(F\) has a unique old owner at that
+row.
+
+\subsection{A flexible native holder forces rigidity of
+C}\label{a-flexible-native-holder-forces-rigidity-of-c}
+
+Every row changes its own receipt between \(X\) and \(Y\). For \(A,B\)
+this follows from disjointness and the transfer of \(K\); if \(R=R'\),
+then \(L=L'\) by conservation and the partitions coincide.
+
+Suppose \(A\) is flexible on \(X\). We claim \(C\) is rigid on \(X\). If
+\(C\) were flexible too, distinguish \(B(K)\) relative to \(\gamma\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(B(K)<\gamma\), \(B\) cannot attain on \(Y\), where its own seat
+  is \(K\). Thus its actual mark makes it flexible on \(X\), creating an
+  outgoing arrow at all three rows and hence a cycle.
+\item
+  If \(B(K)=\gamma\), on \(X\) row \(B\) accepts \(K\). Every foreign
+  head is at most \(\gamma\); the head of its own \(L\) obtained by any
+  deletion is not its other old own receipt \(K\), since \(L\) and \(K\)
+  are disjoint and \(K\ne\varnothing\). The old own-head bound applies.
+  Again all three rows would be flexible on \(X\).
+\item
+  If \(B(K)>\gamma\) and \(A\) accepts \(L\), exchange \(A,B\) on \(X\):
+  \(A:L\) and the unchanged \(C:R\) accept, so strict support gives
+  \(B:K\). This is a third labelled allocation on the partition of
+  \(X\). Hence \(A\)'s flexibility has to be its acceptance of \(R\).
+  The alleged flexible \(C\) cannot accept \(K\), which would give a
+  reciprocal cycle with \(A\); it must accept \(L\). Then assign
+  \(A:R,B:K,C:L\) and again use strict support at \(B:K\), a
+  contradiction.
+\end{itemize}
+
+By symmetry, if \(B\) is flexible on \(Y\), then \(C\) is rigid on
+\(Y\). Since \(C\) attains on at least one old board, the two native
+holders cannot both be flexible.
+
+\subsection{No missing exterior
+intersection}\label{no-missing-exterior-intersection}
+
+Put \(D=L\cap L'\), \(S=L\cap R'\), \(T=R\cap L'\), \(W=R\cap R'\). Each
+is nonempty. To prove this, note two elementary implications. If \(L'\)
+is contained in one exterior of \(X\), that exterior at \(A\) pays
+\(H_A(K)\) because \(A:L'\) on \(Y\) pays that head. A rigid \(A:K\) on
+\(X\) would price both rival wholes strictly below \(H_A(K)\); thus
+\(A\) is flexible on \(X\). Dually, containment of \(L\) in a single
+exterior of \(Y\) makes \(B\) flexible there. Also rigidity persists at
+a fixed row when its own packet grows and each old rival is replaced, up
+to their ordering, by subsets: delete from the larger own packet the
+same old maximising head atom to retain the strict domination of the two
+other whole prices.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(D\) is empty, \(L'\subseteq R\) and \(L\subseteq R'\). Both
+  native holders would be flexible, already excluded.
+\item
+  If \(S\) is empty, \(L\subseteq L'\) and \(R'\subseteq R\). Then \(B\)
+  is flexible on \(Y\), so \(C\) is rigid there. Passing from \(Y\) to
+  \(X\), \(C\)'s own bundle grows and its rival \(L'\) shrinks to \(L\),
+  with \(K\) unchanged as a physical rival. Thus \(C\) is rigid on \(X\)
+  also, contradicting its actual mark.
+\item
+  If \(T\) is empty, the same argument in the opposite direction uses
+  \(L'\subseteq L\) and \(R\subseteq R'\).
+\item
+  If \(W\) is empty, \(R'\subseteq L\) and \(R\subseteq L'\). We already
+  ruled out \(D=\varnothing\), so choose the same physical \(g\in D\) on
+  both boards. It belongs to neither \(R\) nor \(R'\), and
+  \(R'\subseteq L-g\), \(R\subseteq L'-g\). The two old EFX inequalities
+  at \(C\) then give \(C(R)\ge C(R')\) and \(C(R')\ge C(R)\).
+  Distinct-subset prices contradict this because \(R\ne R'\).
+\end{itemize}
+
+With all four intersections nonempty, neither \(L\) nor \(R\) occurs as
+a whole packet on \(Y\), and neither \(L'\) nor \(R'\) occurs on \(X\):
+each such packet meets both sides of the opposite exterior cut.
+
+\subsection{Both native holders cannot be
+rigid}\label{both-native-holders-cannot-be-rigid}
+
+A rigid \(A\) on \(X\) must mark \(Y\); a rigid \(B\) on \(Y\) must mark
+\(X\). If \(C\) marks \(X\), then \(B,C\) both attain on \(X\) and their
+own physical packets \(L,R\) are absent on \(Y\). If \(C\) marks \(Y\),
+the same applies to \(A,C\) with \(L',R'\) absent on \(X\). The
+double-attainment theorem already excludes both situations. Thus we do
+not need a separate numerical twin-rigid exchange.
+
+\subsection{The sole-rigid case and its actual
+budgets}\label{the-sole-rigid-case-and-its-actual-budgets}
+
+By symmetry suppose \(A\) is rigid on \(X\), and \(B\) flexible on
+\(Y\). Put \(u=H_A(K)\). Rigidity gives \(A(L),A(R)<u\). On \(Y\),
+\(A(L')\ge u\), and from the common total on \(N\),
+\(A(R')=A(L)+A(R)-A(L')<u\). Row \(A\) cannot accept \(R'\) on \(Y\),
+because \(K\) has a head costing \(u\). Its mark therefore grants \(K\)
+on \(Y\), with \[
+\alpha=\min(A(L'),A(K)).
+\] Row \(B\) cannot grant \(L'\) on \(Y\) reciprocally, so its
+flexibility there must be the acceptance of \(R'\). The native-holder
+flexibility implication above shows that \(C\) is rigid on \(Y\). If
+\(A(L')>\alpha\), on \(Y\) this would be a uniquely held strict bank
+\(A:L'\). The rigid outsider \(C:R'\) has a head strictly above
+\(C(L')\), and \(B\) accepts both \(K\) and \(R'\). This is impossible
+by the funded-division consequence. Therefore \(A(L')=\alpha\); since
+\(K\) and \(L'\) are distinct physical sets, \(A(K)>\alpha\).
+
+Since \(C\) is rigid on \(Y\), \(C(K),C(L')<H_C(R')\). Each physical
+head of \(R'\) differs from \(R\) (the latter contains a label in \(T\),
+which is outside \(R'\)), so the old own-head bound gives
+\(H_C(R')\le\beta\). In particular \(C(K),C(L')<\beta\). Thus \(C\)
+marks \(X\) by accepting \(L\), not \(K\), and \(C(L),C(R)\ge\beta\).
+The shared exterior total now gives \[
+ C(R')=C(L)+C(R)-C(L')>\beta .
+\] On \(X\), with strictly protected \(A:K\), chooser \(C\) accepts both
+\(L,R\). The funded-division consequences at divider \(B\) give
+\(B(R)<H_B(K)\) and every head of \(L\) at \(B\) strictly below
+\(H_B(K)\) as well. (The \(L\)-heads are nonempty by nonbareness.)
+Therefore \(B\) accepts \(K\) on \(X\). Were \(C(R)>\beta\), \(C:R\) on
+\(X\) would be a uniquely held strict bank, with rigid divider \(A:K\)
+and chooser \(B\) accepting \(K\) and its old \(L\). The same
+consequence contradicts \(H_A(K)>A(R)\). Hence \(C(R)=\beta\).
+Genericity gives \(C(L)>\beta\) and \(C(N)>2\beta\).
+
+On \(Y\), the strict bank \(C:R'\) is also uniquely held. Chooser \(A\)
+accepts \(K\) as well as its old \(L'\), and divider \(B\) owns \(K\).
+Every literal \(B\)-head of \(K\) is strictly below \(H_B(R')\) by the
+funded-division consequence. In particular \(H_B(K)<H_B(R')\).
+
+\subsection{Final physical
+redistribution}\label{final-physical-redistribution}
+
+Choose \(t\) cheapest in \(R'\) at \(B\), and put \(P=R'-t\),
+\(Q=L'+t\), two nonempty physical sides of \(N\). Then \[
+ B(P)=H_B(R')>H_B(K),\qquad C(P)\le H_C(R')\le\beta.
+\] If \(B(Q)\ge H_B(K)\), row \(B\) has a funded raw cut of \(N\); row
+\(C\) also has one, from its old \(L\mid R\) which it accepts on both
+sides. The two funded directions contradict the unique old occurrence of
+the strict bank \(A:K\). Otherwise \(B(Q)<H_B(K)\); assign
+\(A:K,B:P,C:Q\). Row \(B\) pays all heads of \(K\) and even the whole
+\(Q\). Row \(C\)'s payment exceeds \(\beta\) because
+\(C(Q)=C(N)-C(P)>2\beta-\beta\), so it buys both other wholes,
+\(C(K)<\beta\) and \(C(P)\le\beta\). Strict support pays \(A\). This
+allocation is not \(Y\), which puts \(K\) at \(B\), and it is not \(X\),
+because \(Q\) contains a label of \(D\subseteq L\) outside the old
+\(C\)-receipt \(R\). This finishes the rotating case.
+
+\section{A stationary bundle with one
+transfer}\label{a-stationary-bundle-with-one-transfer}
+
+Let \(K,P,Q\) be pairwise disjoint, nonempty packets, with \(x\) outside
+all three; together they partition the goods. In an alleged exact-two
+market of positive subset-generic prices, suppose the old allocations
+are \[
+ X=(A:P+x, B:Q, C:K),\qquad Y=(A:P, B:Q+x, C:K).
+\] Every old packet is nonbare. Here \(+\) is disjoint union; \(S-g\)
+denotes deletion of the actual good \(g\). Write \(H_i(S)\) for the
+largest literal deletion value at \(i\). Each \(\beta_i\) is the true
+maximum from the foundations, and a mark is an accepted alternate on an
+old allocation with both it and the agent's own packet priced at least
+\(\beta_i\).
+
+The general double-path exclusion applies when two agents mark the same
+board and each of their own packets is absent as a whole from the other
+board. The moving rows \(A,B\) have exactly this absence on both boards:
+their larger packets contain \(x\), their smaller packets are
+disjoint/nonempty, and neither can equal \(K\). Thus the mover marks are
+opposite, and neither mover can also mark the other board. They either
+mark at both larger own packets or at both smaller ones. Deleting \(x\)
+from the opposite mover's larger packet gives \[
+ A(P)>A(Q),\qquad B(Q)>B(P),
+ \qquad C(K)>\max\{C(P),C(Q)\},
+\] where strictness uses the distinct physical packets and
+subset-genericity.
+
+\textbf{Marks at the larger receipts.} On \(X\), \(A\) cannot take
+\(Q\): the literal head obtained by deleting \(x\) from \(P+x\) costs
+\(A(P)>A(Q)\). Hence \(A\)'s mark accepts \(K\). Likewise \(B\) accepts
+\(K\) on \(Y\). If \(C\)'s mark accepts a larger receipt on the board
+where that receipt is larger, exchange its owner and \(C\) there. If
+\(C\)'s mark instead accepts a smaller exterior receipt, the same
+receipt enlarged by \(x\) on the other board costs strictly above
+\(\beta_C\). Exchange \(C\) with that larger receipt's owner on that
+board. The mover accepts \(K\), and the remaining agent sees the same
+physical partition and stays in its original seat. Strict support at
+\(C\) pays the exchange. In either case \(C\)'s receipt changes, so the
+resulting EFX map is neither incumbent.
+
+Two short support observations are useful for the remaining case.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{A fresh own deletion cannot exceed the true maximum.} Suppose
+  deleting a physical good from an incumbent packet of \(i\) leaves a
+  packet \(F\) different from \(i\)'s receipt in either incumbent. If
+  \(i(F)>\beta_i\), leave the deleted good unassigned for the moment.
+  The two outside agents still pay all heads of \(F\) and each other's
+  partial packets. Their partial own values can both be preserved in
+  completing the complement \(D=G\setminus F\). Indeed, if an outsider
+  already values its partial packet at least as much as its whole
+  complement in \(D\), keep that packet and send all remaining goods to
+  the other outsider, who only improves against the same rival. If
+  neither does, each partial own value is less than half of that row's
+  total value of \(D\). Let one divide \(D\) by its scalar maximin cut;
+  the cut consisting of its partial packet and its complement proves
+  that both final sides meet its old own value. The other row chooses
+  its preferred side, worth at least half of its own total. In both
+  constructions the outsiders now mutually pay literal heads and still
+  pay \(F\). Strict support then gives a complete EFX map with \(i:F\),
+  a contradiction.
+\item
+  \textbf{Local exact-price support for a mover.} Suppose row \(i\)
+  changes receipt between the incumbents. In a complete trial give it
+  \(F\) with \(i(F)=\beta_i\), and suppose both outsiders accept their
+  seats. If neither rival contains any expensive old co-seat of \(F\)
+  (an entire physical packet on an old partition that also contains
+  \(F\), with value above \(\beta_i\) at row \(i\)), then \(i\) accepts.
+  To prove this, if one trial rival's whole price exceeds \(\beta_i\),
+  keep an inclusion-minimal subset \(T\) of that rival still exceeding
+  \(\beta_i\) and send the rest to the other outsider, who stays
+  accepting. All heads of \(T\) cost at most \(\beta_i\). If some head
+  of the enlarged third packet exceeded \(\beta_i\), its erased good
+  could be given to \(F\), making three scalar packets strictly above
+  \(\beta_i\), which by scalar balancing improves the maximum. Hence
+  \(F,T\) pay every head in the trimmed partition, and the accepting
+  outsider at the third packet makes it a maximum admissible stock for
+  \(i\). By matching-or-terminal, either this partition supports a
+  complete EFX map, displaying the forbidden old co-seat \(T\) with
+  \(F\), or both old maps give \(i\) the same terminal packet \(T\),
+  contradicting that \(i\) moves. The two trial rival whole prices are
+  therefore at most \(\beta_i\), so their heads are paid.
+\end{enumerate}
+
+\textbf{Marks at the smaller receipts.} Thus \(\beta_A\le A(P)\),
+\(\beta_B\le B(Q)\). For any deletion other than \(x\) from \(P+x\), the
+head is different from \(A\)'s receipt on either board, so observation 1
+bounds it by \(\beta_A\). Deleting \(x\) itself leaves \(P\). Thus
+\(H_A(P+x)=A(P)\); similarly \(H_B(Q+x)=B(Q)\). If \(A(K)\ge A(P)\),
+\(A\) could take \(K\) on \(X\), paying its own larger head and the
+cheaper whole \(Q\), with both its own larger packet and \(K\) clearing
+\(\beta_A\). This would mark \(A\) on \(X\), impossible. Hence
+\(A(K)<A(P)\), and both rivals cost less than \(H_A(P+x)\) there, so
+\(A\) is rigid on \(X\). Similarly \(B(K)<B(Q)\) and \(B\) is rigid on
+\(Y\).
+
+On \(X\) use \(B\)'s accepting own seat and the maximum price cap at
+\(C\) to bound at least one of \(C(K),C(P+x)\) by \(\beta_C\). Both
+strictly exceed \(C(P)\), so \(C(P)<\beta_C\). At \(Y\) the same
+argument with \(A\)'s accepting seat gives \(C(Q)<\beta_C\). Therefore
+\(C\)'s mark accepts a larger exterior packet on its own larger board;
+by symmetry take it to be \(P+x\) on \(X\). In particular both \(K\) and
+\(P+x\) buy \(H_C(Q)\).
+
+We first show \(B(Q)=\beta_B\). Its small mark gives the lower
+inequality. If \(B(Q)>\beta_B\), consider splitting \(K+P+x\) between
+\(A,C\) with \(B\) kept at \(Q\). If a cut has both sides at least
+\(H_A(Q)\) at \(A\), use \(A\)'s scalar maximin cut. Both sides still
+pay \(H_A(Q)\). The chooser \(C\) pays \(H_C(Q)\) by its half of the
+total, since both original \(K,P+x\) paid those heads. Neither side of
+the scalar cut can contain all of \(P+x\), as the opposite side would
+lie in \(K\) and would fail to pay the head of \(P+x\) obtained by
+deleting \(x\), of price \(A(P)>A(K)\). Thus this trial differs from
+\(X\); it differs from \(Y\) at \(B\). The outsiders accept, and strict
+support at \(B:Q\) gives a third map. If no such funded cut exists,
+\(P\mid K+x\) has \(A(P)>H_A(Q)\), so \(A(K+x)<H_A(Q)\). This trial
+gives \(A:P\) against the whole cheaper \(K+x\), gives \(C:K+x\) which
+improves on \(X\) while its rivals only shrink or stay, and gives
+\(B:Q\) which acquires strict support. It too is a third map. This
+proves the equality.
+
+Now try \((A:P,B:Q,C:K+x)\) again, this time with \(B(Q)=\beta_B\). The
+only possibly expensive co-seat of \(Q\) at \(B\) is \(P+x\): \(Q\)
+appears only on \(X\), and \(B(K)<B(Q)\). Neither rival contains
+\(P+x\). So if \(A\) accepts, \(C\)'s acceptance as just proved and
+observation 2 complete the map. Since \(A(P)>A(Q)\) and \(A(P)>A(K)\),
+\(A\)'s failure must delete some \(a\in K\), not \(x\), from \(K+x\),
+showing \[
+ A(K-a+x)>A(P).
+\] The split \(P+a\mid K-a+x\) of \(K+P+x\) crosses the old outside cut
+\(K\mid P+x\) on both sides (since \(P\ne\varnothing\) and \(|K|\ge2\)),
+and both its sides cost strictly above \(A(P)\). Choose a crossing cut
+maximising the lesser \(A\)-value; it stays above \(A(P)\). It is scalar
+EFX at \(A\): if deleting \(g\) from its richer side left more than the
+poorer side's whole, moving \(g\) to the poorer side would improve the
+minimum. This transfer cannot destroy crossing, since in that event the
+donor remnant would be a proper subset of one old outside packet (the
+recipient already meets both), costing at most the corresponding largest
+old head, which is at most \(A(P)\). The hypothetical violating remnant
+costs more than that. Thus the transfer is admissible in the
+optimisation, a contradiction. Let \(C\) choose its favourite side. It
+pays \(Q\)'s heads as before, and \(A\) pays them because both sides
+cost more than \(A(P)>A(Q)\). The new rivals split \(P+x\), so
+observation 2 completes exact \(B:Q\). The result differs from \(X\) by
+crossing, and from \(Y\) at \(B\). This contradiction finishes the
+one-good boundary.
+
+\section{Crossed stationary
+allocations}\label{crossed-stationary-allocations}
+
+Work in the positive subset-distinct exact-two reduction. The only two
+complete EFX maps are \[
+X=(A:P,B:Q,C:K),\qquad Y=(A:S,B:T,C:K),
+\] with every bundle nonbare and each of \(P,Q\) meets each of \(S,T\).
+Here \(K\) physically stays with \(C\); \(N=M\setminus K=P+Q=S+T\).
+Write \(\alpha,\gamma,\beta\) for the genuine maxima at \(A,B,C\). A
+greatest actual one-good deletion from \(U\) at row \(i\) has value
+\(H_i(U)\). All additions or removals of labels below are on disjoint
+physical subsets.
+
+We use the following from the foundations, in their exact scope: (i)
+actual marked maxima on \(X\) or \(Y\); (ii) the strict one-outsider cap
+and strict support; (iii) global exact support, which accepts a
+designated exact-floor seat when both other rows accept and neither
+rival contains an above-floor old whole packet. The global exact rule
+does not require either old own receipt to change. We use from the
+rotating proof the elementary old foreign-head bound, the fresh proper
+own-head bound proved by protected two-person completion, and the
+two-funded-directions contradiction at a strict bank owned by the same
+row on only one old map. Those lemmas apply irrespective of whether any
+bank rotates.
+
+\subsection{Actual accepted-seat graph and opposed
+marks}\label{actual-accepted-seat-graph-and-opposed-marks}
+
+No exterior whole packet on one board occurs on the other: four-way
+crossing means every such packet meets both opposite exterior sides, and
+\(K\) is physically disjoint. The double-attainment theorem forces the
+two movers to attain on opposite boards. Relabel the boards and the
+outside rows so that \(A,C\) attain on \(X\) and \(B\) on \(Y\). We
+allow a second mark by \(C\) on \(Y\). Any nontrivial cycle of
+acceptable alternate seats would relabel one old physical partition
+without giving the other, so both old acceptance graphs are acyclic.
+Since \(A,C\) have outgoing arrows on \(X\), \(B\) is rigid on \(X\).
+
+In particular \[
+B(P),B(K)<H_B(Q)\le\gamma.
+\tag{1}
+\] The strict inequalities are rigidity. For the last inequality, any
+proper \(Q\)-head lacks all the physical labels of \(T\cap P\), so it
+cannot equal \(B\)'s other old own receipt \(T\). The own-head bound
+applies. Thus \(B\)'s mark on \(Y\) uses \(S\), not \(K\);
+\(B(S),B(T)\ge\gamma\). Since \(B(Q)>B(P)\), equality of the exterior
+totals forces \(B(Q)>\gamma\). Moreover \(A\) cannot grant \(T\) on
+\(Y\) because \(B\) grants \(S\). Every old \(Y\)-head at \(A\) is at
+most \(\alpha\): use the foreign-head bound and, for a head of \(S\),
+note that it cannot equal \(P\), which has a good in \(T\). Consequently
+\[
+ A(T)<\alpha.
+\tag{2}
+\] Indeed \(A(T)\ge\alpha\) would make \(T\) acceptable at \(A\), giving
+the prohibited reciprocal grant.
+
+We record two physical arguments for later use.
+
+\textbf{A rare leaf can rule out a paid chooser.} Suppose \(A\)'s mark
+on \(X\) uses \(Q\), with \(A(P)\ge\alpha\) and \(A(K)<\alpha\); suppose
+\(B\) is rigid on \(X\). Within this crossed setup, these two
+inequalities and rigidity are all this argument needs. In any full trial
+keeping \(A:P\), if the outsiders pay and the two exterior seats split
+\(Q\), then \(A\) pays. In the strict case this is strict support. At
+equality the original \(K\) is cheap; every old exterior of \(Y\) meets
+\(P\), so neither can fit wholly in a rival disjoint from \(P\); \(P\)
+itself is also disjoint from the two rivals. The only possible costly
+old whole left is \(Q\), which is split. This is precisely the global
+exact-support test.
+
+Choose an actual \(B\)-cheapest \(q\in Q\), and put \(u=H_B(Q)=B(Q-q)\).
+The donation \[
+(A:P,\ B:Q-q,\ C:K+q)
+\tag{3}
+\] would be EFX if \(u\ge H_B(K)+B(q)\). Row \(C\) grows and its rival
+shrinks. Row \(B\) pays \(P\) and the whole \(K\) from \(u\) by
+rigidity. Its largest opposing new head is at most
+\(\max(B(K),H_B(K)+B(q))\), by considering deletion of \(q\) versus a
+deletion from \(K\). The two new outsider receipts split \(Q\), so the
+previously proved support at \(A:P\) applies. The proposed map differs
+from \(X\) at the two outside rows and from \(Y\) at \(A\). Hence \[
+ H_B(Q)<H_B(K)+B(q).
+\tag{4}
+\] It follows that \(K+q\mid Q-q\) is a raw split of \(K+Q\) with both
+sides paying \(H_B(P)\): the second side is \(u>B(P)\), and the first
+costs more than \(u\) by (4). Scalar balance at \(B\) retains this
+floor. Every such balanced cut splits \(Q\), since if one side contained
+\(Q\), the opposite would lie in \(K\), too cheap to buy its actual
+\(Q\)-head \(u\). If \(C(K+Q)\ge2H_C(P)\), it could choose its preferred
+side of that cut and pay its floor; both outsiders would then pay with
+\(A:P\) fixed, contradicting the preceding support and novelty. Thus
+\(C(K+Q)<2H_C(P)\). Since the original \(C:K\) pays the \(P\)-fee, \(C\)
+cannot also accept \(Q\) on \(X\). This proves both the raw B-divider
+and the forbidden C grant, with no bound on any bundle size.
+
+\textbf{A rare sender is exact if the other outsider grants the rigid
+seat.} Suppose a row \(i\) receives a physical \(F\) on one old board
+but not on the other. Write \(U,V\) for the old exterior receipts at
+\(j,r\), where \(r\) is rigid and \(j\) accepts both \(U,V\). Then
+\(i(F)\le\beta_i\). Suppose not. If \(r\) has a two-way split of \(U+V\)
+with both sides worth at least \(H_r(F)\), let it scalar divide and let
+\(j\) pick the dearer whole side. This side pays \(H_j(F)\) since \(j\)
+accepted both old outsides. A scalar cut at \(r\) cannot keep \(V\)
+whole on either side, since the other side would lie in \(U\) and
+\(r(U)<H_r(V)\) by rigidity. Strict support at \(i:F\) gives a third EFX
+map. If no such raw cut exists, let \(q\) be \(r\)-cheapest in \(V\).
+Its retained head \(r(V-q)=H_r(V)>r(F)\) pays the fixed bank, so
+\(r(U+q)<H_r(F)\), or \(V-q\mid U+q\) would be a raw cut. Now give
+\(U+q\) to \(j\), \(V-q\) to \(r\), and keep \(i:F\). Agent \(j\) grows
+and sees its rival shrink; \(r\) pays all actual \(F\)-heads and even
+the whole \(U+q\). Strict support yields a third map, since \(q\) moves
+and the other old map does not give \(F\) to \(i\). The contradiction
+proves the assertion.
+
+\subsection{Which grant does A use on
+X?}\label{which-grant-does-a-use-on-x}
+
+If an actual mark at \(A\) uses \(Q\), we know \(A(P),A(Q)\ge\alpha\).
+Then (2) and conservation give \(A(S)>\alpha\). With \(B:T\) already
+acceptable, the strict cap for \(A\) on \(Y\) implies \(A(K)\le\alpha\).
+Equality is impossible because the actual \(\alpha=\min(A(P),A(Q))\)
+equals the price of \(P\) or \(Q\), both distinct from \(K\). So
+\(A(K)<\alpha\), and the rare-leaf argument applies. In particular it
+forbids a \(C\) grant to \(Q\), so \(C\)'s actual mark on \(X\) grants
+\(P\). Call this the straight case. If \(C(K)=\beta\), then
+\(C(P)>\beta\); if \(C(K)>\beta\), then \(C(P)=\beta\), by
+distinct-subset pricing and the actual marked minimum.
+
+Otherwise choose \(A\)'s mark through \(K\). The reciprocal grant
+\(C\to A\) is impossible, so \(C\) marks by accepting \(Q\) on \(X\).
+Apply the rare-sender argument with \(i=A,F=P,j=C,U=K,r=B,V=Q\). This
+gives \(A(P)\le\alpha\), and the actual match and distinct prices give
+\[
+ A(P)=\alpha<A(K).
+\tag{5}
+\] All heads on \(Y\) at \(A\) are bounded by \(\alpha\), so \(A\)
+accepts \(K\) on \(Y\). Since \(B\) accepts \(S\) there, \(C\) is rigid
+on \(Y\) or a directed cycle would give a third. Write \(h=H_C(K)\).
+Rigidity gives \(C(S),C(T)<h\), hence \[
+ C(P+Q)<2h.
+\tag{6}
+\] This is the middle case. There is no further fork to consider: the
+rare-leaf argument already rules out the fork when \(A\) marks through
+\(Q\), and the reciprocal-cycle argument gives the unique direction when
+it marks through \(K\).
+
+\subsection{Straight case: head reversal, chooser shortage, and final
+swap}\label{straight-case-head-reversal-chooser-shortage-and-final-swap}
+
+Put \(a=H_A(P)\), \(f=H_A(Q)\). Since \(B:Q\) is strictly above
+\(\gamma\) by (1) and conservation, and \(B\)'s other old seat is
+\(T\ne Q\), any two funded divider directions at this fixed \(B:Q\) are
+impossible. On its complement \(K+P\), \(C\) pays the \(Q\)-fee with
+both old \(K,P\), by the actual \(C\) grant. Therefore \(A\) cannot have
+a two-way split of \(K+P\) with both sides worth at least \(f\). If
+\(a\ge f\), let \(p\) be \(A\)-cheapest in \(P\). On the cut
+\(P-p\mid K+p\), the second side then costs \(A(K+p)<f\). Give \(P-p\)
+to \(A\), \(K+p\) to \(C\), and keep \(B:Q\). Row \(A\) pays the whole
+\(K+p\) and all \(Q\)-heads. Row \(C\) grows and its rivals shrink or
+stay. Strict support at \(B:Q\) yields a third map, different from \(X\)
+by \(p\) moving and from \(Y\) because \(B\) keeps \(Q\). Thus \[
+ a<f.
+\tag{7}
+\]
+
+The rare-leaf argument produces a scalar EFX cut of \(K+Q\) at \(B\) in
+which both sides fund \(H_B(P)\), and this cut splits \(Q\). We claim \[
+ A(K+Q)<2a.
+\tag{8}
+\] If \(C(K)=\beta\), then the new \(C:P\) is strictly above its quote.
+If the contrary of (8) holds, \(A\) chooses its preferred side and pays
+\(H_A(P)\); \(B\) takes the other side and pays \(H_B(P)\). Both outside
+rows accept, and strict support at \(C:P\) gives a third allocation. It
+differs from both incumbents, which keep \(C:K\).
+
+For the other case \(C(K)>\beta=C(P)\), the only old whole receipt above
+\(\beta\) at \(C\) is \(K\). Indeed on either old board \(C\) has its
+strictly high seat and each outsider pays; one-outside support bounds
+the other two whole prices at \(C\) by \(\beta\). If the scalar
+\(B\)-cut groups all of \(K\) in one side, it is \(K+D\mid Q-D\) for a
+nonempty proper \(D\subset Q\), since it splits \(Q\). Assign
+\(A:P,B:Q-D,C:K+D\). Row \(B\) is a paid scalar divider and pays
+\(H_B(P)\). Row \(C\) buys both rival wholes: its new own contains \(K\)
+and hence exceeds \(C(P)=\beta\) and \(C(Q-D)\le C(Q)\le\beta\). The
+rare-leaf support rule at \(A:P\) applies because \(Q\) is split. This
+is a third allocation since \(C\) gains \(D\). Thus the scalar \(B\)-cut
+also splits \(K\). If the contrary of (8) holds, let \(A\) choose its
+preferred side again and let \(B\) take the other. Both pay the actual
+\(P\)-heads and each other's heads. With \(K\) split, neither rival
+contains an old expensive \(C\)-whole, so exact support at \(C:P\) gives
+a third. This proves (8) in both cases.
+
+Take \(q\) the actual \(B\)-cheapest in \(Q\) used in (4), \(k\) the
+actual \(B\)-cheapest in \(K\), and \(t\) the actual \(A\)-cheapest in
+\(Q\). Because \(H_B(Q)>B(K)\) by rigidity, (4) implies
+\(B(k)<B(q)\le B(t)\). Make the full trial \[
+ C:P,\qquad B:K-k+t,\qquad A:Q-t+k.
+\] At \(B\) the new receipt is strictly above \(H_B(Q)\) by (4), and
+buys \(P\) whole. Every head of the altered rival \(Q-t+k\) at \(B\) is
+no dearer than an old \(Q\)-head: delete \(k\) to expose \(Q-t\), or
+delete a retained atom for a head in which \(k\) replaced the dearer
+\(t\). At \(A\) the new receipt is \(f+A(k)>a\) by (7), while the other
+exterior receipt costs less than \(a\) by (8) and conservation. Hence
+\(A\) pays both rivals' heads. If \(C(P)>\beta\), use strict support; if
+\(C(P)=\beta<C(K)\), the actual \(K\) is split, and the exact support
+rule pays \(C\). This is physically a third allocation with \(C:P\),
+completing the straight case.
+
+\subsection{Middle case: literal fee and the crossed
+exchange}\label{middle-case-literal-fee-and-the-crossed-exchange}
+
+We now have (5), (6) and a true grant from \(C\) to \(Q\) on \(X\).
+Choose the actual \(B\)-cheapest \(q\in Q\), and put \(u=H_B(Q)\). The
+donation \[
+ (A:P+q,\ B:Q-q,\ C:K)
+\] would succeed if \(u\ge H_B(P)+B(q)\): \(A\) grows; \(B\) pays the
+two kinds of heads of \(P+q\) (delete \(q\), or delete from \(P\)) and
+all \(K\)-heads using rigidity. If \(C(K)>\beta\), strict support pays
+\(C\). If \(C(K)=\beta\), its mark has \(C(Q)>\beta\); by rigidity on
+\(Y\) we have \(C(S),C(T)<h<\beta\), and conservation then gives
+\(C(P)<\beta\). Only the old \(Q\) is costly at \(C\), and it is split,
+so exact support pays \(C\) as well. The donation is not \(X\) because
+\(q\) moved, and not \(Y\) because \(A\)'s new receipt contains all of
+\(P\), while \(S\) misses the labels of \(P\cap T\). Thus in both cases
+\[
+ u < H_B(P)+B(q).
+\tag{9}
+\]
+
+For any physical \(t\in Q\), try giving \(A:K,B:P+t,C:Q-t\). By (9) and
+cheapest choice, \(B(P+t)>u\). It buys the whole \(K\) from old
+rigidity, and all heads of \(Q-t\) (even its whole has price at most
+\(u\) at \(B\)). If \(C(Q-t)\ge h\), at \(C\) the other outside packet
+\(P+t\) costs less than \(h\) by (6), so \(C:Q-t\) pays both the
+\(K\)-fee and the whole other outside. Strict support pays \(A:K\) by
+(5). Neither old map gives \(A\) the physical \(K\). Consequently \[
+ H_C(Q)<h=H_C(K).
+\tag{10}
+\] The bound holds for every literal deletion, not just for the
+\(B\)-chosen \(q\).
+
+There is also a crossed \(B\)-head bound \[
+ H_B(K)+B(q)\le u .
+\tag{11}
+\] Otherwise choose an actual \(B\)-cheapest \(s\in K\). The real split
+\(K-s+q\mid Q-q+s\) of \(K+Q\) crosses both old sides and gives both
+whole values \(>u\) at \(B\), by the supposed failure of (11) and
+positivity. Scalar balancing while retaining the four nonempty
+intersections gives a \(B\)-EFX cut with both sides worth \(>u\): a
+transfer that destroyed crossing would leave the donor in a proper
+subset of one of \(K,Q\) and hence worth at most \(u\), contrary to the
+failing deletion. Let \(C\) choose the preferred side; its whole price
+covers \(H_C(P)\) because both \(K,Q\) were acceptable there on \(X\).
+The divider pays the \(P\)-fee by \(u>B(P)\). With \(A:P=\alpha\), exact
+support applies: \(Q,K\) are both split; \(P\) itself is disjoint from
+both proposed rivals; and each of \(S,T\) meets \(P\) so cannot be
+contained in a rival, while the remaining old \(Y\)-seat is \(K\). The
+exact test is wholly physical. This yields a third (the split is not
+\(X\), and \(A:P\) does not occur in \(Y\)). Thus (11).
+
+Choose an actual \(C\)-cheapest \(f\in K\) and consider \[
+(A:P,\ B:Q-q+f,\ C:K-f+q).
+\tag{12}
+\] Row \(B\) is acceptable: the new \(B\)-seat is worth at least \(u\);
+the heads of \(P\) are below \(u\) by rigidity; deleting \(q\) from
+\(K-f+q\) exposes a subset of cheap \(K\), while any deletion that keeps
+\(q\) costs at most \(H_B(K)+B(q)\le u\) by (11). If \(C(q)\ge C(f)\),
+then \(C\)'s own did not become cheaper, its opponent replaces \(q\) by
+a weakly cheaper \(f\), and \(P\) stays fixed. The replacement cannot
+raise any head at \(C\). Thus both other rows would pay (12), and exact
+support at \(A:P\) would again lift, as both \(Q,K\) are split. So
+\(C(q)<C(f)\). In the exact custodian case this already contradicts its
+true mark: \[
+ C(Q)=C(Q-q)+C(q)<h+C(f)=C(K)=\beta,
+\] where (10) provides the first strict head comparison and the actual
+mark required \(C(Q)>\beta\).
+
+\subsection{Strict middle case: two actual grains and a maximal
+affordable
+subset}\label{strict-middle-case-two-actual-grains-and-a-maximal-affordable-subset}
+
+It remains that \(C(K)>\beta=C(Q)\). The \(C\)-receipt in (12) is
+\(K-f+q\), whose value \(h+C(q)>C(Q)=\beta\) by (10). Also \(C(P)<h\),
+because \(C(Q)\ge h\) from the true grant and (6) holds. The only
+possible veto at \(C\) in (12) is therefore some head of \(Q-q+f\). It
+really must veto: \(B\) already pays, and exact support at \(A:P\)
+otherwise gives a third as above. This head cannot delete \(f\), which
+would leave \(Q-q\) of value below \(h\). It deletes a physical
+\(d\in Q-q\) and therefore has price \[
+ C(f)+C(Q)-C(q)-C(d)>h+C(q)>C(Q).
+\] In particular \(C(q)+C(d)<C(f)\). This yields two actual distinct
+affordable grains without any bound on the width of \(Q\).
+
+Take an inclusion-maximal \(R\subseteq Q\) with \(|R|\ge2\) and
+\(C(R)<C(f)\). It is a proper subset because \(C(Q)\ge h\ge C(f)\), the
+latter using that \(K\) is nonbare. Let \(t\) be \(B\)-cheapest in
+\(R\), put \(D=R-t\), \(Z=Q-R\), and \(G=K-f\). Both \(D,Z\) are
+nonempty. Consider the literal complete three-packet cut \[
+ U=G+t,\qquad V=P+D,\qquad W=Z+f .
+\] At \(C\), \(C(U)=h+C(t)>C(Q)=\beta\) by (10), and
+\(C(W)=C(Q)-C(R)+C(f)>\beta\). The one-outsider cap means neither \(A\)
+nor \(B\) can accept \(V\). Yet \(A(V)>\alpha\) by (5) and
+\(D\ne\varnothing\).
+
+At \(B\), equations (9) and (11) give \(B(G)+B(q)\le u<H_B(P)+B(q)\),
+hence \(B(G)<B(P)\); also \(B(t)\le B(D)\). Thus \(B(V)\) buys \(U\)
+wholesale. It also buys the \(W\)-head deleting \(f\):
+\(B(Z)\le u<H_B(P)+B(q)\le B(P)+B(D)\), since each atom of \(D\) is in
+\(Q\). Its forced rejection of \(V\) must therefore come from a mixed
+head of \(W\), so \(B(W)>B(V)>B(U)\), and \(B\) accepts \(W\).
+
+Since \(B\) accepts \(W\) and \(C(U)>\beta\), the cap at \(C\) gives
+\(C(V)\le\beta\). If \(C\) accepted \(U\), strict support would pay
+\(A:V\) on the full assignment with \(B:W,C:U\), impossible. So \(C\)
+rejects \(U\), due to a mixed head of \(W\): \(V\) already costs at most
+\(\beta\), and deleting \(f\) from \(W\) gives \(Z\) of value at most
+\(H_C(Q)<h\). For some real \(z\in Z\) we obtain \[
+ h+C(t)<C(f)+C(Q)-C(R)-C(z).
+\] Since \(C(Q)-C(t)=C(Q-t)<h\) by (10), this implies \(C(R+z)<C(f)\),
+contradicting the physical maximality of \(R\). No atom has been
+discarded in any trial.
+
+This proves the entire crossed stationary case, with \(C(K)=\beta\) or
+\(C(K)>\beta\), allowing \(C\)'s mark on either or both old boards. The
+arguments use only the stated foundational support, head and
+double-attainment facts, physical divider cuts, and additive
+comparisons. No finite stock catalogue, rank case split, or unnamed
+exchange theorem is needed.
+
+\section{Finite specialisations}\label{finite-specialisations}
+
+For \(m=6,7,8,9\), the number three has the same two meanings: every
+profile has at least three complete labelled EFX allocations, and an
+explicit profile has no more than three.
+
+The all-inventory proof supplies the lower bound without enumerating all
+valuation profiles. Its reductions can also be read separately at these
+sizes:
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.1600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.8400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Goods
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Possible unordered bundle sizes in an EFX allocation without a
+singleton, after positive refinement
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+6 & \(2,2,2\) \\
+7 & \(3,2,2\) \\
+8 & \(4,2,2\); \(3,3,2\) \\
+9 & \(5,2,2\); \(4,3,2\); \(3,3,3\) \\
+\end{longtable}
+
+The reductions require no assumption that the two given allocations have
+the same shape. For each finite case, begin with the
+\href{../proof/arbitrary-inventory.md}{general lower-bound argument}:
+discard the singleton case using the singleton lemma and then compare
+the two actual partitions, including physical intersections across
+owners.
+
+For the upper bound, the \href{../proof/sharpness.md}{sharp family} uses
+two, three, four or five extra goods, respectively. Deleting each actual
+good in the witness can also be checked by running
+\texttt{python3\ examples/count\_witnesses.py} from the repository root.
+The result metadata and the explicit witness data are available as JSON.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Bhaskar Ray Chaudhury, Jugal Garg and Kurt Mehlhorn.
+  \href{https://doi.org/10.1145/3616009}{\emph{EFX Exists for Three
+  Agents}}. \emph{Journal of the ACM}, 71(1), Article 4, 2024.
+  \href{https://arxiv.org/abs/2002.05119}{arXiv:2002.05119}, first
+  posted 2020.
+\item
+  Tzeh Yuan Neoh and Nicholas Teh.
+  \href{https://doi.org/10.1609/aaai.v39i13.33536}{\emph{Understanding
+  EFX Allocations: Counting and Variants}}. \emph{Proceedings of the
+  AAAI Conference on Artificial Intelligence}, 39(13), 14036--14044,
+  2025. \href{https://arxiv.org/abs/2504.03951v1}{arXiv:2504.03951v1}.
+  Conjecture 6.1 and Appendix D.1 refer to the extended arXiv version.
+\end{enumerate}
+
+\end{document}
