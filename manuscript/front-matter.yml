@@ -1,0 +1,13 @@
+title: "Exact Multiplicity of EFX Allocations for Three Agents with Additive Valuations"
+author: "J. Bratby"
+date: "2 December 2026"
+lang: en-GB
+documentclass: article
+fontsize: 11pt
+papersize: letter
+geometry: [top=29mm, bottom=27mm, left=28mm, right=28mm]
+colorlinks: true
+linkcolor: black
+urlcolor: MidnightBlue
+abstract: |
+  We determine the minimum number of complete envy-free-up-to-any-good (EFX) allocations for three agents with nonnegative additive valuations. On every labelled set of $m\ge4$ goods, at least three distinct labelled EFX allocations exist, and a strictly positive integer profile attains exactly three. Each deletion test applies to every actual good in a rival bundle, including a good the comparing agent values at zero. The lower-bound proof rules out a profile with exactly two allocations, decomposing their physical intersections into same-partition, disjoint-bundle, rotating-bundle and stationary-bundle cases. In the stationary case both outside cuts may genuinely cross, and exact and strict prices at the fixed owner's bundle are treated separately. The unrestricted lower bound and sharpness are verified in Lean against an independent specification of labelled owner maps and literal deletion.

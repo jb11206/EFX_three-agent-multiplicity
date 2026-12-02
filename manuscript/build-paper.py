@@ -20,7 +20,7 @@ def section(path, title):
     return f"# {title}\n\n{text}"
 
 parts = [
-    note("manuscript/paper.md"),
+    "---\n" + note("manuscript/front-matter.yml") + "\n---\n\n" + note("manuscript/paper.md"),
     section("proof/arbitrary-inventory.md", "Case analysis"),
     section("proof/sharpness.md", "Sharpness"),
     note("manuscript/verification.md"),
