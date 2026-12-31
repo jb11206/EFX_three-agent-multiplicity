@@ -1,3 +1,5 @@
+**DOI:** [10.13140/rg.2.2.33717.51685](https://doi.org/10.13140/rg.2.2.33717.51685)
+
 # Exact Multiplicity of EFX Allocations for Three Agents with Additive Valuations
 
 This repository accompanies the preprint of the same title. For three agents with nonnegative additive valuations, every finite set of at least four indivisible goods admits at least three complete labelled EFX allocations. For each inventory size in that range, a strictly positive integer profile has exactly three.
